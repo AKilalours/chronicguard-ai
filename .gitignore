@@ -30,3 +30,6 @@ data/ehr/pipeline/
 data/ehr/fhir_api/
 dagster_home/*
 !dagster_home/dagster.yaml
+# local files: R history and trained models
+.Rhistory
+*.joblib
