@@ -542,3 +542,28 @@ result says how well the check works **if** a sender supplies counts. Many do no
   opening hours looks different, but its value on real data is untested. The time-zone line in the manifest would show a sender's
   change of zone only if the sender states it.
 - I had seen before this run that the old days lost faults 19 to 21. The new days are the fairer test, and the miss is there.
+
+## 14. Reading test patients from public FHIR servers (written 2026-12-20, before the client was written and before any pull)
+
+**Example.** We ask a server for 200 patients. It sends 150, then goes down. A careless script saves 150 and says "done". This one says
+"could not fetch: 50 of 200 patients missing" and can continue later.
+
+**Servers:** the SMART Health IT sandbox and the public HAPI FHIR server, both FHIR R4, no sign-up. Checked before writing this: both answer,
+both can state a total and both can return selected fields only.
+
+**Limits we keep:** at most 200 patients per server and their visits, one request at a time, one second between requests.
+
+**Privacy.** Anyone can write to the HAPI server, so somebody may have put real details there. We ask only for ID, sex, birth date, and for
+visits the status, class, patient and period. On arrival the birth date is cut to the year. Anything else a server sends is dropped before
+saving. Pulled files stay in the ignored `data/` folder. Only counts are committed. They are not mixed into the marts.
+
+**Rules of the client**
+- Wait as long as `Retry-After` says, up to 60 seconds. Otherwise wait 1, 2, then 4 seconds. Four tries for a timeout, 429 or 5xx; one for
+  other errors.
+- Follow "next" links only on the same server. A link seen before stops the pull.
+- Compare the number of different IDs with the total the server stated. No stated total means not complete.
+- Two endings only: `complete`, or `could not fetch` with what is missing. Progress is saved after every page, so a later run continues.
+
+**Pass rule.** On a local fake server with one planted fault at a time, every pull ends either complete with exactly the right records, or
+"could not fetch". Never complete with a record missing, extra or doubled. CI uses only the fake server. Then one live pull per server,
+reported whatever happens.
