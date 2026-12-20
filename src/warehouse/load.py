@@ -22,6 +22,10 @@ from .synthea import EHR
 FILE = Path(os.environ.get("CHRONICGUARD_DB", EHR / "warehouse.duckdb"))
 
 
+class LoadRefused(ValueError):
+    """The batch is not fit to load. The message names tables and counts, never values."""
+
+
 class DuckWarehouse:
     """The default warehouse: one local file."""
 
@@ -78,13 +82,13 @@ def load(wh, landing: Path = LANDING) -> dict[str, dict]:
         with open(landing / f"{t}.csv", newline="") as f:
             got = next(csv.reader(f))
         if got != columns:
-            raise ValueError(f"{t}: columns changed, got {got}")
+            raise LoadRefused(f"{t}: columns changed, got {got}")
         wh.stage(f"stage_{t}", landing / f"{t}.csv", columns)
         blank = " OR ".join(f"{k} IS NULL" for k in key)
         total, whole = wh.run(f"SELECT (SELECT count(*) FROM stage_{t}), (SELECT count(*) FROM "
                               f"(SELECT DISTINCT {', '.join(key)} FROM stage_{t}) AS k)")[0]
         if total != whole or wh.run(f"SELECT count(*) FROM stage_{t} WHERE {blank}")[0][0]:
-            raise ValueError(f"{t}: {total - whole} repeated or blank keys in one file")
+            raise LoadRefused(f"{t}: {total - whole} records repeated, or a record without an ID")
     wh.run("BEGIN")
     try:
         for t in TABLES:
