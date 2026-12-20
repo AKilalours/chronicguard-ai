@@ -53,10 +53,10 @@ def test_a_whole_run_then_a_bad_day(busy, tmp_path):
     p = Pipeline(tmp_path, busy)
     p.start(DAYS[0])
     assert p.next_day() == DAYS[0] and p.run(DAYS[0]) is None and p.next_day() == DAYS[1]
-    good = (tmp_path / "roles" / "analyst.duckdb").read_bytes()
+    good = (tmp_path / "roles" / "analyst_maple.duckdb").read_bytes()
     a = p.run(DAYS[1], faults.ALL["17 insurer payments zero"])
     assert a["step"] == "dbt models and tests" and "claim_money_adds_up" in {f["table"] for f in a["findings"]}
-    assert (tmp_path / "roles" / "analyst.duckdb").read_bytes() == good
+    assert (tmp_path / "roles" / "analyst_maple.duckdb").read_bytes() == good
     log = [json.loads(x) for x in (tmp_path / "alerts.log").read_text().splitlines()]
     assert log == [a] and "its tests failed" in (tmp_path / "issue_drafts" / f"{DAYS[1]}.md").read_text()
 

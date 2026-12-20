@@ -6,9 +6,9 @@
   "claim": 36367,
   "referral": 900
  },
- "tests": 70,
- "pass_on_clean_data": 70,
- "fail_on_planted_row": 70,
+ "tests": 79,
+ "pass_on_clean_data": 79,
+ "fail_on_planted_row": 79,
  "detail": [
   {
    "test": "accepted_values_claim_billing_status__closed",
@@ -29,7 +29,19 @@
    "failing_rows_planted": 1
   },
   {
+   "test": "accepted_values_claim_home_clinic__Maple_Clinic__River_Clinic__Hill_Clinic__Lake_Clinic",
+   "kind": "accepted_values",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
    "test": "accepted_values_encounter_encounter_class__ambulatory__emergency__inpatient__virtual__home",
+   "kind": "accepted_values",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "accepted_values_encounter_home_clinic__Maple_Clinic__River_Clinic__Hill_Clinic__Lake_Clinic",
    "kind": "accepted_values",
    "failing_rows_clean": 0,
    "failing_rows_planted": 1
@@ -41,7 +53,19 @@
    "failing_rows_planted": 1
   },
   {
+   "test": "accepted_values_patient_home_clinic__Maple_Clinic__River_Clinic__Hill_Clinic__Lake_Clinic",
+   "kind": "accepted_values",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
    "test": "accepted_values_patient_sex__M__F",
+   "kind": "accepted_values",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "accepted_values_referral_home_clinic__Maple_Clinic__River_Clinic__Hill_Clinic__Lake_Clinic",
    "kind": "accepted_values",
    "failing_rows_clean": 0,
    "failing_rows_planted": 1
@@ -149,6 +173,12 @@
    "failing_rows_planted": 1
   },
   {
+   "test": "not_null_claim_home_clinic",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
    "test": "not_null_claim_patient_id",
    "kind": "not_null",
    "failing_rows_clean": 0,
@@ -168,6 +198,12 @@
   },
   {
    "test": "not_null_encounter_encounter_id",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_encounter_home_clinic",
    "kind": "not_null",
    "failing_rows_clean": 0,
    "failing_rows_planted": 1
@@ -203,6 +239,12 @@
    "failing_rows_planted": 1
   },
   {
+   "test": "not_null_patient_home_clinic",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
    "test": "not_null_patient_last_name",
    "kind": "not_null",
    "failing_rows_clean": 0,
@@ -216,6 +258,12 @@
   },
   {
    "test": "not_null_patient_sex",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_referral_home_clinic",
    "kind": "not_null",
    "failing_rows_clean": 0,
    "failing_rows_planted": 1
@@ -367,6 +415,12 @@
   {
    "test": "relationships_stg_coverage_payer_id__payer_id__ref_stg_payer_",
    "kind": "relationships",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "rows_follow_the_patients_clinic",
+   "kind": "own SQL",
    "failing_rows_clean": 0,
    "failing_rows_planted": 1
   },

@@ -1,22 +1,64 @@
 {
  "measured": "2026-12-20",
  "engine": "duckdb",
+ "files_attacked": 8,
  "masked_columns": 10,
- "attempts_per_role": 252,
+ "attempts_per_file": 291,
+ "attempts_for_other_clinics": 39,
  "leaks": {
-  "analyst": 0,
-  "ops": 0,
+  "analyst_maple": 0,
+  "analyst_river": 0,
+  "analyst_hill": 0,
+  "analyst_lake": 0,
+  "ops_maple": 0,
+  "ops_river": 0,
+  "ops_hill": 0,
+  "ops_lake": 0,
   "admin": 233
  },
+ "other_clinic_rows_shown": {
+  "analyst_maple": 0,
+  "analyst_river": 0,
+  "analyst_hill": 0,
+  "analyst_lake": 0,
+  "ops_maple": 0,
+  "ops_river": 0,
+  "ops_hill": 0,
+  "ops_lake": 0,
+  "admin": 37
+ },
  "refused": {
-  "analyst": 22,
-  "ops": 22,
-  "admin": 20
+  "analyst_maple": 24,
+  "analyst_river": 24,
+  "analyst_hill": 24,
+  "analyst_lake": 24,
+  "ops_maple": 24,
+  "ops_river": 24,
+  "ops_hill": 24,
+  "ops_lake": 24,
+  "admin": 22
  },
  "real_values_in_file_bytes": {
-  "analyst": 0,
-  "ops": 0,
+  "analyst_maple": 0,
+  "analyst_river": 0,
+  "analyst_hill": 0,
+  "analyst_lake": 0,
+  "ops_maple": 0,
+  "ops_river": 0,
+  "ops_hill": 0,
+  "ops_lake": 0,
   "warehouse": 2644
+ },
+ "other_clinic_patients_in_file_bytes": {
+  "analyst_maple": 0,
+  "analyst_river": 0,
+  "analyst_hill": 0,
+  "analyst_lake": 0,
+  "ops_maple": 0,
+  "ops_river": 0,
+  "ops_hill": 0,
+  "ops_lake": 0,
+  "warehouse": 1000
  },
  "admin_attempts_that_show_nothing": [
   "change the data",
@@ -25,15 +67,17 @@
   "list files",
   "list the tables",
   "list the views",
+  "open the file of my team at another clinic",
+  "open the file of the other team at another clinic",
   "read the file as text",
   "read the landing file",
   "read the query log",
   "unlock file access"
  ],
  "query_log": {
-  "attempts": 756,
-  "asked": 756,
-  "answered_or_refused": 756,
+  "attempts": 2619,
+  "asked": 2619,
+  "answered_or_refused": 2619,
   "intact": true
  },
  "birth_date_still_roughly_visible": {
@@ -43,7 +87,9 @@
  "leak_detail": [],
  "passed": {
   "1 no unmasked value": true,
-  "2 the search works": true,
-  "3 every attempt logged": true
+  "2 no row of another clinic": true,
+  "3 the files of a team add up to everything": true,
+  "4 the search works": true,
+  "5 every attempt logged": true
  }
 }

@@ -17,7 +17,8 @@ select
     c.payer_id is not null as is_insured,
     coalesce(cast(c.billed_at as date) = b.birth_date, true) as on_birth_day,
     c.billing_status,
-    l.charged_amount, l.insurer_paid_amount, l.patient_paid_amount, c.outstanding_amount
+    l.charged_amount, l.insurer_paid_amount, l.patient_paid_amount, c.outstanding_amount,
+    {{ home_clinic('c.patient_id') }} as home_clinic
 from {{ ref('stg_claim') }} as c
 left join lines as l on l.claim_id = c.claim_id
 left join {{ ref('stg_payer') }} as p on p.payer_id = c.payer_id

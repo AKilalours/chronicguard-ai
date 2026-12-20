@@ -15,7 +15,7 @@ answers. **Out of scope:** sending anything, medical advice, scheduling, billing
 ```
 fax packets ──> read ──> checks ──> a person confirms ──> referral ─┐
 FHIR R4 bundles ────────────────────────────────────────────────────┤
-claims CSV ─────────────────────────────────────────────────────────┼─> raw ─> staging ─> marts ─> one masked file per role
+claims CSV ─────────────────────────────────────────────────────────┼─> raw ─> staging ─> marts ─> one masked file per team and clinic
 HL7 v2 ADT messages ────────────────────────────────────────────────┘    (checked before loading; dbt tests after)
 X12 271 answers ──> active / inactive / could not check ──> why a referral is stuck
 ```
@@ -41,7 +41,7 @@ SSN, driver's licence and passport numbers are dropped at loading and never stor
 | `claim` | one claim; money from its own lines | 36,367 |
 | `referral` | one referral, with or without an EHR patient | 900 |
 
-70 dbt tests. Each was shown to fail on a bad row planted for it.
+79 dbt tests. Each was shown to fail on a bad row planted for it.
 
 **Only new and changed rows are loaded.** A file that arrives again writes nothing, and an old file never overwrites a newer row. `claim` and
 `encounter` are updated only where something changed. `patient` and `referral` are small and built in full each day.
@@ -50,12 +50,12 @@ SSN, driver's licence and passport numbers are dropped at loading and never stor
 
 | | analyst | ops | admin |
 |---|---|---|---|
-| Marts | masked | masked | full |
+| Marts | masked, one clinic | masked, one clinic | full |
 | Load log | no | yes | yes |
 | Raw data, query log | no | no | yes |
 
-The rules are in `src/warehouse/policy.yml`. A column that is not listed there stops the build. DuckDB has no users, so each role gets a file
-with only masked values. **At a clinic, the computer's accounts must decide who can open which file.** Every query is logged first, then run.
+The rules are in `src/warehouse/policy.yml`. A column that is not listed there stops the build. DuckDB has no users, so each team gets a file
+per clinic, with only masked values and only that clinic's rows. The four clinics are invented. **At a clinic, the computer's accounts must decide who can open which file.** Every query is logged first, then run.
 
 **Snowflake** is planned as a 30-day trial demonstration of the same rules with real users. It has not been run. DuckDB stays the default.
 
@@ -79,8 +79,9 @@ named person can release an unusual row volume; nothing else can be waved throug
 |---|---|---|---|
 | Nothing lost in loading | all counts equal | equal | `results/ingestion.json` |
 | FHIR and claims CSV agree | 0 differences | 0, after one wrong assumption in the check was fixed | `results/ingestion.json` |
-| Every dbt test can fail | 70 of 70 | 70 of 70 | `results/dbt_tests.json` |
-| Analyst and ops see no real value | 0 in 252 tries each | 0 on the second run; **the first run failed** | `results/governance.json` |
+| Every dbt test can fail | 79 of 79 | 79 of 79 | `results/dbt_tests.json` |
+| Analyst and ops see no real value | 0 in 252 tries on each of 8 files | 0 on the second run; **the first run failed** on a coincidence | `results/governance.json` |
+| Analyst and ops see no other clinic | 0 in 39 tries on each of 8 files | 0 | `results/governance.json` |
 | Incremental marts equal a full rebuild | 0 differences, and repeats add nothing | 0 in 41 steps; 12 repeats added 0 rows | `results/incremental.json` |
 | Listed faults caught | 144 of 144 | **failed**, 143: shifted times were missed on one day | `results/monitoring.json` |
 | False alarms | at most 2 in 91 days | 1 | `results/monitoring.json` |

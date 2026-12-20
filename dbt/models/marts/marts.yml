@@ -8,6 +8,8 @@ models:
       - {name: birth_date, data_tests: [not_null]}
       - {name: sex, data_tests: [not_null, accepted_values: {arguments: {values: [M, F]}}]}
       - {name: insurance_id, description: Member ID of the coverage in force on the as_of day., data_tests: [unique]}
+      - name: home_clinic
+        data_tests: [not_null, accepted_values: {arguments: {values: [Maple Clinic, River Clinic, Hill Clinic, Lake Clinic]}}]
   - name: encounter
     description: One row per visit.
     columns:
@@ -18,6 +20,8 @@ models:
       - {name: status, data_tests: [not_null, accepted_values: {arguments: {values: [finished]}}]}
       - {name: started_at, data_tests: [not_null]}
       - {name: visit_total_cost, description: FHIR's total for the visit. Do not add it to claim charges., data_tests: [not_null]}
+      - name: home_clinic
+        data_tests: [not_null, accepted_values: {arguments: {values: [Maple Clinic, River Clinic, Hill Clinic, Lake Clinic]}}]
   - name: claim
     description: One row per claim.
     columns:
@@ -32,6 +36,8 @@ models:
       - {name: found_in, data_tests: [accepted_values: {arguments: {values: [both]}}]}
       - {name: billed_at, data_tests: [not_null]}
       - {name: charged_amount, description: Sum of the claim's own charge lines., data_tests: [not_null]}
+      - name: home_clinic
+        data_tests: [not_null, accepted_values: {arguments: {values: [Maple Clinic, River Clinic, Hill Clinic, Lake Clinic]}}]
   - name: referral
     description: One row per referral. fax_packet rows are invented packets, simulated rows are made for Synthea patients.
     columns:
@@ -44,3 +50,5 @@ models:
       - name: prior_auth_need
         data_tests: [not_null, accepted_values: {arguments: {values: [likely, no rule matched]}}]
       - {name: is_complete, data_tests: [not_null]}
+      - name: home_clinic
+        data_tests: [not_null, accepted_values: {arguments: {values: [Maple Clinic, River Clinic, Hill Clinic, Lake Clinic]}}]

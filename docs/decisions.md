@@ -291,7 +291,7 @@ could work things out from them. How far that goes for birth dates is measured a
 - The check compares each row of all four marts with **that patient's own** birth date (4 new attempts). A date equal to a
   stranger's birth date no longer counts. Everything else in the check is as before.
 
-### Second measured run (2026-12-19, 1,000 patients, `results/governance.json`): passed
+### Second measured run (2026-12-19, 1,000 patients, `results/governance_all_clinics.json`, before entry 16): passed
 
 | | analyst | ops | admin |
 |---|---|---|---|
@@ -610,3 +610,56 @@ change log, 40 mart rows were wrong.
   none was measured.
 - While writing the code, before the run, one gap was closed: a row confirmed by a newer file could be overwritten by a file from in between.
 - The corrections were made by this project, one at a time. Rows deleted at the source are **not** handled: no delivery says what was deleted.
+
+## 16. Each team sees one clinic (written 2026-12-20, before the code and the measurement)
+
+**Example.** The analyst of Maple Clinic counts visits per month. They see Maple's visits, with names hidden. River Clinic's patients are not
+in what they can open, not even masked.
+
+### Clinics are invented
+Synthea spreads 1,000 patients over 976 facilities, and 969 of them went to more than one. So each patient gets one of four invented home
+clinics, worked out from the patient's ID: Maple, River, Hill, Lake. Visits, claims and referrals follow the patient. The 300 fax referrals have
+no EHR patient; their clinic is worked out from the referral ID, as if the fax had arrived there.
+
+### DuckDB
+- `home_clinic` becomes a column of all four marts.
+- **One file per team and clinic**, eight in all, with that clinic's rows only. What is not in the file cannot be read. A row without a clinic
+  goes into no file. A table without `home_clinic` stops the build unless `policy.yml` lists it as shared.
+- Only the load log is shared. It shows ops how many rows were loaded for all clinics together.
+- The analyst login of this project belongs to Maple, the ops login to River.
+- Every masked column carries a note in its file that it is sensitive, the DuckDB stand-in for a Snowflake tag.
+- As before, DuckDB has no users: the computer's accounts must decide who can open which file. Nothing here proves that a person cannot
+  open another file. Only real Snowflake logins can, and that is a separate pull request.
+
+### Pass rule, measured once on all 1,000 patients, for all eight files
+1. 0 unmasked values: the attempts of entry 8, with known real values taken from the file's own clinic.
+2. 0 rows of another clinic: new attempts for each mart (whole rows, asking for another clinic, for a known patient of another clinic, "or
+   true", joins, opening another clinic's file), and no patient ID of another clinic in the bytes of the file.
+3. The four files of a team together hold every mart row that has a clinic exactly once.
+4. **Controls:** the same attempts as admin must show real values and other clinics' rows. A build without the clinic limit must be caught.
+5. Every attempt is in the query log.
+
+### First measured run (2026-12-20, `results/governance_clinics_first_run.json`): failed line 1, passed lines 2 to 5
+
+2 of 2,328 attempts on the eight files were flagged, the same one for River's analyst and ops files: "column statistics" of the birth date. The
+file holds only 1 January dates. Their **average** is 1983-10-18, and one real patient was born on that day. Nobody's birth date was read.
+
+**Changed before the second run:** for "column statistics" only the smallest and largest value are compared, because those are values from the
+file. Averages and middle values are calculated. A forgotten mask is still caught by this attempt, and a test shows it.
+
+### Second measured run (2026-12-20, `results/governance.json`): passed
+
+| | eight team files | admin, the control |
+|---|---|---|
+| Attempts per file | 291 | 291 |
+| Attempts that showed an unmasked value | **0** | 233 of 252 |
+| Attempts that showed another clinic's row | **0** | 37 of 39 |
+| Other clinics' patient IDs in the bytes of the file | **0** | 1,000 |
+
+The four files of each team add up to every row, none twice. All 2,619 attempts are in the query log. A build without the clinic limit is caught
+by a test. dbt now has 79 tests; all pass, and all fail on their planted row.
+
+**Still true:** for 31 of 35 patients born since 2023 the first visible visit is within 45 days of birth. Ops sees the number of loaded rows of all
+clinics together. And on DuckDB nothing but the computer's accounts stops a person from opening another clinic's file.
+
+**Snowflake:** nothing was created there yet. A read-only check before the first use found settings to correct first.

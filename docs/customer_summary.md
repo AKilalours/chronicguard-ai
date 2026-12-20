@@ -31,6 +31,7 @@ it says "could not check", not "no coverage".
 | Does it find missing items on a fax? | 80 of 83 found. But it also raises many false alarms: of 436 items it reported missing, 356 were there. |
 | Does it read the form right? | About half of the fields (50.6%). On form types it has never seen, 13.3%. |
 | Can a report user see a hidden name or ID? | 0 times in 252 tries |
+| Can a report user see another clinic's patients? | 0 times in 39 tries |
 | Does it notice broken data? | 143 of 144 planted faults, with 1 false alarm in 91 days. It missed one case of wrong visit times. |
 | Does it notice one lost referral? | Yes, 6 of 6, **if** the sender states how many it sent. If it was lost before the sender counted: **no**, 0 of 6. |
 
