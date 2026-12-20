@@ -28,7 +28,8 @@ jobs:
     strategy:
       matrix:
         # the last part is everything the others leave out
-        part: [test_governance.py, test_pipeline.py, --ignore=test_governance.py --ignore=test_pipeline.py]
+        part: [test_governance.py, test_pipeline.py, test_incremental.py,
+               --ignore=test_governance.py --ignore=test_pipeline.py --ignore=test_incremental.py]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
