@@ -1,0 +1,3963 @@
+[
+ {
+  "packet_id": "heldout-001",
+  "layout": "L",
+  "values": {
+   "patient_name": "Remy Juniperson",
+   "patient_dob": "1973-06-04",
+   "referring_npi": "1235368353",
+   "requested_service": "Dermatology consultation",
+   "diagnosis_codes": [
+    "L98.9"
+   ],
+   "insurance_id": "PC-6716-7804",
+   "payer": "Pinecrest Family Plan",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [
+   "npi_check_digit"
+  ],
+  "practice": {
+   "npi": "1235318353",
+   "name": "COMMUNITY HEALTH CARE",
+   "city": "MONROE",
+   "state": "NY",
+   "specialty": "Nursing Care"
+  },
+  "referral_date": "2026-12-04",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": -0.97,
+   "file": "png",
+   "cover": false,
+   "seed": 1544402259
+  },
+  "file": "heldout-001.png",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-002",
+  "layout": "J",
+  "values": {
+   "patient_name": "Anouk Quillmarsh",
+   "patient_dob": "1975-06-14",
+   "referring_npi": "1710399977",
+   "requested_service": "Gastroenterology consultation",
+   "diagnosis_codes": [
+    "R13.10"
+   ],
+   "insurance_id": "169945901-62",
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1710399977",
+   "name": "COASTAL FAMILY HEALTH CENTER",
+   "city": "CLATSKANIE",
+   "state": "OR",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-12-07",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 1.56,
+   "file": "png",
+   "cover": false,
+   "seed": 1977813985
+  },
+  "file": "heldout-002.png",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-003",
+  "layout": "B",
+  "values": {
+   "patient_name": "Coral Fauxley",
+   "patient_dob": null,
+   "referring_npi": "1093369904",
+   "requested_service": "MRI of the right knee",
+   "diagnosis_codes": [
+    "M17.11",
+    "M25.561"
+   ],
+   "insurance_id": "PC-1410-8504",
+   "payer": "Pinecrest Family Plan",
+   "signature_present": true
+  },
+  "missing_how": {
+   "patient_dob": "filler"
+  },
+  "planted": [
+   "npi_check_digit"
+  ],
+  "practice": {
+   "npi": "1093269904",
+   "name": "COMMUNITY HEALTH CLINIC LUBBOCK",
+   "city": "LUBBOCK",
+   "state": "TX",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-11-05",
+  "look": {
+   "quality": "bad",
+   "turn": 0,
+   "skew": 1.87,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1655551926
+  },
+  "file": "heldout-003.pdf",
+  "missing": [
+   "patient_dob"
+  ]
+ },
+ {
+  "packet_id": "heldout-004",
+  "layout": "L",
+  "values": {
+   "patient_name": "Kit Oakenfable",
+   "patient_dob": "2005-04-25",
+   "referring_npi": "1999999976",
+   "requested_service": "Echocardiogram",
+   "diagnosis_codes": [
+    "N18.3",
+    "R07.9",
+    "I48.91"
+   ],
+   "insurance_id": null,
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {
+   "insurance_id": "filler"
+  },
+  "planted": [
+   "npi_not_registered",
+   "bad_code"
+  ],
+  "practice": {
+   "npi": "1134182140",
+   "name": "DELAWARE COUNTY MEMORIAL HOSPITAL",
+   "city": "MANCHESTER",
+   "state": "IA",
+   "specialty": "Hospice Care, Community Based"
+  },
+  "referral_date": "2026-12-01",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 1.85,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1318515044
+  },
+  "file": "heldout-004.pdf",
+  "missing": [
+   "insurance_id"
+  ]
+ },
+ {
+  "packet_id": "heldout-005",
+  "layout": "L",
+  "values": {
+   "patient_name": "Nils Placeholt",
+   "patient_dob": null,
+   "referring_npi": null,
+   "requested_service": "Orthopedic surgery consultation",
+   "diagnosis_codes": [
+    "M54.5",
+    "M17.11"
+   ],
+   "insurance_id": "320825280-78",
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {
+   "referring_npi": "filler",
+   "patient_dob": "blank"
+  },
+  "planted": [
+   "bad_code"
+  ],
+  "practice": {
+   "npi": "1922425891",
+   "name": "REGIONAL MEDICAL ONCOLOGY CENTER",
+   "city": "WILSON",
+   "state": "NC",
+   "specialty": "Pharmacy Technician"
+  },
+  "referral_date": "2026-11-10",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 2.24,
+   "file": "pdf",
+   "cover": false,
+   "seed": 881382986
+  },
+  "file": "heldout-005.pdf",
+  "missing": [
+   "patient_dob",
+   "referring_npi"
+  ]
+ },
+ {
+  "packet_id": "heldout-006",
+  "layout": "F",
+  "values": {
+   "patient_name": "Petra Lanternby",
+   "patient_dob": "1980-07-05",
+   "referring_npi": "1336193416",
+   "requested_service": "Cataract surgery evaluation",
+   "diagnosis_codes": [
+    "H25.11"
+   ],
+   "insurance_id": "PC-6190-2685",
+   "payer": "Pinecrest Family Plan",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1336193416",
+   "name": "FAMILY HEALTH CENTER",
+   "city": "WOODBURY",
+   "state": "NJ",
+   "specialty": "Chiropractor"
+  },
+  "referral_date": "2026-11-18",
+  "look": {
+   "quality": "bad",
+   "turn": 180,
+   "skew": -1.45,
+   "file": "tiff",
+   "cover": false,
+   "seed": 1535185909
+  },
+  "file": "heldout-006.tiff",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-007",
+  "layout": "D",
+  "values": {
+   "patient_name": null,
+   "patient_dob": "2005-07-21",
+   "referring_npi": "1023194065",
+   "requested_service": "Screening colonoscopy",
+   "diagnosis_codes": [
+    "M17.19"
+   ],
+   "insurance_id": "NFY2296628",
+   "payer": "Northfern Mutual",
+   "signature_present": true
+  },
+  "missing_how": {
+   "patient_name": "filler"
+  },
+  "planted": [
+   "bad_code"
+  ],
+  "practice": {
+   "npi": "1023194065",
+   "name": "FAMILY HEALTH OF LAFAYETTE COUNTY",
+   "city": "ARGYLE",
+   "state": "WI",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-11-08",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 1.55,
+   "file": "png",
+   "cover": false,
+   "seed": 281023487
+  },
+  "file": "heldout-007.png",
+  "missing": [
+   "patient_name"
+  ]
+ },
+ {
+  "packet_id": "heldout-008",
+  "layout": "L",
+  "values": {
+   "patient_name": null,
+   "patient_dob": "1993-12-02",
+   "referring_npi": "1063721892",
+   "requested_service": "Neurology consultation",
+   "diagnosis_codes": [
+    "G43.709",
+    "R42",
+    "R56.9"
+   ],
+   "insurance_id": "TW0590029938",
+   "payer": "Tidewell Care",
+   "signature_present": true
+  },
+  "missing_how": {
+   "patient_name": "absent"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1063721892",
+   "name": "REGIONAL MEDICAL CONCEPTS",
+   "city": "CONROE",
+   "state": "TX",
+   "specialty": "Ambulance, Land Transport"
+  },
+  "referral_date": "2026-12-12",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "pdf",
+   "cover": false,
+   "seed": 944818320
+  },
+  "file": "heldout-008.pdf",
+  "missing": [
+   "patient_name"
+  ]
+ },
+ {
+  "packet_id": "heldout-009",
+  "layout": "H",
+  "values": {
+   "patient_name": "Tobin Placeholt",
+   "patient_dob": "1991-12-09",
+   "referring_npi": "1629132402",
+   "requested_service": "Physical therapy evaluation",
+   "diagnosis_codes": [
+    "M75.01",
+    "M54.50"
+   ],
+   "insurance_id": null,
+   "payer": "Harborline Health Plan",
+   "signature_present": true
+  },
+  "missing_how": {
+   "insurance_id": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1629132402",
+   "name": "FAMILY HEALTH ASSOCIATES MIDWIFE",
+   "city": "LEWISTOWN",
+   "state": "PA",
+   "specialty": "Advanced Practice Midwife"
+  },
+  "referral_date": "2026-11-26",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 1.62,
+   "file": "png",
+   "cover": false,
+   "seed": 36444450
+  },
+  "file": "heldout-009.png",
+  "missing": [
+   "insurance_id"
+  ]
+ },
+ {
+  "packet_id": "heldout-010",
+  "layout": "J",
+  "values": {
+   "patient_name": null,
+   "patient_dob": "1974-07-07",
+   "referring_npi": "1999999950",
+   "requested_service": "Cardiology consultation",
+   "diagnosis_codes": [
+    "I20.9",
+    "I48.91"
+   ],
+   "insurance_id": "NFK2913852",
+   "payer": "Northfern Mutual",
+   "signature_present": true
+  },
+  "missing_how": {
+   "patient_name": "blank"
+  },
+  "planted": [
+   "npi_not_registered"
+  ],
+  "practice": {
+   "npi": "1629132402",
+   "name": "FAMILY HEALTH ASSOCIATES MIDWIFE",
+   "city": "LEWISTOWN",
+   "state": "PA",
+   "specialty": "Advanced Practice Midwife"
+  },
+  "referral_date": "2026-12-03",
+  "look": {
+   "quality": "bad",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "tiff",
+   "cover": false,
+   "seed": 1523436901
+  },
+  "file": "heldout-010.tiff",
+  "missing": [
+   "patient_name"
+  ]
+ },
+ {
+  "packet_id": "heldout-011",
+  "layout": "K",
+  "values": {
+   "patient_name": "Ivo Mockridge",
+   "patient_dob": "1969-11-11",
+   "referring_npi": "1999999968",
+   "requested_service": "Physical therapy evaluation",
+   "diagnosis_codes": [
+    "E11",
+    "M75.01"
+   ],
+   "insurance_id": "DRY18726773",
+   "payer": "Bluequarry Insurance",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [
+   "npi_not_registered",
+   "bad_code"
+  ],
+  "practice": {
+   "npi": "1891495594",
+   "name": "REGIONAL MEDICAL EQUIPMENT",
+   "city": "REIDSVILLE",
+   "state": "NC",
+   "specialty": "Durable Medical Equipment & Medical Supplies"
+  },
+  "referral_date": "2026-11-08",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "png",
+   "cover": false,
+   "seed": 1969062377
+  },
+  "file": "heldout-011.png",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-012",
+  "layout": "C",
+  "values": {
+   "patient_name": "Una Yarrowgate",
+   "patient_dob": null,
+   "referring_npi": "1033737382",
+   "requested_service": "CT scan of the abdomen",
+   "diagnosis_codes": [
+    "K21.9",
+    "N20.0",
+    "R31.9"
+   ],
+   "insurance_id": "BBU62829976",
+   "payer": "Bluequarry Insurance",
+   "signature_present": false
+  },
+  "missing_how": {
+   "patient_dob": "absent",
+   "signature_present": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1033737382",
+   "name": "COMMUNITY HEALTH AND WELLNESS LAB",
+   "city": "ATLANTA",
+   "state": "GA",
+   "specialty": "Clinical Medical Laboratory"
+  },
+  "referral_date": "2026-11-29",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.87,
+   "file": "pdf",
+   "cover": false,
+   "seed": 935687305
+  },
+  "file": "heldout-012.pdf",
+  "missing": [
+   "patient_dob",
+   "signature_present"
+  ]
+ },
+ {
+  "packet_id": "heldout-013",
+  "layout": "J",
+  "values": {
+   "patient_name": "Xenia Applegarthen",
+   "patient_dob": "1998-11-01",
+   "referring_npi": "1922078591",
+   "requested_service": "Screening colonoscopy",
+   "diagnosis_codes": [
+    "Z12.11"
+   ],
+   "insurance_id": "NFC7137206",
+   "payer": "Northfern Mutual",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1922078591",
+   "name": "FAMILY HEALTH CONSULTANTS P A",
+   "city": "HOUSTON",
+   "state": "TX",
+   "specialty": "General Acute Care Hospital"
+  },
+  "referral_date": "2026-11-17",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1029878438
+  },
+  "file": "heldout-013.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-014",
+  "layout": "L",
+  "values": {
+   "patient_name": "Hugo Nettlewick",
+   "patient_dob": "1984-02-22",
+   "referring_npi": "1023194065",
+   "requested_service": "Physical therapy evaluation",
+   "diagnosis_codes": [
+    "M54.50",
+    "M25.561",
+    "M75.01"
+   ],
+   "insurance_id": null,
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {
+   "insurance_id": "filler"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1023194065",
+   "name": "FAMILY HEALTH OF LAFAYETTE COUNTY",
+   "city": "ARGYLE",
+   "state": "WI",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-10-26",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 2.04,
+   "file": "pdf",
+   "cover": true,
+   "seed": 1653340033
+  },
+  "file": "heldout-014.pdf",
+  "missing": [
+   "insurance_id"
+  ]
+ },
+ {
+  "packet_id": "heldout-015",
+  "layout": "B",
+  "values": {
+   "patient_name": "Iris Glimmerton",
+   "patient_dob": "1982-01-27",
+   "referring_npi": "1154493856",
+   "requested_service": "Upper eyelid blepharoplasty",
+   "diagnosis_codes": [
+    "H02.831"
+   ],
+   "insurance_id": "175959551-71",
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1154493856",
+   "name": "FAMILY HEALTH CARE CENTER",
+   "city": "FARGO",
+   "state": "ND",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-11-06",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "pdf",
+   "cover": true,
+   "seed": 1684265958
+  },
+  "file": "heldout-015.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-016",
+  "layout": "I",
+  "values": {
+   "patient_name": "Hugo Dunmarrow",
+   "patient_dob": "1945-04-26",
+   "referring_npi": "1760080881",
+   "requested_service": "Upper eyelid blepharoplasty",
+   "diagnosis_codes": [
+    "H02.831"
+   ],
+   "insurance_id": "HBL972208416",
+   "payer": "Harborline Health Plan",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1760080881",
+   "name": "FAMILY HEALTH CARE RESOURCES",
+   "city": "LOS ANGELES",
+   "state": "CA",
+   "specialty": "Clinic/Center, Community Health"
+  },
+  "referral_date": "2026-10-27",
+  "look": {
+   "quality": "bad",
+   "turn": 0,
+   "skew": -1.01,
+   "file": "pdf",
+   "cover": true,
+   "seed": 257427685
+  },
+  "file": "heldout-016.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-017",
+  "layout": "J",
+  "values": {
+   "patient_name": "Una Zephyrdale",
+   "patient_dob": "1954-05-05",
+   "referring_npi": "1063721892",
+   "requested_service": "Hearing evaluation",
+   "diagnosis_codes": [
+    "H93.13",
+    "R42"
+   ],
+   "insurance_id": "NFY1951357",
+   "payer": "Northfern Mutual",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1063721892",
+   "name": "REGIONAL MEDICAL CONCEPTS",
+   "city": "CONROE",
+   "state": "TX",
+   "specialty": "Ambulance, Land Transport"
+  },
+  "referral_date": "2026-11-01",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 1.09,
+   "file": "jpg",
+   "cover": false,
+   "seed": 1626527163
+  },
+  "file": "heldout-017.jpg",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-018",
+  "layout": "L",
+  "values": {
+   "patient_name": "Willa Umberleigh",
+   "patient_dob": "2002-03-03",
+   "referring_npi": "1497281638",
+   "requested_service": "CT scan of the abdomen",
+   "diagnosis_codes": [
+    "K21.9",
+    "N20.0"
+   ],
+   "insurance_id": "TW6176548965",
+   "payer": "Tidewell Care",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1497281638",
+   "name": "FAMILY HEALTH CENTER OF MISSION",
+   "city": "MISSION",
+   "state": "TX",
+   "specialty": "Nurse Practitioner, Family"
+  },
+  "referral_date": "2026-11-18",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": -0.81,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1740321354
+  },
+  "file": "heldout-018.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-019",
+  "layout": "J",
+  "values": {
+   "patient_name": "Hugo Hazelrook",
+   "patient_dob": null,
+   "referring_npi": "1336193416",
+   "requested_service": "MRI of the right knee",
+   "diagnosis_codes": null,
+   "insurance_id": "PC-3142-5343",
+   "payer": null,
+   "signature_present": true
+  },
+  "missing_how": {
+   "payer": "filler",
+   "diagnosis_codes": "blank",
+   "patient_dob": "absent"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1336193416",
+   "name": "FAMILY HEALTH CENTER",
+   "city": "WOODBURY",
+   "state": "NJ",
+   "specialty": "Chiropractor"
+  },
+  "referral_date": "2026-11-30",
+  "look": {
+   "quality": "bad",
+   "turn": 0,
+   "skew": -2.45,
+   "file": "tiff",
+   "cover": false,
+   "seed": 850445571
+  },
+  "file": "heldout-019.tiff",
+  "missing": [
+   "diagnosis_codes",
+   "patient_dob",
+   "payer"
+  ]
+ },
+ {
+  "packet_id": "heldout-020",
+  "layout": "D",
+  "values": {
+   "patient_name": "Finn Nightingstow",
+   "patient_dob": "1976-03-10",
+   "referring_npi": "1891495594",
+   "requested_service": "Cataract surgery evaluation",
+   "diagnosis_codes": [
+    "H25.11"
+   ],
+   "insurance_id": "TW6953013716",
+   "payer": "Tidewell Care",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1891495594",
+   "name": "REGIONAL MEDICAL EQUIPMENT",
+   "city": "REIDSVILLE",
+   "state": "NC",
+   "specialty": "Durable Medical Equipment & Medical Supplies"
+  },
+  "referral_date": "2026-11-01",
+  "look": {
+   "quality": "bad",
+   "turn": 0,
+   "skew": 2.12,
+   "file": "pdf",
+   "cover": true,
+   "seed": 2008541702
+  },
+  "file": "heldout-020.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-021",
+  "layout": "L",
+  "values": {
+   "patient_name": "Zeke Nettlewick",
+   "patient_dob": "1952-09-19",
+   "referring_npi": "1750524369",
+   "requested_service": "Dermatology consultation",
+   "diagnosis_codes": [
+    "L98.9",
+    "L40.9"
+   ],
+   "insurance_id": "687720129-93",
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1750524369",
+   "name": "BARNES-KASSON COUNTY HOSPITAL",
+   "city": "NEW MILFORD",
+   "state": "PA",
+   "specialty": "Clinic/Center"
+  },
+  "referral_date": "2026-10-06",
+  "look": {
+   "quality": "fax",
+   "turn": 180,
+   "skew": -1.56,
+   "file": "pdf",
+   "cover": true,
+   "seed": 475376689
+  },
+  "file": "heldout-021.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-022",
+  "layout": "F",
+  "values": {
+   "patient_name": null,
+   "patient_dob": "1943-04-29",
+   "referring_npi": "1154493856",
+   "requested_service": null,
+   "diagnosis_codes": [
+    "M47.22",
+    "M50.122"
+   ],
+   "insurance_id": "NFF9937001",
+   "payer": "Northfern Mutual",
+   "signature_present": false
+  },
+  "missing_how": {
+   "signature_present": "blank",
+   "patient_name": "blank",
+   "requested_service": "filler"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1154493856",
+   "name": "FAMILY HEALTH CARE CENTER",
+   "city": "FARGO",
+   "state": "ND",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-11-10",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.27,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1261211264
+  },
+  "file": "heldout-022.pdf",
+  "missing": [
+   "patient_name",
+   "requested_service",
+   "signature_present"
+  ]
+ },
+ {
+  "packet_id": "heldout-023",
+  "layout": "A",
+  "values": {
+   "patient_name": "Gwen Drizzlecombe",
+   "patient_dob": null,
+   "referring_npi": null,
+   "requested_service": "Gastroenterology consultation",
+   "diagnosis_codes": [
+    "K75.81"
+   ],
+   "insurance_id": "447749483-81",
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {
+   "patient_dob": "absent",
+   "referring_npi": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1023194065",
+   "name": "FAMILY HEALTH OF LAFAYETTE COUNTY",
+   "city": "ARGYLE",
+   "state": "WI",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-11-18",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": -0.04,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1244400273
+  },
+  "file": "heldout-023.pdf",
+  "missing": [
+   "patient_dob",
+   "referring_npi"
+  ]
+ },
+ {
+  "packet_id": "heldout-024",
+  "layout": "A",
+  "values": {
+   "patient_name": null,
+   "patient_dob": "1990-02-07",
+   "referring_npi": "1376695205",
+   "requested_service": "Dermatology consultation",
+   "diagnosis_codes": [
+    "L98.9"
+   ],
+   "insurance_id": "TW8155564174",
+   "payer": "Tidewell Care",
+   "signature_present": true
+  },
+  "missing_how": {
+   "patient_name": "absent"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1376695205",
+   "name": "MARLETTE REGIONAL HOSPITAL",
+   "city": "BROWN CITY",
+   "state": "MI",
+   "specialty": "Clinic/Center, Rural Health"
+  },
+  "referral_date": "2026-11-25",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "pdf",
+   "cover": true,
+   "seed": 1451027464
+  },
+  "file": "heldout-024.pdf",
+  "missing": [
+   "patient_name"
+  ]
+ },
+ {
+  "packet_id": "heldout-025",
+  "layout": "E",
+  "values": {
+   "patient_name": "Ursa Saltwhistle",
+   "patient_dob": "1971-10-27",
+   "referring_npi": "1023194065",
+   "requested_service": "Spinal neurostimulator implant",
+   "diagnosis_codes": null,
+   "insurance_id": "DPT57067752",
+   "payer": "Bluequarry Insurance",
+   "signature_present": true
+  },
+  "missing_how": {
+   "diagnosis_codes": "absent"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1023194065",
+   "name": "FAMILY HEALTH OF LAFAYETTE COUNTY",
+   "city": "ARGYLE",
+   "state": "WI",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-10-09",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.92,
+   "file": "png",
+   "cover": false,
+   "seed": 442304295
+  },
+  "file": "heldout-025.png",
+  "missing": [
+   "diagnosis_codes"
+  ]
+ },
+ {
+  "packet_id": "heldout-026",
+  "layout": "I",
+  "values": {
+   "patient_name": "Cleo Brindlecroft",
+   "patient_dob": null,
+   "referring_npi": "1265976823",
+   "requested_service": "Dermatology consultation",
+   "diagnosis_codes": [
+    "L40.9"
+   ],
+   "insurance_id": null,
+   "payer": "Tidewell Care",
+   "signature_present": true
+  },
+  "missing_how": {
+   "patient_dob": "absent",
+   "insurance_id": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1265976823",
+   "name": "COMMUNITY HEALTH AND COMFORT CARE",
+   "city": "DAVISON",
+   "state": "MI",
+   "specialty": "Home Health"
+  },
+  "referral_date": "2026-11-21",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": -1.33,
+   "file": "tiff",
+   "cover": false,
+   "seed": 2132321386
+  },
+  "file": "heldout-026.tiff",
+  "missing": [
+   "insurance_id",
+   "patient_dob"
+  ]
+ },
+ {
+  "packet_id": "heldout-027",
+  "layout": "L",
+  "values": {
+   "patient_name": null,
+   "patient_dob": "1995-10-19",
+   "referring_npi": "1154493856",
+   "requested_service": "Spinal neurostimulator implant",
+   "diagnosis_codes": [
+    "G89.29",
+    "M54.16"
+   ],
+   "insurance_id": "NFM3301126",
+   "payer": "Northfern Mutual",
+   "signature_present": false
+  },
+  "missing_how": {
+   "signature_present": "absent",
+   "patient_name": "absent"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1154493856",
+   "name": "FAMILY HEALTH CARE CENTER",
+   "city": "FARGO",
+   "state": "ND",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-12-04",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 2.09,
+   "file": "pdf",
+   "cover": true,
+   "seed": 582755327
+  },
+  "file": "heldout-027.pdf",
+  "missing": [
+   "patient_name",
+   "signature_present"
+  ]
+ },
+ {
+  "packet_id": "heldout-028",
+  "layout": "D",
+  "values": {
+   "patient_name": "Hattie Foxgloveson",
+   "patient_dob": "1976-07-10",
+   "referring_npi": "1336198416",
+   "requested_service": "Panniculectomy consultation",
+   "diagnosis_codes": [
+    "M79.3",
+    "E66.01"
+   ],
+   "insurance_id": "PC-3087-0716",
+   "payer": "Pinecrest Family Plan",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [
+   "npi_check_digit"
+  ],
+  "practice": {
+   "npi": "1336193416",
+   "name": "FAMILY HEALTH CENTER",
+   "city": "WOODBURY",
+   "state": "NJ",
+   "specialty": "Chiropractor"
+  },
+  "referral_date": "2026-10-05",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1155803090
+  },
+  "file": "heldout-028.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-029",
+  "layout": "G",
+  "values": {
+   "patient_name": "Saskia Ombershaw",
+   "patient_dob": "1993-06-20",
+   "referring_npi": "1063407222",
+   "requested_service": "Lumbar facet joint injection",
+   "diagnosis_codes": [
+    "G89.29",
+    "M54.50"
+   ],
+   "insurance_id": "TW3190325773",
+   "payer": "Tidewell Care",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [
+   "npi_check_digit"
+  ],
+  "practice": {
+   "npi": "1063407922",
+   "name": "COMMUNITY HEALTH CLINIC",
+   "city": "STEPHENVILLE",
+   "state": "TX",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-12-04",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "tiff",
+   "cover": false,
+   "seed": 516408879
+  },
+  "file": "heldout-029.tiff",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-030",
+  "layout": "A",
+  "values": {
+   "patient_name": "Quinn Dunmarrow",
+   "patient_dob": "1938-01-15",
+   "referring_npi": "1093269904",
+   "requested_service": null,
+   "diagnosis_codes": [
+    "R94.31"
+   ],
+   "insurance_id": "KWF78378119",
+   "payer": "Bluequarry Insurance",
+   "signature_present": true
+  },
+  "missing_how": {
+   "requested_service": "absent"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1093269904",
+   "name": "COMMUNITY HEALTH CLINIC LUBBOCK",
+   "city": "LUBBOCK",
+   "state": "TX",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-11-23",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "pdf",
+   "cover": true,
+   "seed": 489766097
+  },
+  "file": "heldout-030.pdf",
+  "missing": [
+   "requested_service"
+  ]
+ },
+ {
+  "packet_id": "heldout-031",
+  "layout": "C",
+  "values": {
+   "patient_name": "Elka Zephyrdale",
+   "patient_dob": "1975-12-29",
+   "referring_npi": "1999999950",
+   "requested_service": "Dermatology consultation",
+   "diagnosis_codes": [
+    "G43.7",
+    "L98.9"
+   ],
+   "insurance_id": "NFU6470284",
+   "payer": "Northfern Mutual",
+   "signature_present": false
+  },
+  "missing_how": {
+   "signature_present": "filler"
+  },
+  "planted": [
+   "npi_not_registered",
+   "bad_code"
+  ],
+  "practice": {
+   "npi": "1164158697",
+   "name": "FAMILY HEALTH CARE CORP",
+   "city": "SHERMAN OAKS",
+   "state": "CA",
+   "specialty": "Home Health"
+  },
+  "referral_date": "2026-11-24",
+  "look": {
+   "quality": "bad",
+   "turn": 0,
+   "skew": 0.65,
+   "file": "pdf",
+   "cover": true,
+   "seed": 589336222
+  },
+  "file": "heldout-031.pdf",
+  "missing": [
+   "signature_present"
+  ]
+ },
+ {
+  "packet_id": "heldout-032",
+  "layout": "L",
+  "values": {
+   "patient_name": "Gwen Mosswhittle",
+   "patient_dob": "2000-09-11",
+   "referring_npi": "1972789782",
+   "requested_service": "Hearing evaluation",
+   "diagnosis_codes": [
+    "R42",
+    "H93.13"
+   ],
+   "insurance_id": "NFC3629277",
+   "payer": "Northfern Mutual",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1972789782",
+   "name": "FAMILY HEALTH CENTERS OF SAN DIEGO",
+   "city": "SAN DIEGO",
+   "state": "CA",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-11-28",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 1.62,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1469707324
+  },
+  "file": "heldout-032.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-033",
+  "layout": "E",
+  "values": {
+   "patient_name": "Vera Gossamere",
+   "patient_dob": "1994-12-28",
+   "referring_npi": "1922078591",
+   "requested_service": null,
+   "diagnosis_codes": null,
+   "insurance_id": "062314962-70",
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {
+   "diagnosis_codes": "absent",
+   "requested_service": "filler"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1922078591",
+   "name": "FAMILY HEALTH CONSULTANTS P A",
+   "city": "HOUSTON",
+   "state": "TX",
+   "specialty": "General Acute Care Hospital"
+  },
+  "referral_date": "2026-11-09",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": -0.82,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1834219304
+  },
+  "file": "heldout-033.pdf",
+  "missing": [
+   "diagnosis_codes",
+   "requested_service"
+  ]
+ },
+ {
+  "packet_id": "heldout-034",
+  "layout": "H",
+  "values": {
+   "patient_name": "Thea Feathergale",
+   "patient_dob": "2002-05-20",
+   "referring_npi": "1023194065",
+   "requested_service": null,
+   "diagnosis_codes": [
+    "I87.2"
+   ],
+   "insurance_id": "TW2915724160",
+   "payer": "Tidewell Care",
+   "signature_present": false
+  },
+  "missing_how": {
+   "signature_present": "blank",
+   "requested_service": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1023194065",
+   "name": "FAMILY HEALTH OF LAFAYETTE COUNTY",
+   "city": "ARGYLE",
+   "state": "WI",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-12-04",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 0.66,
+   "file": "pdf",
+   "cover": false,
+   "seed": 452133005
+  },
+  "file": "heldout-034.pdf",
+  "missing": [
+   "requested_service",
+   "signature_present"
+  ]
+ },
+ {
+  "packet_id": "heldout-035",
+  "layout": "I",
+  "values": {
+   "patient_name": "Otto Eldermoth",
+   "patient_dob": "1993-01-21",
+   "referring_npi": "1700069994",
+   "requested_service": "Cardiology consultation",
+   "diagnosis_codes": [
+    "I10"
+   ],
+   "insurance_id": "PC-3156-6767",
+   "payer": "Pinecrest Family Plan",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1700069994",
+   "name": "FAMILY HEALTH AND WELLNESS",
+   "city": "YUBA CITY",
+   "state": "CA",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-12-11",
+  "look": {
+   "quality": "fax",
+   "turn": 270,
+   "skew": 1.46,
+   "file": "png",
+   "cover": false,
+   "seed": 1388573241
+  },
+  "file": "heldout-035.png",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-036",
+  "layout": "D",
+  "values": {
+   "patient_name": "Dov Mockridge",
+   "patient_dob": "1941-08-11",
+   "referring_npi": "1922078291",
+   "requested_service": null,
+   "diagnosis_codes": [
+    "M75.01",
+    "M54.50",
+    "M25.561"
+   ],
+   "insurance_id": "TW5674093076",
+   "payer": "Tidewell Care",
+   "signature_present": true
+  },
+  "missing_how": {
+   "requested_service": "absent"
+  },
+  "planted": [
+   "npi_check_digit"
+  ],
+  "practice": {
+   "npi": "1922078591",
+   "name": "FAMILY HEALTH CONSULTANTS P A",
+   "city": "HOUSTON",
+   "state": "TX",
+   "specialty": "General Acute Care Hospital"
+  },
+  "referral_date": "2026-11-29",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1149929113
+  },
+  "file": "heldout-036.pdf",
+  "missing": [
+   "requested_service"
+  ]
+ },
+ {
+  "packet_id": "heldout-037",
+  "layout": "K",
+  "values": {
+   "patient_name": null,
+   "patient_dob": "1962-05-19",
+   "referring_npi": "1972789782",
+   "requested_service": "CT scan of the abdomen",
+   "diagnosis_codes": [
+    "N20.0"
+   ],
+   "insurance_id": "HBL476603743",
+   "payer": "Harborline Health Plan",
+   "signature_present": true
+  },
+  "missing_how": {
+   "patient_name": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1972789782",
+   "name": "FAMILY HEALTH CENTERS OF SAN DIEGO",
+   "city": "SAN DIEGO",
+   "state": "CA",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-12-07",
+  "look": {
+   "quality": "bad",
+   "turn": 0,
+   "skew": 1.24,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1929149398
+  },
+  "file": "heldout-037.pdf",
+  "missing": [
+   "patient_name"
+  ]
+ },
+ {
+  "packet_id": "heldout-038",
+  "layout": "G",
+  "values": {
+   "patient_name": "Viggo Bramblewit",
+   "patient_dob": "1951-09-01",
+   "referring_npi": "1730166034",
+   "requested_service": "Hearing evaluation",
+   "diagnosis_codes": [
+    "M17.19",
+    "R42"
+   ],
+   "insurance_id": "HBL466886744",
+   "payer": "Harborline Health Plan",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [
+   "bad_code"
+  ],
+  "practice": {
+   "npi": "1730166034",
+   "name": "PEAK VISTA COMMUNITY HEALTH CENTERS",
+   "city": "COLORADO SPRINGS",
+   "state": "CO",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-11-09",
+  "look": {
+   "quality": "bad",
+   "turn": 90,
+   "skew": 0.0,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1463356427
+  },
+  "file": "heldout-038.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-039",
+  "layout": "K",
+  "values": {
+   "patient_name": "Greta Nightingstow",
+   "patient_dob": "1967-05-30",
+   "referring_npi": "1376695205",
+   "requested_service": "Spinal neurostimulator implant",
+   "diagnosis_codes": [
+    "G89.29",
+    "M54.16"
+   ],
+   "insurance_id": null,
+   "payer": null,
+   "signature_present": true
+  },
+  "missing_how": {
+   "payer": "absent",
+   "insurance_id": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1376695205",
+   "name": "MARLETTE REGIONAL HOSPITAL",
+   "city": "BROWN CITY",
+   "state": "MI",
+   "specialty": "Clinic/Center, Rural Health"
+  },
+  "referral_date": "2026-11-01",
+  "look": {
+   "quality": "fax",
+   "turn": 180,
+   "skew": 0.26,
+   "file": "jpg",
+   "cover": false,
+   "seed": 1083764392
+  },
+  "file": "heldout-039.jpg",
+  "missing": [
+   "insurance_id",
+   "payer"
+  ]
+ },
+ {
+  "packet_id": "heldout-040",
+  "layout": "A",
+  "values": {
+   "patient_name": "Bram Pebblethorn",
+   "patient_dob": "1994-11-05",
+   "referring_npi": null,
+   "requested_service": "Physical therapy evaluation",
+   "diagnosis_codes": [
+    "M75.01",
+    "M54.50"
+   ],
+   "insurance_id": null,
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {
+   "referring_npi": "absent",
+   "insurance_id": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1750524369",
+   "name": "BARNES-KASSON COUNTY HOSPITAL",
+   "city": "NEW MILFORD",
+   "state": "PA",
+   "specialty": "Clinic/Center"
+  },
+  "referral_date": "2026-10-21",
+  "look": {
+   "quality": "bad",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1485865218
+  },
+  "file": "heldout-040.pdf",
+  "missing": [
+   "insurance_id",
+   "referring_npi"
+  ]
+ },
+ {
+  "packet_id": "heldout-041",
+  "layout": "G",
+  "values": {
+   "patient_name": "Una Drizzlecombe",
+   "patient_dob": "1974-06-17",
+   "referring_npi": "1982000600",
+   "requested_service": null,
+   "diagnosis_codes": null,
+   "insurance_id": "PC-9505-9120",
+   "payer": "Pinecrest Family Plan",
+   "signature_present": false
+  },
+  "missing_how": {
+   "diagnosis_codes": "absent",
+   "signature_present": "absent",
+   "requested_service": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1982000600",
+   "name": "FAMILY HEALTH AND WELLNESS SERVICES",
+   "city": "SUMMIT",
+   "state": "NJ",
+   "specialty": "Community/Behavioral Health"
+  },
+  "referral_date": "2026-10-10",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": -0.48,
+   "file": "pdf",
+   "cover": false,
+   "seed": 2106214131
+  },
+  "file": "heldout-041.pdf",
+  "missing": [
+   "diagnosis_codes",
+   "requested_service",
+   "signature_present"
+  ]
+ },
+ {
+  "packet_id": "heldout-042",
+  "layout": "K",
+  "values": {
+   "patient_name": "Viggo Saltwhistle",
+   "patient_dob": "1938-07-07",
+   "referring_npi": "1629132402",
+   "requested_service": "Rhinoplasty evaluation",
+   "diagnosis_codes": [
+    "J34.2"
+   ],
+   "insurance_id": "FJY88928407",
+   "payer": "Bluequarry Insurance",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1629132402",
+   "name": "FAMILY HEALTH ASSOCIATES MIDWIFE",
+   "city": "LEWISTOWN",
+   "state": "PA",
+   "specialty": "Advanced Practice Midwife"
+  },
+  "referral_date": "2026-11-11",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": -1.62,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1406636258
+  },
+  "file": "heldout-042.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-043",
+  "layout": "G",
+  "values": {
+   "patient_name": "Felix Mosswhittle",
+   "patient_dob": "1954-05-05",
+   "referring_npi": "1730166034",
+   "requested_service": "Gastroenterology consultation",
+   "diagnosis_codes": [
+    "R13.10",
+    "K21.9",
+    "K75.81"
+   ],
+   "insurance_id": "684171213-53",
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1730166034",
+   "name": "PEAK VISTA COMMUNITY HEALTH CENTERS",
+   "city": "COLORADO SPRINGS",
+   "state": "CO",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-10-05",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "tiff",
+   "cover": false,
+   "seed": 1345258846
+  },
+  "file": "heldout-043.tiff",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-044",
+  "layout": "E",
+  "values": {
+   "patient_name": "Kaia Cinderhollow",
+   "patient_dob": "1997-11-20",
+   "referring_npi": null,
+   "requested_service": "Upper eyelid blepharoplasty",
+   "diagnosis_codes": [
+    "H02.831"
+   ],
+   "insurance_id": "HBL799631521",
+   "payer": "Harborline Health Plan",
+   "signature_present": true
+  },
+  "missing_how": {
+   "referring_npi": "filler"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1508840497",
+   "name": "FAMILY HEALTH CARE",
+   "city": "DENTON",
+   "state": "TX",
+   "specialty": "Nurse Practitioner, Obstetrics & Gynecology"
+  },
+  "referral_date": "2026-10-29",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": -1.62,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1707320441
+  },
+  "file": "heldout-044.pdf",
+  "missing": [
+   "referring_npi"
+  ]
+ },
+ {
+  "packet_id": "heldout-045",
+  "layout": "I",
+  "values": {
+   "patient_name": "Edda Dunmarrow",
+   "patient_dob": "1949-11-30",
+   "referring_npi": "1265976823",
+   "requested_service": "Dermatology consultation",
+   "diagnosis_codes": [
+    "L40.9"
+   ],
+   "insurance_id": "PNN70368409",
+   "payer": "Bluequarry Insurance",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1265976823",
+   "name": "COMMUNITY HEALTH AND COMFORT CARE",
+   "city": "DAVISON",
+   "state": "MI",
+   "specialty": "Home Health"
+  },
+  "referral_date": "2026-12-12",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 0.86,
+   "file": "pdf",
+   "cover": true,
+   "seed": 1302980621
+  },
+  "file": "heldout-045.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-046",
+  "layout": "L",
+  "values": {
+   "patient_name": "Petra Tumbledown",
+   "patient_dob": "1991-02-14",
+   "referring_npi": "1144631326",
+   "requested_service": "Hematology consultation",
+   "diagnosis_codes": [
+    "D64.9"
+   ],
+   "insurance_id": null,
+   "payer": "Harborline Health Plan",
+   "signature_present": true
+  },
+  "missing_how": {
+   "insurance_id": "filler"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1144631326",
+   "name": "COMMUNITY HEALTH ALLIANCE",
+   "city": "ROSEBURG",
+   "state": "OR",
+   "specialty": "Community/Behavioral Health"
+  },
+  "referral_date": "2026-11-04",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": -2.21,
+   "file": "tiff",
+   "cover": false,
+   "seed": 848835004
+  },
+  "file": "heldout-046.tiff",
+  "missing": [
+   "insurance_id"
+  ]
+ },
+ {
+  "packet_id": "heldout-047",
+  "layout": "B",
+  "values": {
+   "patient_name": "Juno Yarrowgate",
+   "patient_dob": "1942-10-24",
+   "referring_npi": "1164158697",
+   "requested_service": "Screening colonoscopy",
+   "diagnosis_codes": [
+    "Z12.11"
+   ],
+   "insurance_id": "EBR85309098",
+   "payer": "Bluequarry Insurance",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1164158697",
+   "name": "FAMILY HEALTH CARE CORP",
+   "city": "SHERMAN OAKS",
+   "state": "CA",
+   "specialty": "Home Health"
+  },
+  "referral_date": "2026-11-22",
+  "look": {
+   "quality": "bad",
+   "turn": 0,
+   "skew": -2.28,
+   "file": "pdf",
+   "cover": true,
+   "seed": 1591959488
+  },
+  "file": "heldout-047.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-048",
+  "layout": "J",
+  "values": {
+   "patient_name": "Quinn Brindlecroft",
+   "patient_dob": "1970-01-20",
+   "referring_npi": null,
+   "requested_service": "Neurology consultation",
+   "diagnosis_codes": [
+    "Z99.999"
+   ],
+   "insurance_id": "PC-5605-6047",
+   "payer": "Pinecrest Family Plan",
+   "signature_present": true
+  },
+  "missing_how": {
+   "referring_npi": "absent"
+  },
+  "planted": [
+   "bad_code"
+  ],
+  "practice": {
+   "npi": "1477901833",
+   "name": "THEDACARE MEDICAL CENTER BERLIN",
+   "city": "BERLIN",
+   "state": "WI",
+   "specialty": "General Acute Care Hospital, Rural"
+  },
+  "referral_date": "2026-11-07",
+  "look": {
+   "quality": "clean",
+   "turn": 180,
+   "skew": -0.43,
+   "file": "pdf",
+   "cover": false,
+   "seed": 2105424358
+  },
+  "file": "heldout-048.pdf",
+  "missing": [
+   "referring_npi"
+  ]
+ },
+ {
+  "packet_id": "heldout-049",
+  "layout": "J",
+  "values": {
+   "patient_name": null,
+   "patient_dob": "1948-06-18",
+   "referring_npi": "1336193416",
+   "requested_service": "Physical therapy evaluation",
+   "diagnosis_codes": [
+    "M25.561",
+    "M75.01"
+   ],
+   "insurance_id": "TW0608100373",
+   "payer": "Tidewell Care",
+   "signature_present": true
+  },
+  "missing_how": {
+   "patient_name": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1336193416",
+   "name": "FAMILY HEALTH CENTER",
+   "city": "WOODBURY",
+   "state": "NJ",
+   "specialty": "Chiropractor"
+  },
+  "referral_date": "2026-11-24",
+  "look": {
+   "quality": "bad",
+   "turn": 0,
+   "skew": 1.78,
+   "file": "tiff",
+   "cover": false,
+   "seed": 164683284
+  },
+  "file": "heldout-049.tiff",
+  "missing": [
+   "patient_name"
+  ]
+ },
+ {
+  "packet_id": "heldout-050",
+  "layout": "C",
+  "values": {
+   "patient_name": "Leona Hollowbeck",
+   "patient_dob": "1970-12-14",
+   "referring_npi": "1487105912",
+   "requested_service": null,
+   "diagnosis_codes": [
+    "Z12.11"
+   ],
+   "insurance_id": "PC-7159-5797",
+   "payer": "Pinecrest Family Plan",
+   "signature_present": true
+  },
+  "missing_how": {
+   "requested_service": "absent"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1487105912",
+   "name": "COMMUNITY HEALTH HUB",
+   "city": "JERMYN",
+   "state": "PA",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-10-09",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "pdf",
+   "cover": false,
+   "seed": 407155177
+  },
+  "file": "heldout-050.pdf",
+  "missing": [
+   "requested_service"
+  ]
+ },
+ {
+  "packet_id": "heldout-051",
+  "layout": "I",
+  "values": {
+   "patient_name": "Willa Drizzlecombe",
+   "patient_dob": "2005-03-20",
+   "referring_npi": "1245667120",
+   "requested_service": "Vein ablation of the left leg",
+   "diagnosis_codes": [
+    "I83.812"
+   ],
+   "insurance_id": "NFH0920465",
+   "payer": "Northfern Mutual",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1245667120",
+   "name": "COMMUNITY HEALTH ASSOCIATES",
+   "city": "TOWANDA",
+   "state": "PA",
+   "specialty": "Nurse Practitioner"
+  },
+  "referral_date": "2026-11-18",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1554714955
+  },
+  "file": "heldout-051.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-052",
+  "layout": "C",
+  "values": {
+   "patient_name": "Saskia Nettlewick",
+   "patient_dob": "1992-05-28",
+   "referring_npi": "1750304846",
+   "requested_service": null,
+   "diagnosis_codes": [
+    "H02.831"
+   ],
+   "insurance_id": null,
+   "payer": "Pinecrest Family Plan",
+   "signature_present": true
+  },
+  "missing_how": {
+   "insurance_id": "absent",
+   "requested_service": "absent"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1750304846",
+   "name": "FAMILY HEALTH CENTER LLP",
+   "city": "RIO GRANDE CITY",
+   "state": "TX",
+   "specialty": "Clinic/Center, Rural Health"
+  },
+  "referral_date": "2026-11-08",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 1.92,
+   "file": "pdf",
+   "cover": true,
+   "seed": 1996617981
+  },
+  "file": "heldout-052.pdf",
+  "missing": [
+   "insurance_id",
+   "requested_service"
+  ]
+ },
+ {
+  "packet_id": "heldout-053",
+  "layout": "I",
+  "values": {
+   "patient_name": "Zora Mockridge",
+   "patient_dob": null,
+   "referring_npi": null,
+   "requested_service": "MRI of the right knee",
+   "diagnosis_codes": null,
+   "insurance_id": "CFM94341837",
+   "payer": "Bluequarry Insurance",
+   "signature_present": true
+  },
+  "missing_how": {
+   "referring_npi": "absent",
+   "patient_dob": "absent",
+   "diagnosis_codes": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1982000600",
+   "name": "FAMILY HEALTH AND WELLNESS SERVICES",
+   "city": "SUMMIT",
+   "state": "NJ",
+   "specialty": "Community/Behavioral Health"
+  },
+  "referral_date": "2026-11-20",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.63,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1527855540
+  },
+  "file": "heldout-053.pdf",
+  "missing": [
+   "diagnosis_codes",
+   "patient_dob",
+   "referring_npi"
+  ]
+ },
+ {
+  "packet_id": "heldout-054",
+  "layout": "J",
+  "values": {
+   "patient_name": null,
+   "patient_dob": "1974-08-20",
+   "referring_npi": "1922425891",
+   "requested_service": "Dermatology consultation",
+   "diagnosis_codes": null,
+   "insurance_id": "NFE7027495",
+   "payer": "Northfern Mutual",
+   "signature_present": true
+  },
+  "missing_how": {
+   "diagnosis_codes": "filler",
+   "patient_name": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1922425891",
+   "name": "REGIONAL MEDICAL ONCOLOGY CENTER",
+   "city": "WILSON",
+   "state": "NC",
+   "specialty": "Pharmacy Technician"
+  },
+  "referral_date": "2026-12-03",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 0.07,
+   "file": "pdf",
+   "cover": false,
+   "seed": 516146845
+  },
+  "file": "heldout-054.pdf",
+  "missing": [
+   "diagnosis_codes",
+   "patient_name"
+  ]
+ },
+ {
+  "packet_id": "heldout-055",
+  "layout": "F",
+  "values": {
+   "patient_name": "Otto Saltwhistle",
+   "patient_dob": "1966-03-17",
+   "referring_npi": "1265976823",
+   "requested_service": "Hearing evaluation",
+   "diagnosis_codes": null,
+   "insurance_id": "TW4922193504",
+   "payer": "Tidewell Care",
+   "signature_present": true
+  },
+  "missing_how": {
+   "diagnosis_codes": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1265976823",
+   "name": "COMMUNITY HEALTH AND COMFORT CARE",
+   "city": "DAVISON",
+   "state": "MI",
+   "specialty": "Home Health"
+  },
+  "referral_date": "2026-10-06",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": -0.27,
+   "file": "pdf",
+   "cover": false,
+   "seed": 690253498
+  },
+  "file": "heldout-055.pdf",
+  "missing": [
+   "diagnosis_codes"
+  ]
+ },
+ {
+  "packet_id": "heldout-056",
+  "layout": "B",
+  "values": {
+   "patient_name": "Nell Thistlevane",
+   "patient_dob": "1940-02-28",
+   "referring_npi": "1033471412",
+   "requested_service": "Lumbar facet joint injection",
+   "diagnosis_codes": [
+    "G89.29",
+    "M54.50"
+   ],
+   "insurance_id": "PC-3675-0395",
+   "payer": "Pinecrest Family Plan",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1033471412",
+   "name": "COMMUNITY HEALTH SERVICES",
+   "city": "MEADVILLE",
+   "state": "PA",
+   "specialty": "Dentist"
+  },
+  "referral_date": "2026-10-14",
+  "look": {
+   "quality": "bad",
+   "turn": 0,
+   "skew": 2.19,
+   "file": "pdf",
+   "cover": false,
+   "seed": 319583804
+  },
+  "file": "heldout-056.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-057",
+  "layout": "K",
+  "values": {
+   "patient_name": "Remy Mosswhittle",
+   "patient_dob": "2001-07-25",
+   "referring_npi": "1477901833",
+   "requested_service": "Spinal neurostimulator implant",
+   "diagnosis_codes": [
+    "M54.16",
+    "G89.29"
+   ],
+   "insurance_id": "PC-3646-4790",
+   "payer": "Pinecrest Family Plan",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1477901833",
+   "name": "THEDACARE MEDICAL CENTER BERLIN",
+   "city": "BERLIN",
+   "state": "WI",
+   "specialty": "General Acute Care Hospital, Rural"
+  },
+  "referral_date": "2026-12-12",
+  "look": {
+   "quality": "bad",
+   "turn": 0,
+   "skew": 2.13,
+   "file": "pdf",
+   "cover": false,
+   "seed": 462489962
+  },
+  "file": "heldout-057.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-058",
+  "layout": "H",
+  "values": {
+   "patient_name": "Kaia Applegarthen",
+   "patient_dob": "1951-08-18",
+   "referring_npi": "1235318353",
+   "requested_service": "Endocrinology consultation",
+   "diagnosis_codes": [
+    "E11.65"
+   ],
+   "insurance_id": "778501217-32",
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1235318353",
+   "name": "COMMUNITY HEALTH CARE",
+   "city": "MONROE",
+   "state": "NY",
+   "specialty": "Nursing Care"
+  },
+  "referral_date": "2026-10-22",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "png",
+   "cover": false,
+   "seed": 1581549333
+  },
+  "file": "heldout-058.png",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-059",
+  "layout": "L",
+  "values": {
+   "patient_name": "Quinn Lanternby",
+   "patient_dob": "1957-12-10",
+   "referring_npi": "1033737382",
+   "requested_service": "Pulmonary function test",
+   "diagnosis_codes": [
+    "J45.909",
+    "J45.20"
+   ],
+   "insurance_id": null,
+   "payer": "Harborline Health Plan",
+   "signature_present": true
+  },
+  "missing_how": {
+   "insurance_id": "filler"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1033737382",
+   "name": "COMMUNITY HEALTH AND WELLNESS LAB",
+   "city": "ATLANTA",
+   "state": "GA",
+   "specialty": "Clinical Medical Laboratory"
+  },
+  "referral_date": "2026-11-28",
+  "look": {
+   "quality": "clean",
+   "turn": 90,
+   "skew": 0.0,
+   "file": "pdf",
+   "cover": false,
+   "seed": 838241438
+  },
+  "file": "heldout-059.pdf",
+  "missing": [
+   "insurance_id"
+  ]
+ },
+ {
+  "packet_id": "heldout-060",
+  "layout": "G",
+  "values": {
+   "patient_name": "Remy Nettlewick",
+   "patient_dob": "1953-07-18",
+   "referring_npi": "1760080881",
+   "requested_service": null,
+   "diagnosis_codes": [
+    "I48.91",
+    "R94.31"
+   ],
+   "insurance_id": "HBL830380654",
+   "payer": null,
+   "signature_present": false
+  },
+  "missing_how": {
+   "requested_service": "blank",
+   "signature_present": "absent",
+   "payer": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1760080881",
+   "name": "FAMILY HEALTH CARE RESOURCES",
+   "city": "LOS ANGELES",
+   "state": "CA",
+   "specialty": "Clinic/Center, Community Health"
+  },
+  "referral_date": "2026-11-14",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "png",
+   "cover": false,
+   "seed": 1426095141
+  },
+  "file": "heldout-060.png",
+  "missing": [
+   "payer",
+   "requested_service",
+   "signature_present"
+  ]
+ },
+ {
+  "packet_id": "heldout-061",
+  "layout": "J",
+  "values": {
+   "patient_name": "Leona Juniperson",
+   "patient_dob": "1952-08-15",
+   "referring_npi": "1134182140",
+   "requested_service": "Endocrinology consultation",
+   "diagnosis_codes": [
+    "E05.00",
+    "E03.9",
+    "E11.9"
+   ],
+   "insurance_id": "992052900-69",
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1134182140",
+   "name": "DELAWARE COUNTY MEMORIAL HOSPITAL",
+   "city": "MANCHESTER",
+   "state": "IA",
+   "specialty": "Hospice Care, Community Based"
+  },
+  "referral_date": "2026-12-05",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "jpg",
+   "cover": false,
+   "seed": 1908400864
+  },
+  "file": "heldout-061.jpg",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-062",
+  "layout": "J",
+  "values": {
+   "patient_name": "Vera Larkspindle",
+   "patient_dob": null,
+   "referring_npi": "1033140488",
+   "requested_service": "Pulmonary function test",
+   "diagnosis_codes": [
+    "M54.5"
+   ],
+   "insurance_id": "935597768-92",
+   "payer": null,
+   "signature_present": true
+  },
+  "missing_how": {
+   "patient_dob": "absent",
+   "payer": "blank"
+  },
+  "planted": [
+   "bad_code"
+  ],
+  "practice": {
+   "npi": "1033140488",
+   "name": "FRANKLIN HOSPITAL DISTRICT",
+   "city": "BENTON",
+   "state": "IL",
+   "specialty": "Clinic/Center, Rural Health"
+  },
+  "referral_date": "2026-11-30",
+  "look": {
+   "quality": "fax",
+   "turn": 180,
+   "skew": -1.95,
+   "file": "tiff",
+   "cover": false,
+   "seed": 821888155
+  },
+  "file": "heldout-062.tiff",
+  "missing": [
+   "patient_dob",
+   "payer"
+  ]
+ },
+ {
+  "packet_id": "heldout-063",
+  "layout": "C",
+  "values": {
+   "patient_name": "Basil Nightingstow",
+   "patient_dob": "2005-04-17",
+   "referring_npi": "1629132402",
+   "requested_service": "Cataract surgery evaluation",
+   "diagnosis_codes": [
+    "H25.11"
+   ],
+   "insurance_id": "NFN6746304",
+   "payer": "Northfern Mutual",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1629132402",
+   "name": "FAMILY HEALTH ASSOCIATES MIDWIFE",
+   "city": "LEWISTOWN",
+   "state": "PA",
+   "specialty": "Advanced Practice Midwife"
+  },
+  "referral_date": "2026-11-26",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 1.82,
+   "file": "pdf",
+   "cover": false,
+   "seed": 959585123
+  },
+  "file": "heldout-063.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-064",
+  "layout": "B",
+  "values": {
+   "patient_name": "Hugo Quillmarsh",
+   "patient_dob": "1976-09-09",
+   "referring_npi": "1629132402",
+   "requested_service": "Screening colonoscopy",
+   "diagnosis_codes": [
+    "Z12.11"
+   ],
+   "insurance_id": "TW1288222072",
+   "payer": "Tidewell Care",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1629132402",
+   "name": "FAMILY HEALTH ASSOCIATES MIDWIFE",
+   "city": "LEWISTOWN",
+   "state": "PA",
+   "specialty": "Advanced Practice Midwife"
+  },
+  "referral_date": "2026-11-21",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1785956797
+  },
+  "file": "heldout-064.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-065",
+  "layout": "I",
+  "values": {
+   "patient_name": "Dov Foxgloveson",
+   "patient_dob": null,
+   "referring_npi": "1144631326",
+   "requested_service": "Hearing evaluation",
+   "diagnosis_codes": [
+    "H93.13",
+    "R42"
+   ],
+   "insurance_id": null,
+   "payer": "Northfern Mutual",
+   "signature_present": true
+  },
+  "missing_how": {
+   "insurance_id": "filler",
+   "patient_dob": "filler"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1144631326",
+   "name": "COMMUNITY HEALTH ALLIANCE",
+   "city": "ROSEBURG",
+   "state": "OR",
+   "specialty": "Community/Behavioral Health"
+  },
+  "referral_date": "2026-10-12",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": -0.19,
+   "file": "jpg",
+   "cover": false,
+   "seed": 90382435
+  },
+  "file": "heldout-065.jpg",
+  "missing": [
+   "insurance_id",
+   "patient_dob"
+  ]
+ },
+ {
+  "packet_id": "heldout-066",
+  "layout": "A",
+  "values": {
+   "patient_name": "Viggo Lanternby",
+   "patient_dob": "1969-08-19",
+   "referring_npi": "1972877017",
+   "requested_service": "Orthopedic surgery consultation",
+   "diagnosis_codes": [
+    "M17.11"
+   ],
+   "insurance_id": "WEP99000892",
+   "payer": "Bluequarry Insurance",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1972877017",
+   "name": "THE INSTITUTE FOR FAMILY HEALTH",
+   "city": "NEW YORK",
+   "state": "NY",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-11-07",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 1.93,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1052265478
+  },
+  "file": "heldout-066.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-067",
+  "layout": "I",
+  "values": {
+   "patient_name": "Iris Yarrowgate",
+   "patient_dob": "1979-06-01",
+   "referring_npi": "1999999984",
+   "requested_service": "Cardiology consultation",
+   "diagnosis_codes": [
+    "I10",
+    "R07.89"
+   ],
+   "insurance_id": "XRB56253874",
+   "payer": "Bluequarry Insurance",
+   "signature_present": false
+  },
+  "missing_how": {
+   "signature_present": "absent"
+  },
+  "planted": [
+   "npi_not_registered"
+  ],
+  "practice": {
+   "npi": "1750304846",
+   "name": "FAMILY HEALTH CENTER LLP",
+   "city": "RIO GRANDE CITY",
+   "state": "TX",
+   "specialty": "Clinic/Center, Rural Health"
+  },
+  "referral_date": "2026-10-08",
+  "look": {
+   "quality": "clean",
+   "turn": 90,
+   "skew": -2.37,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1145909671
+  },
+  "file": "heldout-067.pdf",
+  "missing": [
+   "signature_present"
+  ]
+ },
+ {
+  "packet_id": "heldout-068",
+  "layout": "J",
+  "values": {
+   "patient_name": "Otto Nightingstow",
+   "patient_dob": "1979-09-10",
+   "referring_npi": "1063721892",
+   "requested_service": "Overnight sleep study",
+   "diagnosis_codes": [
+    "E11",
+    "G47.33"
+   ],
+   "insurance_id": "TW4731889764",
+   "payer": "Tidewell Care",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [
+   "bad_code"
+  ],
+  "practice": {
+   "npi": "1063721892",
+   "name": "REGIONAL MEDICAL CONCEPTS",
+   "city": "CONROE",
+   "state": "TX",
+   "specialty": "Ambulance, Land Transport"
+  },
+  "referral_date": "2026-12-13",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "png",
+   "cover": false,
+   "seed": 1818258137
+  },
+  "file": "heldout-068.png",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-069",
+  "layout": "K",
+  "values": {
+   "patient_name": null,
+   "patient_dob": "1998-05-02",
+   "referring_npi": "1033140488",
+   "requested_service": "Rhinoplasty evaluation",
+   "diagnosis_codes": [
+    "J34.2"
+   ],
+   "insurance_id": "HBL412638877",
+   "payer": "Harborline Health Plan",
+   "signature_present": true
+  },
+  "missing_how": {
+   "patient_name": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1033140488",
+   "name": "FRANKLIN HOSPITAL DISTRICT",
+   "city": "BENTON",
+   "state": "IL",
+   "specialty": "Clinic/Center, Rural Health"
+  },
+  "referral_date": "2026-11-11",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "pdf",
+   "cover": true,
+   "seed": 651539400
+  },
+  "file": "heldout-069.pdf",
+  "missing": [
+   "patient_name"
+  ]
+ },
+ {
+  "packet_id": "heldout-070",
+  "layout": "H",
+  "values": {
+   "patient_name": "Hattie Glimmerton",
+   "patient_dob": "1984-07-03",
+   "referring_npi": "1710399977",
+   "requested_service": "Orthopedic surgery consultation",
+   "diagnosis_codes": [
+    "M17.11",
+    "G56.01",
+    "M75.101"
+   ],
+   "insurance_id": "HBL737272501",
+   "payer": "Harborline Health Plan",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1710399977",
+   "name": "COASTAL FAMILY HEALTH CENTER",
+   "city": "CLATSKANIE",
+   "state": "OR",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-12-07",
+  "look": {
+   "quality": "fax",
+   "turn": 270,
+   "skew": 0.52,
+   "file": "pdf",
+   "cover": true,
+   "seed": 696141444
+  },
+  "file": "heldout-070.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-071",
+  "layout": "J",
+  "values": {
+   "patient_name": "Nell Eldermoth",
+   "patient_dob": "1981-01-24",
+   "referring_npi": "1346803954",
+   "requested_service": "Cervical fusion consultation",
+   "diagnosis_codes": [
+    "M48.02"
+   ],
+   "insurance_id": "TW7915996490",
+   "payer": "Tidewell Care",
+   "signature_present": false
+  },
+  "missing_how": {
+   "signature_present": "filler"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1346803954",
+   "name": "COMMUNITY HEALTH CARE FOUNDATION",
+   "city": "SAN BERNARDINO",
+   "state": "CA",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-10-27",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 1.89,
+   "file": "tiff",
+   "cover": false,
+   "seed": 1193709832
+  },
+  "file": "heldout-071.tiff",
+  "missing": [
+   "signature_present"
+  ]
+ },
+ {
+  "packet_id": "heldout-072",
+  "layout": "J",
+  "values": {
+   "patient_name": "Gwen Lanternby",
+   "patient_dob": "2000-04-15",
+   "referring_npi": "1154493856",
+   "requested_service": "Physical therapy evaluation",
+   "diagnosis_codes": [
+    "M54.50",
+    "M25.561"
+   ],
+   "insurance_id": "PC-6913-9428",
+   "payer": "Pinecrest Family Plan",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1154493856",
+   "name": "FAMILY HEALTH CARE CENTER",
+   "city": "FARGO",
+   "state": "ND",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-10-21",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": -1.23,
+   "file": "tiff",
+   "cover": false,
+   "seed": 1488279605
+  },
+  "file": "heldout-072.tiff",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-073",
+  "layout": "I",
+  "values": {
+   "patient_name": "Jonas Velvetoak",
+   "patient_dob": "1963-10-03",
+   "referring_npi": null,
+   "requested_service": "Cardiology consultation",
+   "diagnosis_codes": [
+    "I10"
+   ],
+   "insurance_id": "TW2107462057",
+   "payer": null,
+   "signature_present": false
+  },
+  "missing_how": {
+   "payer": "absent",
+   "signature_present": "blank",
+   "referring_npi": "absent"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1730166034",
+   "name": "PEAK VISTA COMMUNITY HEALTH CENTERS",
+   "city": "COLORADO SPRINGS",
+   "state": "CO",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-11-13",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 2.19,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1827766927
+  },
+  "file": "heldout-073.pdf",
+  "missing": [
+   "payer",
+   "referring_npi",
+   "signature_present"
+  ]
+ },
+ {
+  "packet_id": "heldout-074",
+  "layout": "I",
+  "values": {
+   "patient_name": null,
+   "patient_dob": "1985-12-15",
+   "referring_npi": "1023194065",
+   "requested_service": "Cervical fusion consultation",
+   "diagnosis_codes": [
+    "M48.02",
+    "M47.22",
+    "M50.122"
+   ],
+   "insurance_id": "BJB61913465",
+   "payer": "Bluequarry Insurance",
+   "signature_present": true
+  },
+  "missing_how": {
+   "patient_name": "absent"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1023194065",
+   "name": "FAMILY HEALTH OF LAFAYETTE COUNTY",
+   "city": "ARGYLE",
+   "state": "WI",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-12-06",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "png",
+   "cover": false,
+   "seed": 1724414620
+  },
+  "file": "heldout-074.png",
+  "missing": [
+   "patient_name"
+  ]
+ },
+ {
+  "packet_id": "heldout-075",
+  "layout": "H",
+  "values": {
+   "patient_name": "Bram Tumbledown",
+   "patient_dob": "2002-10-14",
+   "referring_npi": "1700069994",
+   "requested_service": null,
+   "diagnosis_codes": [
+    "E66.01",
+    "I10",
+    "G47.33"
+   ],
+   "insurance_id": "977542597-94",
+   "payer": "Summit Vale Health",
+   "signature_present": false
+  },
+  "missing_how": {
+   "signature_present": "blank",
+   "requested_service": "filler"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1700069994",
+   "name": "FAMILY HEALTH AND WELLNESS",
+   "city": "YUBA CITY",
+   "state": "CA",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-10-26",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "pdf",
+   "cover": false,
+   "seed": 46604349
+  },
+  "file": "heldout-075.pdf",
+  "missing": [
+   "requested_service",
+   "signature_present"
+  ]
+ },
+ {
+  "packet_id": "heldout-076",
+  "layout": "B",
+  "values": {
+   "patient_name": "Gwen Vexwater",
+   "patient_dob": "1996-11-12",
+   "referring_npi": "1629132402",
+   "requested_service": "Cardiology consultation",
+   "diagnosis_codes": [
+    "I10",
+    "I48.91"
+   ],
+   "insurance_id": "JYK52612059",
+   "payer": "Bluequarry Insurance",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1629132402",
+   "name": "FAMILY HEALTH ASSOCIATES MIDWIFE",
+   "city": "LEWISTOWN",
+   "state": "PA",
+   "specialty": "Advanced Practice Midwife"
+  },
+  "referral_date": "2026-12-08",
+  "look": {
+   "quality": "fax",
+   "turn": 180,
+   "skew": 0.03,
+   "file": "pdf",
+   "cover": false,
+   "seed": 269325412
+  },
+  "file": "heldout-076.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-077",
+  "layout": "K",
+  "values": {
+   "patient_name": "Felix Oakenfable",
+   "patient_dob": null,
+   "referring_npi": "1700069994",
+   "requested_service": "Lumbar facet joint injection",
+   "diagnosis_codes": [
+    "G89.29",
+    "M47.816",
+    "M54.50"
+   ],
+   "insurance_id": "NFP0267485",
+   "payer": "Northfern Mutual",
+   "signature_present": true
+  },
+  "missing_how": {
+   "patient_dob": "absent"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1700069994",
+   "name": "FAMILY HEALTH AND WELLNESS",
+   "city": "YUBA CITY",
+   "state": "CA",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-11-27",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 2.38,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1026383979
+  },
+  "file": "heldout-077.pdf",
+  "missing": [
+   "patient_dob"
+  ]
+ },
+ {
+  "packet_id": "heldout-078",
+  "layout": "D",
+  "values": {
+   "patient_name": "Nell Saltwhistle",
+   "patient_dob": "1943-11-01",
+   "referring_npi": "1760080881",
+   "requested_service": "Gastroenterology consultation",
+   "diagnosis_codes": [
+    "M17.19"
+   ],
+   "insurance_id": "HBL317284953",
+   "payer": "Harborline Health Plan",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [
+   "bad_code"
+  ],
+  "practice": {
+   "npi": "1760080881",
+   "name": "FAMILY HEALTH CARE RESOURCES",
+   "city": "LOS ANGELES",
+   "state": "CA",
+   "specialty": "Clinic/Center, Community Health"
+  },
+  "referral_date": "2026-11-09",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "png",
+   "cover": false,
+   "seed": 1313095562
+  },
+  "file": "heldout-078.png",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-079",
+  "layout": "B",
+  "values": {
+   "patient_name": "Dario Eldermoth",
+   "patient_dob": "1971-08-17",
+   "referring_npi": "1346803954",
+   "requested_service": "Screening colonoscopy",
+   "diagnosis_codes": [
+    "Z12.11"
+   ],
+   "insurance_id": null,
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {
+   "insurance_id": "absent"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1346803954",
+   "name": "COMMUNITY HEALTH CARE FOUNDATION",
+   "city": "SAN BERNARDINO",
+   "state": "CA",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-11-09",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": -0.06,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1064795371
+  },
+  "file": "heldout-079.pdf",
+  "missing": [
+   "insurance_id"
+  ]
+ },
+ {
+  "packet_id": "heldout-080",
+  "layout": "K",
+  "values": {
+   "patient_name": "Jonas Fauxley",
+   "patient_dob": "1991-07-14",
+   "referring_npi": null,
+   "requested_service": "Physical therapy evaluation",
+   "diagnosis_codes": [
+    "M54.50",
+    "M25.561",
+    "M75.01"
+   ],
+   "insurance_id": "CCD64089921",
+   "payer": "Bluequarry Insurance",
+   "signature_present": true
+  },
+  "missing_how": {
+   "referring_npi": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1033140488",
+   "name": "FRANKLIN HOSPITAL DISTRICT",
+   "city": "BENTON",
+   "state": "IL",
+   "specialty": "Clinic/Center, Rural Health"
+  },
+  "referral_date": "2026-12-07",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 1.46,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1642099314
+  },
+  "file": "heldout-080.pdf",
+  "missing": [
+   "referring_npi"
+  ]
+ },
+ {
+  "packet_id": "heldout-081",
+  "layout": "H",
+  "values": {
+   "patient_name": "Ursa Bramblewit",
+   "patient_dob": "1937-04-11",
+   "referring_npi": null,
+   "requested_service": "Orthopedic surgery consultation",
+   "diagnosis_codes": null,
+   "insurance_id": "PC-6165-4628",
+   "payer": "Pinecrest Family Plan",
+   "signature_present": true
+  },
+  "missing_how": {
+   "referring_npi": "filler",
+   "diagnosis_codes": "absent"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1437326097",
+   "name": "COMMUNITY HEALTH INITIATIVES",
+   "city": "GLENWOOD SPRINGS",
+   "state": "CO",
+   "specialty": "Clinic/Center, Rehabilitation, Substance Use Disorder"
+  },
+  "referral_date": "2026-10-25",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 1.74,
+   "file": "pdf",
+   "cover": false,
+   "seed": 592348618
+  },
+  "file": "heldout-081.pdf",
+  "missing": [
+   "diagnosis_codes",
+   "referring_npi"
+  ]
+ },
+ {
+  "packet_id": "heldout-082",
+  "layout": "A",
+  "values": {
+   "patient_name": "Yusuf Vexwater",
+   "patient_dob": "1962-02-11",
+   "referring_npi": "1972789782",
+   "requested_service": "Hematology consultation",
+   "diagnosis_codes": [
+    "D64.9"
+   ],
+   "insurance_id": "HBL313042623",
+   "payer": "Harborline Health Plan",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1972789782",
+   "name": "FAMILY HEALTH CENTERS OF SAN DIEGO",
+   "city": "SAN DIEGO",
+   "state": "CA",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-11-19",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": -0.83,
+   "file": "pdf",
+   "cover": false,
+   "seed": 455033213
+  },
+  "file": "heldout-082.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-083",
+  "layout": "K",
+  "values": {
+   "patient_name": "Dov Hazelrook",
+   "patient_dob": "1973-08-04",
+   "referring_npi": "1487105912",
+   "requested_service": "Cardiology consultation",
+   "diagnosis_codes": [
+    "I20.9",
+    "I48.91",
+    "R07.89"
+   ],
+   "insurance_id": "ENB86744659",
+   "payer": "Bluequarry Insurance",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1487105912",
+   "name": "COMMUNITY HEALTH HUB",
+   "city": "JERMYN",
+   "state": "PA",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-10-31",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": -2.48,
+   "file": "png",
+   "cover": false,
+   "seed": 154247581
+  },
+  "file": "heldout-083.png",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-084",
+  "layout": "K",
+  "values": {
+   "patient_name": "Edda Quillmarsh",
+   "patient_dob": "1942-03-01",
+   "referring_npi": "1063407922",
+   "requested_service": "Cervical fusion consultation",
+   "diagnosis_codes": [
+    "M48.02",
+    "M47.22"
+   ],
+   "insurance_id": "HBL273036077",
+   "payer": "Harborline Health Plan",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1063407922",
+   "name": "COMMUNITY HEALTH CLINIC",
+   "city": "STEPHENVILLE",
+   "state": "TX",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-10-31",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": -1.94,
+   "file": "png",
+   "cover": false,
+   "seed": 1859295674
+  },
+  "file": "heldout-084.png",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-085",
+  "layout": "C",
+  "values": {
+   "patient_name": "Mina Hazelrook",
+   "patient_dob": "1997-02-12",
+   "referring_npi": "1326138314",
+   "requested_service": "Physical therapy evaluation",
+   "diagnosis_codes": [
+    "M25.561",
+    "M54.50"
+   ],
+   "insurance_id": "474474582-02",
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1326138314",
+   "name": "LANE COUNTY OREGON",
+   "city": "SPRINGFIELD",
+   "state": "OR",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-10-12",
+  "look": {
+   "quality": "bad",
+   "turn": 270,
+   "skew": 0.0,
+   "file": "jpg",
+   "cover": false,
+   "seed": 1452016261
+  },
+  "file": "heldout-085.jpg",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-086",
+  "layout": "E",
+  "values": {
+   "patient_name": "Gwen Drizzlecombe",
+   "patient_dob": "1937-06-10",
+   "referring_npi": "1999999984",
+   "requested_service": "Rhinoplasty evaluation",
+   "diagnosis_codes": [
+    "J34.2"
+   ],
+   "insurance_id": "PC-5784-8984",
+   "payer": "Pinecrest Family Plan",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [
+   "npi_not_registered"
+  ],
+  "practice": {
+   "npi": "1154493856",
+   "name": "FAMILY HEALTH CARE CENTER",
+   "city": "FARGO",
+   "state": "ND",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-10-28",
+  "look": {
+   "quality": "bad",
+   "turn": 0,
+   "skew": -0.6,
+   "file": "jpg",
+   "cover": false,
+   "seed": 157122526
+  },
+  "file": "heldout-086.jpg",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-087",
+  "layout": "E",
+  "values": {
+   "patient_name": "Cleo Inkwhistle",
+   "patient_dob": "1968-11-25",
+   "referring_npi": "1033737382",
+   "requested_service": "MRI of the lumbar spine",
+   "diagnosis_codes": [
+    "M54.50",
+    "M54.16",
+    "G89.29"
+   ],
+   "insurance_id": "NFA9049973",
+   "payer": "Northfern Mutual",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1033737382",
+   "name": "COMMUNITY HEALTH AND WELLNESS LAB",
+   "city": "ATLANTA",
+   "state": "GA",
+   "specialty": "Clinical Medical Laboratory"
+  },
+  "referral_date": "2026-12-12",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": -1.99,
+   "file": "pdf",
+   "cover": true,
+   "seed": 1250202324
+  },
+  "file": "heldout-087.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-088",
+  "layout": "F",
+  "values": {
+   "patient_name": "Ivo Tumbledown",
+   "patient_dob": "1977-02-27",
+   "referring_npi": "1235318353",
+   "requested_service": "Cardiology consultation",
+   "diagnosis_codes": [
+    "Z99.999"
+   ],
+   "insurance_id": "PC-0308-9319",
+   "payer": "Pinecrest Family Plan",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [
+   "bad_code"
+  ],
+  "practice": {
+   "npi": "1235318353",
+   "name": "COMMUNITY HEALTH CARE",
+   "city": "MONROE",
+   "state": "NY",
+   "specialty": "Nursing Care"
+  },
+  "referral_date": "2026-10-15",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": -2.46,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1111817848
+  },
+  "file": "heldout-088.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-089",
+  "layout": "I",
+  "values": {
+   "patient_name": "Greta Rushmallow",
+   "patient_dob": "2004-09-24",
+   "referring_npi": "1730166034",
+   "requested_service": "Cataract surgery evaluation",
+   "diagnosis_codes": [
+    "H25.11"
+   ],
+   "insurance_id": "NFC0537995",
+   "payer": "Northfern Mutual",
+   "signature_present": false
+  },
+  "missing_how": {
+   "signature_present": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1730166034",
+   "name": "PEAK VISTA COMMUNITY HEALTH CENTERS",
+   "city": "COLORADO SPRINGS",
+   "state": "CO",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-11-07",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "tiff",
+   "cover": false,
+   "seed": 156204438
+  },
+  "file": "heldout-089.tiff",
+  "missing": [
+   "signature_present"
+  ]
+ },
+ {
+  "packet_id": "heldout-090",
+  "layout": "F",
+  "values": {
+   "patient_name": "Leona Lanternby",
+   "patient_dob": "2000-08-28",
+   "referring_npi": "1023194065",
+   "requested_service": "Hearing evaluation",
+   "diagnosis_codes": [
+    "H93.13",
+    "R42"
+   ],
+   "insurance_id": "TW9433738795",
+   "payer": null,
+   "signature_present": false
+  },
+  "missing_how": {
+   "payer": "absent",
+   "signature_present": "absent"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1023194065",
+   "name": "FAMILY HEALTH OF LAFAYETTE COUNTY",
+   "city": "ARGYLE",
+   "state": "WI",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-11-18",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": -2.1,
+   "file": "tiff",
+   "cover": false,
+   "seed": 552128399
+  },
+  "file": "heldout-090.tiff",
+  "missing": [
+   "payer",
+   "signature_present"
+  ]
+ },
+ {
+  "packet_id": "heldout-091",
+  "layout": "I",
+  "values": {
+   "patient_name": "Yusuf Mosswhittle",
+   "patient_dob": "1984-10-11",
+   "referring_npi": "1999999950",
+   "requested_service": "Lumbar facet joint injection",
+   "diagnosis_codes": [
+    "M47.816",
+    "G89.29"
+   ],
+   "insurance_id": "536702831-64",
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [
+   "npi_not_registered"
+  ],
+  "practice": {
+   "npi": "1033737382",
+   "name": "COMMUNITY HEALTH AND WELLNESS LAB",
+   "city": "ATLANTA",
+   "state": "GA",
+   "specialty": "Clinical Medical Laboratory"
+  },
+  "referral_date": "2026-10-14",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.84,
+   "file": "jpg",
+   "cover": false,
+   "seed": 269325877
+  },
+  "file": "heldout-091.jpg",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-092",
+  "layout": "E",
+  "values": {
+   "patient_name": "Bram Zephyrdale",
+   "patient_dob": "1965-09-06",
+   "referring_npi": "1265976823",
+   "requested_service": "Orthopedic surgery consultation",
+   "diagnosis_codes": [
+    "G56.01",
+    "M17.11",
+    "M75.101"
+   ],
+   "insurance_id": "NFW0386695",
+   "payer": "Northfern Mutual",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1265976823",
+   "name": "COMMUNITY HEALTH AND COMFORT CARE",
+   "city": "DAVISON",
+   "state": "MI",
+   "specialty": "Home Health"
+  },
+  "referral_date": "2026-10-28",
+  "look": {
+   "quality": "clean",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "jpg",
+   "cover": false,
+   "seed": 1222905712
+  },
+  "file": "heldout-092.jpg",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-093",
+  "layout": "G",
+  "values": {
+   "patient_name": "Remy Placeholt",
+   "patient_dob": "1963-05-06",
+   "referring_npi": "1093093465",
+   "requested_service": "Screening colonoscopy",
+   "diagnosis_codes": [
+    "Z12.11"
+   ],
+   "insurance_id": "EAW87958393",
+   "payer": "Bluequarry Insurance",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [
+   "npi_check_digit"
+  ],
+  "practice": {
+   "npi": "1093043465",
+   "name": "COMMUNITY HEALTH ASSOC",
+   "city": "CLARKSTON",
+   "state": "WA",
+   "specialty": "Pharmacy, Community/Retail Pharmacy"
+  },
+  "referral_date": "2026-10-24",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "pdf",
+   "cover": false,
+   "seed": 274073750
+  },
+  "file": "heldout-093.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-094",
+  "layout": "A",
+  "values": {
+   "patient_name": null,
+   "patient_dob": null,
+   "referring_npi": "1144631326",
+   "requested_service": "Rhinoplasty evaluation",
+   "diagnosis_codes": [
+    "J34.2"
+   ],
+   "insurance_id": "TW7594762128",
+   "payer": "Tidewell Care",
+   "signature_present": false
+  },
+  "missing_how": {
+   "patient_dob": "filler",
+   "signature_present": "blank",
+   "patient_name": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1144631326",
+   "name": "COMMUNITY HEALTH ALLIANCE",
+   "city": "ROSEBURG",
+   "state": "OR",
+   "specialty": "Community/Behavioral Health"
+  },
+  "referral_date": "2026-11-27",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": -1.99,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1514094129
+  },
+  "file": "heldout-094.pdf",
+  "missing": [
+   "patient_dob",
+   "patient_name",
+   "signature_present"
+  ]
+ },
+ {
+  "packet_id": "heldout-095",
+  "layout": "K",
+  "values": {
+   "patient_name": "Opal Glimmerton",
+   "patient_dob": "1997-10-15",
+   "referring_npi": "1730166034",
+   "requested_service": "Spinal neurostimulator implant",
+   "diagnosis_codes": [
+    "G89.29",
+    "M54.16"
+   ],
+   "insurance_id": "638311452-34",
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1730166034",
+   "name": "PEAK VISTA COMMUNITY HEALTH CENTERS",
+   "city": "COLORADO SPRINGS",
+   "state": "CO",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-10-16",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": -0.88,
+   "file": "jpg",
+   "cover": false,
+   "seed": 644787137
+  },
+  "file": "heldout-095.jpg",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-096",
+  "layout": "D",
+  "values": {
+   "patient_name": "Xenia Applegarthen",
+   "patient_dob": "2002-04-30",
+   "referring_npi": "1326138314",
+   "requested_service": "Upper eyelid blepharoplasty",
+   "diagnosis_codes": [
+    "H02.831"
+   ],
+   "insurance_id": "HBL367704935",
+   "payer": "Harborline Health Plan",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1326138314",
+   "name": "LANE COUNTY OREGON",
+   "city": "SPRINGFIELD",
+   "state": "OR",
+   "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+  },
+  "referral_date": "2026-10-21",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": 0.0,
+   "file": "pdf",
+   "cover": true,
+   "seed": 1304972226
+  },
+  "file": "heldout-096.pdf",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-097",
+  "layout": "F",
+  "values": {
+   "patient_name": "Hugo Juniperson",
+   "patient_dob": "1991-06-13",
+   "referring_npi": "1023194065",
+   "requested_service": "Echocardiogram",
+   "diagnosis_codes": [
+    "R07.9"
+   ],
+   "insurance_id": "NFE1896669",
+   "payer": "Northfern Mutual",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1023194065",
+   "name": "FAMILY HEALTH OF LAFAYETTE COUNTY",
+   "city": "ARGYLE",
+   "state": "WI",
+   "specialty": "Family Medicine"
+  },
+  "referral_date": "2026-10-16",
+  "look": {
+   "quality": "fax",
+   "turn": 180,
+   "skew": 0.54,
+   "file": "jpg",
+   "cover": false,
+   "seed": 1616726428
+  },
+  "file": "heldout-097.jpg",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-098",
+  "layout": "L",
+  "values": {
+   "patient_name": "Viggo Mockridge",
+   "patient_dob": "1950-02-27",
+   "referring_npi": "1033471412",
+   "requested_service": "Gastroenterology consultation",
+   "diagnosis_codes": [
+    "K75.81"
+   ],
+   "insurance_id": "800259104-97",
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1033471412",
+   "name": "COMMUNITY HEALTH SERVICES",
+   "city": "MEADVILLE",
+   "state": "PA",
+   "specialty": "Dentist"
+  },
+  "referral_date": "2026-11-10",
+  "look": {
+   "quality": "bad",
+   "turn": 0,
+   "skew": 1.66,
+   "file": "png",
+   "cover": false,
+   "seed": 1879719022
+  },
+  "file": "heldout-098.png",
+  "missing": []
+ },
+ {
+  "packet_id": "heldout-099",
+  "layout": "K",
+  "values": {
+   "patient_name": null,
+   "patient_dob": null,
+   "referring_npi": "1629132402",
+   "requested_service": "Rhinoplasty evaluation",
+   "diagnosis_codes": [
+    "J34.2"
+   ],
+   "insurance_id": "451915502-54",
+   "payer": "Summit Vale Health",
+   "signature_present": true
+  },
+  "missing_how": {
+   "patient_dob": "absent",
+   "patient_name": "blank"
+  },
+  "planted": [],
+  "practice": {
+   "npi": "1629132402",
+   "name": "FAMILY HEALTH ASSOCIATES MIDWIFE",
+   "city": "LEWISTOWN",
+   "state": "PA",
+   "specialty": "Advanced Practice Midwife"
+  },
+  "referral_date": "2026-11-04",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": -0.92,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1610561745
+  },
+  "file": "heldout-099.pdf",
+  "missing": [
+   "patient_dob",
+   "patient_name"
+  ]
+ },
+ {
+  "packet_id": "heldout-100",
+  "layout": "I",
+  "values": {
+   "patient_name": "Gwen Wickerstrand",
+   "patient_dob": "2004-12-21",
+   "referring_npi": "1265976823",
+   "requested_service": "Rhinoplasty evaluation",
+   "diagnosis_codes": [
+    "J34.2"
+   ],
+   "insurance_id": "KTX36784316",
+   "payer": "Bluequarry Insurance",
+   "signature_present": true
+  },
+  "missing_how": {},
+  "planted": [],
+  "practice": {
+   "npi": "1265976823",
+   "name": "COMMUNITY HEALTH AND COMFORT CARE",
+   "city": "DAVISON",
+   "state": "MI",
+   "specialty": "Home Health"
+  },
+  "referral_date": "2026-10-14",
+  "look": {
+   "quality": "fax",
+   "turn": 0,
+   "skew": -1.45,
+   "file": "pdf",
+   "cover": false,
+   "seed": 1276351471
+  },
+  "file": "heldout-100.pdf",
+  "missing": []
+ }
+]

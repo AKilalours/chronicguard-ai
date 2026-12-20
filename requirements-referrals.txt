@@ -1,0 +1,6 @@
+# Referral intake only (src/referrals). Kept apart from requirements.txt so the hosted triage app does not change.
+cryptography==51.0.1
+numpy==2.5.5
+pillow==13.0.0
+pypdfium2==5.15.2
+pytest==9.2.0

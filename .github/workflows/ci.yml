@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  referrals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-referrals.txt
+      - run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr
+      - run: pip install -r requirements-referrals.txt
+      - run: pytest tests/referrals -q
+
+  syntax:
+    # The older modules have no tests yet: at least every file must compile.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m compileall -q src api dashboard data notebooks generate_report.py
+
+  audit:
+    # Known vulnerabilities in the exact versions referral intake uses.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit && pip-audit -r requirements-referrals.txt
