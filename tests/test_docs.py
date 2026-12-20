@@ -25,19 +25,21 @@ def results():
         "referrals_heldout", "ingestion", "dbt_tests", "governance", "monitoring", "stall_reasons"))
     rules, rows = fax["totals"]["rules"], load["rows"]
     missing = rules["missing_counts"]
-    caught = sum(int(v.split(" of ")[0]) for v in mon["caught"].values())
+    caught = sum(int(v["all days"].split(" of ")[0]) for v in mon["caught"].values())
     assert rows == {**rows, **load["source_counts"]} and all(load["passed"].values())
     assert all(not any(p["differences"].values()) for p in load["parity"].values())
     assert gov["leaks"]["analyst"] == gov["leaks"]["ops"] == 0
-    assert mon["expected_to_be_missed_caught"]["20 one referral lost"] == "0 of 3"
-    assert mon["expected_to_be_missed_caught"]["21 times five hours early"] == "0 of 3"
+    hard = {k: v["all days"] for k, v in mon["expected_to_be_missed_caught"].items()}
+    assert hard["26 one referral lost before the sender counted"] == hard["27 times five hours early, sender's counts agree"] == "0 of 6"
+    planted = 6 * len(mon["caught"])
+    assert {k: v["all days"] for k, v in mon["caught"].items() if v["all days"] != "6 of 6"} == {"21 times five hours early": "5 of 6"}
     assert dbt["pass_on_clean_data"] == dbt["fail_on_planted_row"] == dbt["tests"]
-    assert caught == 3 * len(mon["caught"]) and not fax["ship_rule"]["full_system_ships"]
+    assert caught == planted - 1 and not mon["passed"]["every listed fault caught"] and not fax["ship_rule"]["full_system_ships"]
     assert stall["score"]["main_reason_right"] == stall["score"]["referrals"]
     marts = dbt["mart_rows"]
     assert (marts["patient"], marts["encounter"], marts["claim"]) == (rows["fhir_patient"], rows["fhir_encounter"], rows["fhir_claim"])
     numbers = {0, rows["fhir_patient"], rows["fhir_encounter"], rows["fhir_claim"], rows["csv_claim_line"], rows["csv_coverage"],
-               rows["csv_payer"], rows["adt_event"], rows["referral"], dbt["tests"], gov["attempts_per_role"], caught, mon["clean_days"], mon["false_alarms"],
+               rows["csv_payer"], rows["adt_event"], rows["referral"], dbt["tests"], gov["attempts_per_role"], caught, planted, mon["clean_days"], mon["false_alarms"],
                stall["score"]["referrals"], stall["counts"]["simulated (all 600)"]["referrals"],
                missing["correct"], missing["true"], missing["reported"], missing["reported"] - missing["correct"]}
     return {f"{n:,}" for n in numbers} | {f"{rules['field_accuracy']:.1%}", "13.3%"} | {str(n) for n in numbers}

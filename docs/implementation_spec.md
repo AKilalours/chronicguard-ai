@@ -76,7 +76,7 @@ named person can release an unusual row volume; nothing else can be waved throug
 | FHIR and claims CSV agree | 0 differences | 0, after one wrong assumption in the check was fixed | `results/ingestion.json` |
 | Every dbt test can fail | 70 of 70 | 70 of 70 | `results/dbt_tests.json` |
 | Analyst and ops see no real value | 0 in 252 tries each | 0 on the second run; **the first run failed** | `results/governance.json` |
-| Listed faults caught | 54 of 54 | 54 of 54 | `results/monitoring.json` |
+| Listed faults caught | 144 of 144 | **failed**, 143: shifted times were missed on one day | `results/monitoring.json` |
 | False alarms | at most 2 in 91 days | 1 | `results/monitoring.json` |
 | Main stuck reason right | 95% | 300 of 300, on data this project wrote itself | `results/stall_reasons.json` |
 | Fuller fax reader replaces rules | more accurate and misses no more | **failed**, so it is off | `results/referrals_heldout.json` |
@@ -84,7 +84,8 @@ named person can release an unusual row volume; nothing else can be waved throug
 ## 8. Known gaps
 
 - **Fax reading is weak:** 50.6% of fields right, 13.3% on unseen forms.
-- **Quiet data faults get through:** one lost referral was never noticed (0 of 3), nor were times shifted by five hours (0 of 3).
+- **Quiet data faults get through:** a referral lost before the sender counted was never noticed (0 of 6). Shifted times are noticed only
+  if a record lands on another day. The visit-hours check caught nothing on this data.
 - **Masking is not de-identification:** visit dates stay, and they hint at the birth date of young children.
 - **The tests are friendlier than real life:** one author wrote the data and the software.
 - Full X12 conformance is not claimed. The official guide was not used.
@@ -93,7 +94,7 @@ named person can release an unusual row volume; nothing else can be waved throug
 
 1. Walk through [the workflow](workflow_before_after.md) with the people who do it, and correct the "before" column.
 2. Security and legal review, and agreements about patient data. This project makes no claim of HIPAA compliance ([safeguards](hipaa.md)).
-3. Replace simulated arrivals with the clinic's real export. Ask the sender for a record count with each delivery; it would catch lost records.
+3. Replace simulated arrivals with the clinic's real export. Ask the sender for record counts with each delivery. The lost-record check depends on them.
 4. Use the clinic's own logins, and put each role's file where only that role can open it.
 5. Run beside the current process with a person checking everything. Measure errors on the clinic's own forms before relying on it.
 6. Set the alarm limits from the clinic's own days. Weekends and holidays will need their own.

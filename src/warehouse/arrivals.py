@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import csv
+import hashlib
+import json
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -18,6 +20,24 @@ DATED = {"fhir_encounter": "started_at", "fhir_claim": "billed_from", "csv_claim
 def slice_for(today: date) -> date:
     """The simulated day for a real day, for runs that keep nothing between them."""
     return DAYS[(today - date(2026, 12, 20)).days % len(DAYS)]
+
+
+def fingerprint(table: str, rows: list[dict]) -> str:
+    """One short code for the set of record IDs, whatever their order."""
+    key = TABLES[table][1]
+    return hashlib.sha256("\n".join(sorted("/".join(r[k] or "" for k in key) for r in rows)).encode()).hexdigest()[:16]
+
+
+def manifest(folder: Path, day: date) -> None:
+    """What a sender would state about its own delivery: counts and fingerprints, made from the files as they are now."""
+    tables, old = {}, 0
+    for t in TABLES:
+        with open(folder / f"{t}.csv", newline="") as f:
+            rows = list(csv.DictReader(f))
+        tables[t] = {"records": len(rows), "ids": fingerprint(t, rows)}
+        if t in ("fhir_encounter", "fhir_claim"):
+            tables[t]["not_from_this_day"] = sum(r[DATED[t]][:10] != day.isoformat() for r in rows)
+    (folder / "MANIFEST.json").write_text(json.dumps({"day": day.isoformat(), "time_zone": "UTC", "tables": tables}, indent=1) + "\n")
 
 
 class Arrivals:
@@ -53,4 +73,6 @@ class Arrivals:
         return self._write(out, lambda d: d < before.isoformat(), True)
 
     def delivery(self, day: date, out: Path) -> Path:
-        return self._write(out, lambda d: d == day.isoformat(), False)
+        self._write(out, lambda d: d == day.isoformat(), False)
+        manifest(out, day)
+        return out

@@ -1,8 +1,8 @@
-"""Plant every fault on three days, and run all 91 clean days: the pass rule of docs/decisions.md, entry 9.
+"""Plant every fault on six days, and run all 91 clean days: the pass rule of docs/decisions.md, entry 13.
 
-    python -m src.warehouse.check_monitoring --report results/monitoring.json      # about three minutes
+    python -m src.warehouse.check_monitoring --report results/monitoring.json      # about four minutes
 
-Four parts run side by side, each with its own warehouse.
+Six parts run side by side, each with its own warehouse.
 """
 
 from __future__ import annotations
@@ -16,11 +16,11 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from .arrivals import DAYS, Arrivals
-from .faults import ALL, EXPECTED, FAULT_DAYS, HARD
+from .faults import ALL, EXPECTED, FAULT_DAYS, HARD, OLD_DAYS
 from .landing import LANDING
 from .pipeline import Pipeline
 
-PARTS = 4
+PARTS = 6
 
 
 def clean_days(landing: Path, days: list[date]) -> list[dict]:
@@ -59,7 +59,13 @@ def check(landing: Path = LANDING, days: list[date] = DAYS, fault_days: list[dat
         faults = [pool.submit(planted, landing, d, names[i::2]) for d in fault_days for i in range(2)]
         clean = [pool.submit(clean_days, landing, days[i:i + size]) for i in range(0, len(days), size)]
         runs, quiet = [r for f in faults for r in f.result()], [r for f in clean for r in f.result()]
-    tally = {n: f"{sum(r['caught'] for r in runs if r['fault'] == n)} of {len(fault_days)}" for n in names}
+    old = {str(d) for d in OLD_DAYS}
+
+    def count(name: str, days: set[str]) -> str:
+        found = [r["caught"] for r in runs if r["fault"] == name and r["day"] in days]
+        return f"{sum(found)} of {len(found)}"
+    every = {str(d) for d in fault_days}
+    tally = {n: {"all days": count(n, every), "old days": count(n, every & old), "new days": count(n, every - old)} for n in names}
     alarms = [r for r in quiet if r["alert"]]
     missed = [r for r in runs if r["fault"] in EXPECTED and not r["caught"]]
     return {"measured": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "clean_days": len(quiet), "false_alarms": len(alarms),
