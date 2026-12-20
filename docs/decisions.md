@@ -428,3 +428,16 @@ as expected in the table above.
 **Development half:** 298 of 300 right at first. The two misses were broken files from the generator: it ended lines with an apostrophe while
 the patient's name had one in it. The parser refused them, which is right. The generator was corrected; the parser and classifier were not
 changed.
+
+### Result (held-out half scored once, 2026-12-19, `results/stall_reasons.json`): passed
+
+| | Held-out, 300 referrals |
+|---|---|
+| Main reason right | 300 of 300 |
+| Coverage read right | 255 of 255 payer answers |
+| Unusable answers called inactive | 0 of 24 |
+| CMS sample (independent) | all 7 coverage questions and the header as read by hand, after one fix |
+
+**Do not read 100% as "works in real life".** I wrote both the answers and the reader. It shows that the parts fit together and that
+unclear answers stay "could not check". The one independent file broke the parser on first contact, which says more about what real payers
+would do.

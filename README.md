@@ -209,8 +209,31 @@ Quiet faults get through. The alarm limits were also chosen after seeing these d
 The same job runs once a day as a free GitHub Action. It can only read this repository; its output is a workflow artifact. GitHub turns
 scheduled Actions off after 60 days without activity in a public repository.
 
-**Main limit:** FHIR and CSV come from the same generator and this project writes the simulated referrals, so results look
-better here than they would on real clinic data.
+### Why is a referral stuck?
+
+Each referral gets all its reasons, and the first one to fix as the main one:
+
+| Main reason | 600 simulated | 300 fax packets |
+|---|---|---|
+| Missing or wrong information | 220 | 184 |
+| Coverage inactive | 47 | not asked |
+| Could not check coverage | 28 | not asked |
+| Prior authorization likely | 110 | 37 |
+| Ready to schedule | 195 | 79 |
+
+Coverage is read from an X12 271 answer. If the payer rejects the request or the file is broken, the result is "could not check
+coverage", never "inactive". Nothing is sent to a payer; the answers are simulated, marked as tests and name no real insurer. The structure
+follows the public CMS guide; full conformance is not claimed.
+
+**Scored once on 300 held-out referrals:** main reason right 300 of 300, unusable answers called inactive 0 of 24
+([`results/stall_reasons.json`](results/stall_reasons.json)). **Checked on CMS's published sample:** all answers as read by hand, after the parser
+stopped on it the first time.
+
+### Main limit
+
+**This project writes the simulated referrals, the payer answers and the program that reads them. So the scores look better than they
+would in real life.** The CMS sample is the only independent check, and it found a problem. FHIR and claims data also come from one
+generator. Nothing here has been tried with a real clinic.
 
 ```bash
 pip install -r requirements-referrals.txt -r requirements-warehouse.txt
@@ -220,6 +243,7 @@ dbt build --project-dir dbt --profiles-dir dbt                                # 
 python -m src.warehouse.check_dbt                                             # plant a bad row for every test
 python -m src.warehouse.governance build                                       # one masked file per role
 python -m src.warehouse.check_governance                                      # try to get real values out
+python -m src.referrals.score_stall --half dev                                # why referrals are stuck
 python -m src.warehouse.check_monitoring                                      # plant every fault, 3 minutes
 pytest tests/warehouse
 
