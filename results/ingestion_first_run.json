@@ -1,0 +1,99 @@
+{
+ "measured": "2026-12-20",
+ "warehouse": "duckdb",
+ "rows": {
+  "fhir_patient": 1000,
+  "fhir_encounter": 22637,
+  "fhir_claim": 36049,
+  "csv_claim": 36049,
+  "csv_claim_line": 238656,
+  "csv_coverage": 36904,
+  "csv_payer": 10,
+  "adt_event": 7,
+  "referral": 900
+ },
+ "source_counts": {
+  "fhir_patient": 1000,
+  "fhir_encounter": 22637,
+  "fhir_claim": 36049,
+  "csv_claim": 36049,
+  "csv_claim_line": 238656,
+  "csv_coverage": 36904,
+  "csv_payer": 10,
+  "adt_event": 7
+ },
+ "parity": {
+  "patients": {
+   "only_in_fhir": 0,
+   "only_in_csv": 0,
+   "in_both": 1000,
+   "differences": {
+    "birth_date": 0,
+    "sex": 0
+   },
+   "examples": {}
+  },
+  "encounters": {
+   "only_in_fhir": 0,
+   "only_in_csv": 0,
+   "in_both": 22637,
+   "differences": {
+    "patient": 0,
+    "start": 0,
+    "end": 0,
+    "type_code": 0
+   },
+   "examples": {}
+  },
+  "claims": {
+   "only_in_fhir": 0,
+   "only_in_csv": 0,
+   "in_both": 36049,
+   "differences": {
+    "patient": 0,
+    "encounter": 0,
+    "time": 0,
+    "payer": 3706
+   },
+   "examples": {
+    "payer": [
+     [
+      "00b7eef0-32dc-95fd-0491-4f8e2e8fc047",
+      "NO_INSURANCE",
+      null
+     ],
+     [
+      "00b7eef0-32dc-95fd-0bb1-777936e696db",
+      "NO_INSURANCE",
+      null
+     ],
+     [
+      "00b7eef0-32dc-95fd-23d7-9c0c2cf8c47b",
+      "NO_INSURANCE",
+      null
+     ]
+    ]
+   }
+  }
+ },
+ "dropped_identifiers": {
+  "ssn": {
+   "in_source": 1000,
+   "in_warehouse": 0
+  },
+  "drivers": {
+   "in_source": 806,
+   "in_warehouse": 0
+  },
+  "passport": {
+   "in_source": 758,
+   "in_warehouse": 0
+  }
+ },
+ "passed": {
+  "1 nothing lost": true,
+  "2 two sources agree": false,
+  "3 loading twice changes nothing": true,
+  "4 no dropped identifier": true
+ }
+}

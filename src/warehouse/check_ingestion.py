@@ -50,7 +50,7 @@ def when(s: str) -> str:
 
 def compare(wh, source: Path) -> dict:
     """FHIR rows in the warehouse against the CSV files, record by record."""
-    payer = {r["Id"]: r["NAME"] for r in table(source, "payers")} | {"0": "NO_INSURANCE"}    # decision 6
+    payer = {r["Id"]: r["NAME"] for r in table(source, "payers")} | {"": "NO_INSURANCE"}    # decision 6
     pairs = {
         "patients": ("SELECT patient_id, birth_date, sex FROM raw.fhir_patient", ["birth_date", "sex"],
                      {r["Id"]: (r["BIRTHDATE"], r["GENDER"]) for r in table(source, "patients")}),

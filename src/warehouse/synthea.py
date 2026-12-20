@@ -2,7 +2,9 @@
 
     python -m src.warehouse.synthea          # needs Java 17 or newer; downloads 200 MB once, writes about 1 GB
 
-The version, its checksum and the seeds are fixed here, so everybody gets the same patients.
+The version, its checksum and the seeds are fixed here. Two runs of 20 patients gave the same patients, encounters, claims
+and coverage periods. Claim lines are not fully repeatable: Synthea gives some of them other IDs and payment methods each
+time. So load one generated set, and do not load claim lines of a second run on top of it.
 """
 
 from __future__ import annotations

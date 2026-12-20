@@ -138,6 +138,39 @@ The vision model is needed only to repeat the development measurement ([setup](d
 
 ---
 
+## Clinic data warehouse (EHR, claims, referrals)
+
+> **All patients are invented or Synthea-generated.** The 1,000 EHR patients come from
+> [Synthea](https://github.com/synthetichealth/synthea), a generator of made-up patients. The ADT messages are public test
+> messages. No real patient data is used anywhere.
+
+| Source | What | Where it comes from |
+|---|---|---|
+| FHIR R4 bundles | 1,000 patients, 22,637 encounters, 36,049 claims | Synthea 4.0.0 (Apache 2.0), fixed seed |
+| Claims CSV | the same 36,049 claims, 238,656 claim lines, 36,904 coverage periods | Synthea 4.0.0 |
+| HL7 v2 ADT | 7 messages | public MIT-licensed samples; their patients have no EHR match |
+| Referrals | 300 from the invented fax packets, no EHR match | referral intake, above |
+| Referrals | 600 simulated, for Synthea patients | made by this project, marked `simulated` |
+
+**Warehouse: DuckDB**, a free local file. It is the default and the only one CI uses. The SQL is kept to what Snowflake also
+accepts.
+
+**Checked:** nothing lost, FHIR and CSV agree on every record, loading twice changes nothing, and no SSN, licence or
+passport number is stored. The first run failed on one wrong assumption; both runs are in
+[`docs/decisions.md`](docs/decisions.md), entry 6.
+
+**Main limit:** FHIR and CSV come from the same generator and this project writes the simulated referrals, so results look
+better here than they would on real clinic data.
+
+```bash
+pip install -r requirements-referrals.txt -r requirements-warehouse.txt
+python -m src.warehouse.landing --sample && python -m src.warehouse.load      # 25 committed patients
+python -m src.warehouse.synthea && python -m src.warehouse.landing            # all 1,000: needs Java 17, writes 1.2 GB
+pytest tests/warehouse
+```
+
+---
+
 ## 🆚 ChronicGuard AI vs. Manual CCM Triage
 
 | Feature | Manual Triage | Basic Classifier | ChronicGuard AI |

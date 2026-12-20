@@ -181,3 +181,26 @@ A failed line is reported as failed. If the cause is in the loader it is fixed a
 
 **Added after the 20-patient trial, before the 1,000:** for an uninsured patient the FHIR claim names the payer
 `NO_INSURANCE` and the claims CSV gives payer `0`. They mean the same and count as equal. No other mapping is made.
+
+### Result (2026-12-19, 1,000 patients)
+
+**The measured run failed line 2; lines 1, 3 and 4 passed** (`results/ingestion_first_run.json`). 3,706 of 36,049 claims had
+different payers. Every one was `NO_INSURANCE` in FHIR and an *empty* payer in the CSV. The note above says the CSV gives
+`0`. That was an assumption, not checked before the run: the file leaves the cell empty. The fault was in the check's
+mapping. The loader had stored both values correctly.
+
+With the mapping corrected to "empty", and nothing else changed, the second run passes all four (`results/ingestion.json`):
+
+| Check | Result |
+|---|---|
+| Nothing lost | 1,000 patients, 22,637 encounters, 36,049 claims (in both sources), 238,656 claim lines, 36,904 coverage periods, 7 ADT events: all equal to the source |
+| FHIR and CSV agree | same IDs; 0 differences in birth date, sex, times, visit type, patient, encounter, payer |
+| Loaded twice | 0 new rows, same content hash |
+| Dropped identifiers | 0 of 1,000 SSNs, 806 licences, 758 passport numbers found |
+
+**How much this shows.** Both files come from one generator, so agreement tests our parsers, not the quality of real data.
+Two real systems would disagree far more.
+
+**Not fully repeatable.** Two 20-patient runs with the same seed gave identical patients, encounters, claims and coverage
+periods. Of 3,440 claim lines, 948 got a different ID and 5 a different payment method. This is in Synthea, not in our
+loader. Counts should repeat; claim-line IDs will not.
