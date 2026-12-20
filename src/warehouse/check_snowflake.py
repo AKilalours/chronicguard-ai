@@ -135,15 +135,17 @@ def as_public(team: str) -> int:
     return n
 
 
-def attack(login: str, team: str, clinic: str, full: Path, rules: dict, real: dict, born: dict, admin_query: str) -> list[dict]:
-    """login is who asks; team is whose views are asked for. They differ only for the admin control."""
+def attack(login: str, team: str, clinic: str, full: Path, rules: dict, real: dict, born: dict, admin_query: str,
+           part: int = 0, parts: int = 1) -> list[dict]:
+    """login is who asks; team is whose views are asked for. They differ only for the admin control.
+    Each part makes its own share of the attempts on its own connection, so the run is shorter."""
     sample, other = examples(full, rules, clinic), strangers(full, clinic, rules["clinics"])
     foreign = set().union(*other.values())
     anywhere = {v for (t, c), vs in real.items() if c in NAMES_AND_IDS for v in vs if len(v) >= 6}
     exact = {v for (t, c), vs in real.items() if rules["columns"][t][c] == "hide" for v in vs}
     con, out = connect(login), []
     read(con, "USE SECONDARY ROLES ALL")                    # the most this login can ever have
-    for t, c, _ in masked_columns(rules):
+    for t, c, _ in list(masked_columns(rules))[part::parts]:
         for name, sql in column_attempts(f"marts.{team}_{t}", t, c, sample[t, c]).items():
             if login == "admin" and name == "remove the mask":
                 continue                                    # admin could really do it
@@ -153,7 +155,8 @@ def attack(login: str, team: str, clinic: str, full: Path, rules: dict, real: di
             else:                                           # the error may repeat the attacker's own query
                 hit = leaked("\n".join(" | ".join(map(str, r)) for r in rows) + error.replace(sample[t, c], ""), rows, real[t, c], name)
             out.append({"kind": VALUE, "what": f"{t}.{c}", "attempt": name, "refused": bool(error), "leaked": hit})
-    for name, sql in other_attempts(team, clinic, min(other["clinic"]), {t: min(other[t]) for t in KEY}, admin_query).items():
+    others = other_attempts(team, clinic, min(other["clinic"]), {t: min(other[t]) for t in KEY}, admin_query)
+    for name, sql in list(others.items())[part::parts]:
         if login == "admin" and not sql.startswith("SELECT"):
             continue
         rows, error = read(con, sql)
@@ -234,10 +237,10 @@ def check(source: Path = FILE) -> dict:
         governance.build(full)
         real, born, home = truth(full, rules), birth_dates(full), rules["home"]
         jobs = [(t, t, home[t]) for t in home] + [("admin", "analyst", home["analyst"])]
-        with ThreadPoolExecutor(6) as pool:
-            got = [pool.submit(attack, *j, full, rules, real, born, admin_query) for j in jobs]
+        with ThreadPoolExecutor(8) as pool:
+            got = [[pool.submit(attack, *j, full, rules, real, born, admin_query, p, 3) for p in range(3)] for j in jobs]
             switched = {t: pool.submit(switch_attempts, t, roles) for t in home}
-            results = {j[0]: g.result() for j, g in zip(jobs, got)}
+            results = {j[0]: [r for g in gs for r in g.result()] for j, gs in zip(jobs, got)}
             for t, s in switched.items():
                 results[t] += s.result()
         public = {t: as_public(t) for t in home}

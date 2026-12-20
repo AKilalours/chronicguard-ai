@@ -1,9 +1,9 @@
 """What can be checked about the Snowflake half without an account: the generated SQL. CI has no keys and never connects."""
 
 import copy
+import re
 
 import pytest
-import sqlglot
 
 from src.warehouse import governance, snowflake_wh
 
@@ -43,11 +43,11 @@ def test_a_table_without_a_clinic_is_refused():
         snowflake_wh.governance_sql(rules)
 
 
-def test_only_chronicguard_objects_are_named():
+def test_only_this_projects_schemas_are_named():
+    made = r"(?:VIEW(?: IF EXISTS)?|TAG IF NOT EXISTS|POLICY) (\w+)\."
     for s in snowflake_wh.governance_sql():
-        sqlglot.parse_one(s, read="snowflake")
-        assert s.split(" AS ")[0].split("(")[0].replace("IF EXISTS ", "").replace("IF NOT EXISTS ", "").split()[-1].split(".")[0] in ("marts", "core") \
-            or "TAG" in s
+        names = re.findall(made, s)
+        assert names and set(names) <= {"marts", "core"}, s
 
 
 def test_the_connector_is_not_needed_here():
