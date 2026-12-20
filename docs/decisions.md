@@ -489,3 +489,36 @@ a named person released it.
 
 **So the tighter limits brought a false alarm and no extra catches here.** They are kept, because they were not chosen by looking at the
 answer. Synthea has no holidays or weekends, so a real clinic should expect more false alarms than this.
+
+## 13. Finding one lost record and shifted times (written 2026-12-20, before looking at visit hours and before the code)
+
+**Example.** The sender exports 14 visits and one claim is lost on the way. 25 claims instead of 26 looks like any other day. Only the
+sender knows it was 26.
+
+### New checks
+- **Sender's counts.** Each delivery carries `MANIFEST.json`: the day, the time zone, and for each table the number of records and one
+  fingerprint of their IDs. The pipeline counts again and compares. A missing or unreadable manifest stops the run.
+- **Dates outside the day.** Every visit and claim must be from the expected day, unless the manifest says how many older ones are included
+  (late records). Any other number stops the run.
+- **Time zone.** The manifest must say UTC.
+- **Visit hours.** How well do the day's visit hours fit the hours of the last 28 days? Measure: the average log of each visit hour's share
+  in those 28 days, with one visit added to every hour. The limit is the lowest value among the 365 days from 2025-09-01 to 2026-08-31,
+  computed by a script. Nothing is adjusted afterwards.
+
+**The sender is simulated by this project.** The manifest is written from the full day before a fault is planted. That is right for a record
+lost on the way, and for times spoiled in the export after counting. It is wrong for a record the sender lost *before* counting. Both cases
+are tested and shown apart.
+
+### Faults, one at a time
+The 21 of entry 9, and six new ones: 22. one visit lost on the way; 23. one claim line lost on the way; 24. times five hours late; 25. times one
+hour early; **26. one referral lost before the sender counted; 27. times five hours early and the sender's own counts made from the shifted
+data**. 19, 20 and 21 are now lost or spoiled on the way.
+
+**Expected to be caught:** 1 to 24. **Expected to be missed, reported but not counted:** 25 (only visible if a visit falls in the first hour
+of the day), 26 and 27 (27 only if the visit hours show it).
+
+**Days:** the three old ones, and three on which no fault was ever planted: 2026-09-16, 2026-10-07, 2026-11-25.
+
+### Pass rule, measured once
+Faults 1 to 24 caught on all six days; at most 2 false alarms in the 91 clean days. Old and new numbers are shown side by side. The lost-record
+result says how well the check works **if** a sender supplies counts. Many do not.
