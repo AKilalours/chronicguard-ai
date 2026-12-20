@@ -146,8 +146,8 @@ The vision model is needed only to repeat the development measurement ([setup](d
 
 | Source | What | Where it comes from |
 |---|---|---|
-| FHIR R4 bundles | 1,000 patients, 22,637 encounters, 36,049 claims | Synthea 4.0.0 (Apache 2.0), fixed seed |
-| Claims CSV | the same 36,049 claims, 238,656 claim lines, 36,904 coverage periods | Synthea 4.0.0 |
+| FHIR R4 bundles | 1,000 patients, 22,606 encounters, 36,367 claims | Synthea 4.0.0 (Apache 2.0), fixed seed and end date |
+| Claims CSV | the same 36,367 claims, 236,624 claim lines, 36,838 coverage periods | Synthea 4.0.0 |
 | HL7 v2 ADT | 7 messages | public MIT-licensed samples; their patients have no EHR match |
 | Referrals | 300 from the invented fax packets, no EHR match | referral intake, above |
 | Referrals | 600 simulated, for Synthea patients | made by this project, marked `simulated` |
@@ -156,7 +156,7 @@ The vision model is needed only to repeat the development measurement ([setup](d
 accepts.
 
 **Checked:** nothing lost, FHIR and CSV agree on every record, loading twice changes nothing, and no SSN, licence or
-passport number is stored. The first run failed on one wrong assumption; both runs are in
+passport number is stored. The first run failed on one wrong assumption; every run is in
 [`docs/decisions.md`](docs/decisions.md), entry 6.
 
 **Main limit:** FHIR and CSV come from the same generator and this project writes the simulated referrals, so results look

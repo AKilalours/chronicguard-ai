@@ -3,22 +3,22 @@
  "warehouse": "duckdb",
  "rows": {
   "fhir_patient": 1000,
-  "fhir_encounter": 22637,
-  "fhir_claim": 36049,
-  "csv_claim": 36049,
-  "csv_claim_line": 238656,
-  "csv_coverage": 36904,
+  "fhir_encounter": 22606,
+  "fhir_claim": 36367,
+  "csv_claim": 36367,
+  "csv_claim_line": 236624,
+  "csv_coverage": 36838,
   "csv_payer": 10,
   "adt_event": 7,
   "referral": 900
  },
  "source_counts": {
   "fhir_patient": 1000,
-  "fhir_encounter": 22637,
-  "fhir_claim": 36049,
-  "csv_claim": 36049,
-  "csv_claim_line": 238656,
-  "csv_coverage": 36904,
+  "fhir_encounter": 22606,
+  "fhir_claim": 36367,
+  "csv_claim": 36367,
+  "csv_claim_line": 236624,
+  "csv_coverage": 36838,
   "csv_payer": 10,
   "adt_event": 7
  },
@@ -36,7 +36,7 @@
   "encounters": {
    "only_in_fhir": 0,
    "only_in_csv": 0,
-   "in_both": 22637,
+   "in_both": 22606,
    "differences": {
     "patient": 0,
     "start": 0,
@@ -48,7 +48,7 @@
   "claims": {
    "only_in_fhir": 0,
    "only_in_csv": 0,
-   "in_both": 36049,
+   "in_both": 36367,
    "differences": {
     "patient": 0,
     "encounter": 0,
@@ -68,7 +68,7 @@
    "in_warehouse": 0
   },
   "passport": {
-   "in_source": 758,
+   "in_source": 757,
    "in_warehouse": 0
   }
  },

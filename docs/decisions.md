@@ -189,18 +189,24 @@ different payers. Every one was `NO_INSURANCE` in FHIR and an *empty* payer in t
 `0`. That was an assumption, not checked before the run: the file leaves the cell empty. The fault was in the check's
 mapping. The loader had stored both values correctly.
 
-With the mapping corrected to "empty", and nothing else changed, the second run passes all four (`results/ingestion.json`):
+With the mapping corrected to "empty", and nothing else changed, the second run passed all four
+(`results/ingestion_second_run.json`).
+
+**Then the data itself was replaced.** The generator had only its reference date fixed, not its end date, so it made visits
+up to the hour it ran (2026-12-20). The same seed on another day would give other patients' histories. The end date and the
+time zone are now fixed too, the 1,000 patients were made again, and the unchanged check was run on them
+(`results/ingestion.json`). These are the numbers used everywhere from here on:
 
 | Check | Result |
 |---|---|
-| Nothing lost | 1,000 patients, 22,637 encounters, 36,049 claims (in both sources), 238,656 claim lines, 36,904 coverage periods, 7 ADT events: all equal to the source |
+| Nothing lost | 1,000 patients, 22,606 encounters, 36,367 claims (in both sources), 236,624 claim lines, 36,838 coverage periods, 7 ADT events: all equal to the source |
 | FHIR and CSV agree | same IDs; 0 differences in birth date, sex, times, visit type, patient, encounter, payer |
 | Loaded twice | 0 new rows, same content hash |
-| Dropped identifiers | 0 of 1,000 SSNs, 806 licences, 758 passport numbers found |
+| Dropped identifiers | 0 of 1,000 SSNs, 806 licences, 757 passport numbers found |
 
 **How much this shows.** Both files come from one generator, so agreement tests our parsers, not the quality of real data.
 Two real systems would disagree far more.
 
-**Not fully repeatable.** Two 20-patient runs with the same seed gave identical patients, encounters, claims and coverage
-periods. Of 3,440 claim lines, 948 got a different ID and 5 a different payment method. This is in Synthea, not in our
-loader. Counts should repeat; claim-line IDs will not.
+**What repeats.** With the settings above, two 20-patient runs started in different time zones gave identical patients,
+encounters, claims and coverage periods. Claim lines had the same count and amounts, but some got other IDs and payment
+methods. That is in Synthea, not in our loader.
