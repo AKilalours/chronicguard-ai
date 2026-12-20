@@ -1,0 +1,1127 @@
+{
+ "measured": "2026-12-20",
+ "clean_days": 91,
+ "false_alarms": 1,
+ "false_alarm_detail": [
+  {
+   "day": "2026-11-05",
+   "alert": {
+    "at": "2026-12-20T04:50:22+00:00",
+    "day": "2026-11-05",
+    "step": "check delivery",
+    "findings": [
+     {
+      "check": "row volume",
+      "table": "csv_claim_line",
+      "what": "551 rows, usually about 191.5"
+     }
+    ]
+   }
+  }
+ ],
+ "caught": {
+  "1 delivery never finished": "3 of 3",
+  "2 yesterday's files again": "3 of 3",
+  "3 claims file only a header": "3 of 3",
+  "4 visits file only a header": "3 of 3",
+  "5 claim lines cut to 10%": "3 of 3",
+  "6 five times the visits": "3 of 3",
+  "7 column renamed": "3 of 3",
+  "8 column removed": "3 of 3",
+  "9 column added": "3 of 3",
+  "10 two columns swapped": "3 of 3",
+  "11 dates in US format": "3 of 3",
+  "12 amounts with a dollar sign": "3 of 3",
+  "13 visit class as words": "3 of 3",
+  "14 sex as a word": "3 of 3",
+  "15 claims for unknown patients": "3 of 3",
+  "16 same claims twice": "3 of 3",
+  "17 insurer payments zero": "3 of 3",
+  "18 last names missing": "3 of 3"
+ },
+ "expected_to_be_missed_caught": {
+  "19 half the visits and their claims": "1 of 3",
+  "20 one referral lost": "0 of 3",
+  "21 times five hours early": "0 of 3"
+ },
+ "passed": {
+  "every listed fault caught": true,
+  "at most 2 false alarms": true,
+  "analysts keep the last good day": true
+ },
+ "detail": [
+  {
+   "fault": "1 delivery never finished",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "freshness"
+   ],
+   "findings": [
+    {
+     "check": "freshness",
+     "table": "delivery",
+     "what": "not complete: the READY file is missing"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "3 claims file only a header",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "freshness",
+    "row volume"
+   ],
+   "findings": [
+    {
+     "check": "freshness",
+     "table": "fhir_claim",
+     "what": "no dated record, expected 2026-10-01"
+    },
+    {
+     "check": "row volume",
+     "table": "fhir_claim",
+     "what": "0 rows, usually about 27"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "5 claim lines cut to 10%",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "row volume"
+   ],
+   "findings": [
+    {
+     "check": "row volume",
+     "table": "csv_claim_line",
+     "what": "27 rows, usually about 188.5"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "7 column renamed",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "fhir_encounter",
+     "what": "columns changed: 1 missing (class_code), 1 new"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "9 column added",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "referral",
+     "what": "columns changed: 1 new"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "11 dates in US format",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "referral",
+     "what": "5 of 5 values in received_on do not look like a date"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "13 visit class as words",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "dbt models and tests",
+   "checks": [
+    "dbt"
+   ],
+   "findings": [
+    {
+     "check": "dbt",
+     "table": "accepted_values_encounter_encounter_class__ambulatory__emergency__inpatient__virtual__home",
+     "what": "1 rows fail"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "15 claims for unknown patients",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "dbt models and tests",
+   "checks": [
+    "dbt"
+   ],
+   "findings": [
+    {
+     "check": "dbt",
+     "table": "claim_and_visit_have_one_patient",
+     "what": "3 rows fail"
+    },
+    {
+     "check": "dbt",
+     "table": "relationships_claim_patient_id__patient_id__ref_patient_",
+     "what": "3 rows fail"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "17 insurer payments zero",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "dbt models and tests",
+   "checks": [
+    "dbt"
+   ],
+   "findings": [
+    {
+     "check": "dbt",
+     "table": "claim_money_adds_up",
+     "what": "35 rows fail"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "19 half the visits and their claims",
+   "day": "2026-10-01",
+   "caught": false,
+   "step": null,
+   "checks": [],
+   "findings": [],
+   "analyst_file_unchanged": false
+  },
+  {
+   "fault": "21 times five hours early",
+   "day": "2026-10-01",
+   "caught": false,
+   "step": null,
+   "checks": [],
+   "findings": [],
+   "analyst_file_unchanged": false
+  },
+  {
+   "fault": "2 yesterday's files again",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "freshness"
+   ],
+   "findings": [
+    {
+     "check": "freshness",
+     "table": "fhir_encounter",
+     "what": "newest record is from 2026-09-30, expected 2026-10-01"
+    },
+    {
+     "check": "freshness",
+     "table": "fhir_claim",
+     "what": "newest record is from 2026-09-30, expected 2026-10-01"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "4 visits file only a header",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "freshness",
+    "row volume"
+   ],
+   "findings": [
+    {
+     "check": "freshness",
+     "table": "fhir_encounter",
+     "what": "no dated record, expected 2026-10-01"
+    },
+    {
+     "check": "row volume",
+     "table": "fhir_encounter",
+     "what": "0 rows, usually about 14"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "6 five times the visits",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "row volume"
+   ],
+   "findings": [
+    {
+     "check": "row volume",
+     "table": "fhir_encounter",
+     "what": "100 rows, usually about 14"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "8 column removed",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "fhir_claim",
+     "what": "columns changed: 1 missing (payer)"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "10 two columns swapped",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "fhir_patient",
+     "what": "columns changed: same names, other order"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "12 amounts with a dollar sign",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "csv_claim_line",
+     "what": "124 of 276 values in amount do not look like a number"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "14 sex as a word",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "dbt models and tests",
+   "checks": [
+    "dbt"
+   ],
+   "findings": [
+    {
+     "check": "dbt",
+     "table": "accepted_values_patient_sex__M__F",
+     "what": "2 rows fail"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "16 same claims twice",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "load",
+   "checks": [
+    "load refused"
+   ],
+   "findings": [
+    {
+     "check": "load refused",
+     "table": "load",
+     "what": "fhir_claim: 5 records repeated, or a record without an ID"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "18 last names missing",
+   "day": "2026-10-01",
+   "caught": true,
+   "step": "dbt models and tests",
+   "checks": [
+    "dbt"
+   ],
+   "findings": [
+    {
+     "check": "dbt",
+     "table": "not_null_patient_last_name",
+     "what": "24 rows fail"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "20 one referral lost",
+   "day": "2026-10-01",
+   "caught": false,
+   "step": null,
+   "checks": [],
+   "findings": [],
+   "analyst_file_unchanged": false
+  },
+  {
+   "fault": "1 delivery never finished",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "freshness"
+   ],
+   "findings": [
+    {
+     "check": "freshness",
+     "table": "delivery",
+     "what": "not complete: the READY file is missing"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "3 claims file only a header",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "freshness",
+    "row volume"
+   ],
+   "findings": [
+    {
+     "check": "freshness",
+     "table": "fhir_claim",
+     "what": "no dated record, expected 2026-10-20"
+    },
+    {
+     "check": "row volume",
+     "table": "fhir_claim",
+     "what": "0 rows, usually about 26.5"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "5 claim lines cut to 10%",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "row volume"
+   ],
+   "findings": [
+    {
+     "check": "row volume",
+     "table": "csv_claim_line",
+     "what": "12 rows, usually about 189"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "7 column renamed",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "fhir_encounter",
+     "what": "columns changed: 1 missing (class_code), 1 new"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "9 column added",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "referral",
+     "what": "columns changed: 1 new"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "11 dates in US format",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "referral",
+     "what": "6 of 6 values in received_on do not look like a date"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "13 visit class as words",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "dbt models and tests",
+   "checks": [
+    "dbt"
+   ],
+   "findings": [
+    {
+     "check": "dbt",
+     "table": "accepted_values_encounter_encounter_class__ambulatory__emergency__inpatient__virtual__home",
+     "what": "1 rows fail"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "15 claims for unknown patients",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "dbt models and tests",
+   "checks": [
+    "dbt"
+   ],
+   "findings": [
+    {
+     "check": "dbt",
+     "table": "claim_and_visit_have_one_patient",
+     "what": "3 rows fail"
+    },
+    {
+     "check": "dbt",
+     "table": "relationships_claim_patient_id__patient_id__ref_patient_",
+     "what": "3 rows fail"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "17 insurer payments zero",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "dbt models and tests",
+   "checks": [
+    "dbt"
+   ],
+   "findings": [
+    {
+     "check": "dbt",
+     "table": "claim_money_adds_up",
+     "what": "12 rows fail"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "19 half the visits and their claims",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "row volume"
+   ],
+   "findings": [
+    {
+     "check": "row volume",
+     "table": "csv_claim_line",
+     "what": "47 rows, usually about 189"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "21 times five hours early",
+   "day": "2026-10-20",
+   "caught": false,
+   "step": null,
+   "checks": [],
+   "findings": [],
+   "analyst_file_unchanged": false
+  },
+  {
+   "fault": "2 yesterday's files again",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "freshness"
+   ],
+   "findings": [
+    {
+     "check": "freshness",
+     "table": "fhir_encounter",
+     "what": "newest record is from 2026-10-19, expected 2026-10-20"
+    },
+    {
+     "check": "freshness",
+     "table": "fhir_claim",
+     "what": "newest record is from 2026-10-19, expected 2026-10-20"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "4 visits file only a header",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "freshness",
+    "row volume"
+   ],
+   "findings": [
+    {
+     "check": "freshness",
+     "table": "fhir_encounter",
+     "what": "no dated record, expected 2026-10-20"
+    },
+    {
+     "check": "row volume",
+     "table": "fhir_encounter",
+     "what": "0 rows, usually about 14"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "6 five times the visits",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "row volume"
+   ],
+   "findings": [
+    {
+     "check": "row volume",
+     "table": "fhir_encounter",
+     "what": "55 rows, usually about 14"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "8 column removed",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "fhir_claim",
+     "what": "columns changed: 1 missing (payer)"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "10 two columns swapped",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "fhir_patient",
+     "what": "columns changed: same names, other order"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "12 amounts with a dollar sign",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "csv_claim_line",
+     "what": "58 of 129 values in amount do not look like a number"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "14 sex as a word",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "dbt models and tests",
+   "checks": [
+    "dbt"
+   ],
+   "findings": [
+    {
+     "check": "dbt",
+     "table": "accepted_values_patient_sex__M__F",
+     "what": "2 rows fail"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "16 same claims twice",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "load",
+   "checks": [
+    "load refused"
+   ],
+   "findings": [
+    {
+     "check": "load refused",
+     "table": "load",
+     "what": "fhir_claim: 5 records repeated, or a record without an ID"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "18 last names missing",
+   "day": "2026-10-20",
+   "caught": true,
+   "step": "dbt models and tests",
+   "checks": [
+    "dbt"
+   ],
+   "findings": [
+    {
+     "check": "dbt",
+     "table": "not_null_patient_last_name",
+     "what": "17 rows fail"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "20 one referral lost",
+   "day": "2026-10-20",
+   "caught": false,
+   "step": null,
+   "checks": [],
+   "findings": [],
+   "analyst_file_unchanged": false
+  },
+  {
+   "fault": "1 delivery never finished",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "freshness"
+   ],
+   "findings": [
+    {
+     "check": "freshness",
+     "table": "delivery",
+     "what": "not complete: the READY file is missing"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "3 claims file only a header",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "freshness",
+    "row volume"
+   ],
+   "findings": [
+    {
+     "check": "freshness",
+     "table": "fhir_claim",
+     "what": "no dated record, expected 2026-11-12"
+    },
+    {
+     "check": "row volume",
+     "table": "fhir_claim",
+     "what": "0 rows, usually about 25"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "5 claim lines cut to 10%",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "row volume"
+   ],
+   "findings": [
+    {
+     "check": "row volume",
+     "table": "csv_claim_line",
+     "what": "16 rows, usually about 190"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "7 column renamed",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "fhir_encounter",
+     "what": "columns changed: 1 missing (class_code), 1 new"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "9 column added",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "referral",
+     "what": "columns changed: 1 new"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "11 dates in US format",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "referral",
+     "what": "7 of 7 values in received_on do not look like a date"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "13 visit class as words",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "dbt models and tests",
+   "checks": [
+    "dbt"
+   ],
+   "findings": [
+    {
+     "check": "dbt",
+     "table": "accepted_values_encounter_encounter_class__ambulatory__emergency__inpatient__virtual__home",
+     "what": "1 rows fail"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "15 claims for unknown patients",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "dbt models and tests",
+   "checks": [
+    "dbt"
+   ],
+   "findings": [
+    {
+     "check": "dbt",
+     "table": "claim_and_visit_have_one_patient",
+     "what": "3 rows fail"
+    },
+    {
+     "check": "dbt",
+     "table": "relationships_claim_patient_id__patient_id__ref_patient_",
+     "what": "3 rows fail"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "17 insurer payments zero",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "dbt models and tests",
+   "checks": [
+    "dbt"
+   ],
+   "findings": [
+    {
+     "check": "dbt",
+     "table": "claim_money_adds_up",
+     "what": "16 rows fail"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "19 half the visits and their claims",
+   "day": "2026-11-12",
+   "caught": false,
+   "step": null,
+   "checks": [],
+   "findings": [],
+   "analyst_file_unchanged": false
+  },
+  {
+   "fault": "21 times five hours early",
+   "day": "2026-11-12",
+   "caught": false,
+   "step": null,
+   "checks": [],
+   "findings": [],
+   "analyst_file_unchanged": false
+  },
+  {
+   "fault": "2 yesterday's files again",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "freshness"
+   ],
+   "findings": [
+    {
+     "check": "freshness",
+     "table": "fhir_encounter",
+     "what": "newest record is from 2026-11-11, expected 2026-11-12"
+    },
+    {
+     "check": "freshness",
+     "table": "fhir_claim",
+     "what": "newest record is from 2026-11-11, expected 2026-11-12"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "4 visits file only a header",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "freshness",
+    "row volume"
+   ],
+   "findings": [
+    {
+     "check": "freshness",
+     "table": "fhir_encounter",
+     "what": "no dated record, expected 2026-11-12"
+    },
+    {
+     "check": "row volume",
+     "table": "fhir_encounter",
+     "what": "0 rows, usually about 13"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "6 five times the visits",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "row volume"
+   ],
+   "findings": [
+    {
+     "check": "row volume",
+     "table": "fhir_encounter",
+     "what": "75 rows, usually about 13"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "8 column removed",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "fhir_claim",
+     "what": "columns changed: 1 missing (payer)"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "10 two columns swapped",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "fhir_patient",
+     "what": "columns changed: same names, other order"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "12 amounts with a dollar sign",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "check delivery",
+   "checks": [
+    "schema drift"
+   ],
+   "findings": [
+    {
+     "check": "schema drift",
+     "table": "csv_claim_line",
+     "what": "82 of 167 values in amount do not look like a number"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "14 sex as a word",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "dbt models and tests",
+   "checks": [
+    "dbt"
+   ],
+   "findings": [
+    {
+     "check": "dbt",
+     "table": "accepted_values_patient_sex__M__F",
+     "what": "2 rows fail"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "16 same claims twice",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "load",
+   "checks": [
+    "load refused"
+   ],
+   "findings": [
+    {
+     "check": "load refused",
+     "table": "load",
+     "what": "fhir_claim: 5 records repeated, or a record without an ID"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "18 last names missing",
+   "day": "2026-11-12",
+   "caught": true,
+   "step": "dbt models and tests",
+   "checks": [
+    "dbt"
+   ],
+   "findings": [
+    {
+     "check": "dbt",
+     "table": "not_null_patient_last_name",
+     "what": "23 rows fail"
+    }
+   ],
+   "analyst_file_unchanged": true
+  },
+  {
+   "fault": "20 one referral lost",
+   "day": "2026-11-12",
+   "caught": false,
+   "step": null,
+   "checks": [],
+   "findings": [],
+   "analyst_file_unchanged": false
+  }
+ ]
+}

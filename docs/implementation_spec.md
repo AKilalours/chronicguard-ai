@@ -64,7 +64,7 @@ named person can release an unusual row volume; nothing else can be waved throug
 | Check | Stops the run when |
 |---|---|
 | Freshness | the delivery is incomplete or not from the expected day |
-| Row volume | under a quarter or over 4 times the usual number |
+| Row volume | outside the range seen in the year before the first delivery; referrals only when empty |
 | Schema drift | columns changed, or dates and amounts do not look right |
 | Content | any dbt test fails |
 
@@ -77,7 +77,7 @@ named person can release an unusual row volume; nothing else can be waved throug
 | Every dbt test can fail | 70 of 70 | 70 of 70 | `results/dbt_tests.json` |
 | Analyst and ops see no real value | 0 in 252 tries each | 0 on the second run; **the first run failed** | `results/governance.json` |
 | Listed faults caught | 54 of 54 | 54 of 54 | `results/monitoring.json` |
-| False alarms | at most 2 in 91 days | 0 | `results/monitoring.json` |
+| False alarms | at most 2 in 91 days | 1 | `results/monitoring.json` |
 | Main stuck reason right | 95% | 300 of 300, on data this project wrote itself | `results/stall_reasons.json` |
 | Fuller fax reader replaces rules | more accurate and misses no more | **failed**, so it is off | `results/referrals_heldout.json` |
 

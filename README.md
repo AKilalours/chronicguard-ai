@@ -202,12 +202,13 @@ run stops, analysts keep the last good day, and an alert is written: a log line 
 | Tested | Result |
 |---|---|
 | 18 kinds of planted fault, on 3 days each (empty file, renamed column, yesterday's file again, ...) | 54 of 54 caught |
-| Clean days | 0 false alarms in 91 |
+| Clean days | 1 false alarm in 91 |
 | Half a day's records missing | 1 of 3 caught |
 | One referral lost, or all times five hours off | **0 of 6 caught** |
 
-Quiet faults get through. The alarm limits were also chosen after seeing these days, so expect more false alarms on real data
-([`results/monitoring.json`](results/monitoring.json), [decision 9](docs/decisions.md)). See [an alert](docs/alert_example.md) from breaking it on purpose.
+Quiet faults get through. The volume limits are learned from the year before the first tested day. The first version, with limits chosen
+after seeing the tested days, had 0 false alarms, which was too kind. The one false alarm was a truly busy day. Expect more on real data
+([`results/monitoring.json`](results/monitoring.json), [decision 12](docs/decisions.md)). See [an alert](docs/alert_example.md) from breaking it on purpose.
 
 The same job runs once a day as a free GitHub Action. It can only read this repository; its output is a workflow artifact. GitHub turns
 scheduled Actions off after 60 days without activity in a public repository.
