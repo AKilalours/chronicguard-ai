@@ -104,3 +104,45 @@ used to choose settings, so these numbers flatter both readers.
 **Expected:** rules fall sharply on layouts I to L, because their label wording was never added. The full system should
 lose less. It may lose on missing items: anything the rules cannot find they call missing, so their recall is close to
 100% by construction, and a single made-up value puts the full system below it.
+
+### Result (measured once, 2026-12-19, `results/referrals_heldout.json`)
+
+**The full system does not ship. Rules only stays the default.** It reads far more fields correctly, but it misses more
+missing items than the baseline, and the rule in entry 1 needs both.
+
+| 100 held-out packets | Rules only | Full system | Difference (95% interval) |
+|---|---|---|---|
+| Fields right, of 800 | 50.6% (42.8 to 58.6) | **88.1%** (85.5 to 90.6) | +37.5 points (+31.1 to +43.9): passes |
+| Missing items found, of 83 (recall) | **80, 96.4%** (91.8 to 100) | 76, 91.6% (85.4 to 97.0) | -4.8 points (-9.6 to -1.1): **fails** |
+| Reported missing that really were (precision) | 18.3% (80 of 436) | 58.0% (76 of 131) | +39.7 points (+33.4 to +45.7) |
+| Fields right, 50 packets in seen layouts | 88.0% | 96.5% | |
+| Fields right, 50 packets in unseen layouts | 13.3% | 79.8% | |
+
+| Field | Rules only | Full system |
+|---|---|---|
+| Patient name | 52% | 88% |
+| Date of birth | 53% | 93% |
+| Referring NPI | 48% | 80% |
+| Diagnosis codes | 43% | 93% |
+| Requested service | 43% | 98% |
+| Insurance member ID | 48% | 84% |
+| Payer | 59% | 99% |
+| Signature present | 59% | 70% |
+
+**What went wrong in the full system** (95 wrong fields of 800):
+- **Signatures, 30 errors.** 29 signed pages were called unsigned, all in unseen layouts.
+- **Made-up values, 7.** Three are shared with the rules. The other four cost it the ship rule: three times the
+  letter's own date was given as the birth date, once the practice's name was given as the payer.
+- **NPI in one-digit boxes (layout K), 11 left blank.**
+- **Label text taken as the patient's name (layout J), 9.** The rules knew the word "patient" and accepted the rest of
+  the label as a name, so the model was never asked.
+- **Payer and member ID run together (layout L), 8.**
+
+**How to read this.** The rules' recall is high because they call anything they cannot find missing: they reported 436
+missing items when there were 83. Entry 5 expected this before the run. That makes the recall condition a hard one, but
+it was set in advance, so it stands. The problems above have plausible fixes. They are not applied here, because these
+100 packets have now been seen: a fixed reader needs a new held-out set and a new entry.
+
+**In use:** the review page reads with rules only, marks what it is unsure of, and a person compares it with the page.
+On unfamiliar forms that means the person types most fields. Reading took 2.5 s per packet with rules (median); the model
+added 24.8 s on the 87 packets that needed it, on one laptop.
