@@ -100,6 +100,8 @@ real faxes. Four of the twelve layouts are kept out of development to reduce thi
 | 300 invented packets (200 development, 100 held out) | `data/referrals/packets/` |
 | Reading: OCR and rules, plus a free vision model on your own computer for what the rules leave open | `src/referrals/reader.py` |
 | Checks: NPI against the public registry, codes against the CMS list, missing items | `src/referrals/checks.py` |
+| Prior authorization: "likely" from a small table, never "required" | `data/referrals/prior_auth_rules.csv` |
+| X12 270 eligibility request for complete referrals: test format only, no code sends it | `src/referrals/x12_270.py` |
 | Scoring rule, written before anything was built | [`docs/decisions.md`](docs/decisions.md) |
 
 Public sources: the [NPI registry](https://npiregistry.cms.hhs.gov/) and the

@@ -68,3 +68,15 @@ baseline is the default, and the result is reported as it is.
   NPI as the member number and the member number as the payer. So its answer is used only if the field's check accepts
   it, the page's OCR text shows something close to it, and it is not already the value of another field.
 - **An unsure field is never treated as fact.** In the app it goes to a person before any other step is proposed.
+
+## 3. Prior authorization and the 270 file (written 2026-12-19)
+
+- **Prior authorization is only ever "likely".** Payers set their own rules. Eight table rows are the categories CMS
+  lists for hospital outpatient departments; two (advanced imaging, sleep studies) are illustrative and marked so.
+- **A visit is not the procedure.** "Rhinoplasty evaluation" matches no rule, and the text says authorization is
+  likely if the operation follows.
+- **The asker in the 270 is the receiving clinic,** because it treats the patient. It uses 1234567893, the example NPI
+  from CMS documents.
+- **Structure follows the sample in the public CMS HETS 270/271 companion guide** (v14.0, appendix A). The official X12
+  guide is paid and was not used, so full conformance is not claimed.
+- **Service type 30** (general coverage) is always asked. A narrower type would need a mapping we cannot source.
