@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        part: [test_ingestion.py test_dbt.py, test_governance.py]
+        part: [test_governance.py, --ignore=test_governance.py]   # the second part is everything else
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
