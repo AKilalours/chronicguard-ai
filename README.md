@@ -191,7 +191,7 @@ A delivered row is written only if it is new or different, and an old file never
 
 **Tested once on all 1,000 patients:** after normal days, repeats, crashes, late records and corrections, the marts matched a full rebuild in 41 of
 41 steps. Repeating a delivery 12 times added 0 rows ([`results/incremental.json`](results/incremental.json), [decision 15](docs/decisions.md)).
-**Not handled:** records deleted at the source. This is the DuckDB version; Snowflake Streams and Tasks have not been run yet.
+**Not handled:** records deleted at the source. On Snowflake, Streams and a Task do the same ([decision 18](docs/decisions.md)).
 
 ### Who sees what
 

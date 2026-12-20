@@ -1,0 +1,649 @@
+{
+ "measured": "2026-12-20",
+ "engine": "snowflake, 30-day trial",
+ "patients": 1000,
+ "steps": 30,
+ "steps_good": 30,
+ "repeated_deliveries": 12,
+ "task_runs": {
+  "SUCCEEDED": 17,
+  "SKIPPED": 12,
+  "FAILED": 1
+ },
+ "repeats_where_the_task_had_nothing_to_do": 12,
+ "control_differences": 3022,
+ "tasks_at_the_end": {},
+ "credits_counted": {
+  "before": 0.14,
+  "after": 0.39
+ },
+ "detail": {
+  "each day twice": [
+   {
+    "step": "a normal day",
+    "day": "2026-11-12",
+    "wrote": {
+     "in_file": 277,
+     "new": 244,
+     "changed": 0
+    },
+    "task": "SUCCEEDED",
+    "differences": {
+     "patient and a full rebuild": 0,
+     "encounter and a full rebuild": 0,
+     "claim and a full rebuild": 0,
+     "referral and a full rebuild": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0,
+     "changed rows and DuckDB": 0
+    }
+   },
+   {
+    "step": "the same day again",
+    "day": "2026-11-12",
+    "wrote": {
+     "in_file": 277,
+     "new": 0,
+     "changed": 0
+    },
+    "task": "SKIPPED",
+    "raw_unchanged": true,
+    "differences": {
+     "marts changed": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0
+    }
+   },
+   {
+    "step": "a normal day",
+    "day": "2026-11-13",
+    "wrote": {
+     "in_file": 179,
+     "new": 155,
+     "changed": 0
+    },
+    "task": "SUCCEEDED",
+    "differences": {
+     "patient and a full rebuild": 0,
+     "encounter and a full rebuild": 0,
+     "claim and a full rebuild": 0,
+     "referral and a full rebuild": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0,
+     "changed rows and DuckDB": 0
+    }
+   },
+   {
+    "step": "the same day again",
+    "day": "2026-11-13",
+    "wrote": {
+     "in_file": 179,
+     "new": 0,
+     "changed": 0
+    },
+    "task": "SKIPPED",
+    "raw_unchanged": true,
+    "differences": {
+     "marts changed": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0
+    }
+   },
+   {
+    "step": "a normal day",
+    "day": "2026-11-14",
+    "wrote": {
+     "in_file": 266,
+     "new": 237,
+     "changed": 0
+    },
+    "task": "SUCCEEDED",
+    "differences": {
+     "patient and a full rebuild": 0,
+     "encounter and a full rebuild": 0,
+     "claim and a full rebuild": 0,
+     "referral and a full rebuild": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0,
+     "changed rows and DuckDB": 0
+    }
+   },
+   {
+    "step": "the same day again",
+    "day": "2026-11-14",
+    "wrote": {
+     "in_file": 266,
+     "new": 0,
+     "changed": 0
+    },
+    "task": "SKIPPED",
+    "raw_unchanged": true,
+    "differences": {
+     "marts changed": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0
+    }
+   }
+  ],
+  "late records": [
+   {
+    "step": "three visits held back",
+    "day": "2026-11-12",
+    "wrote": {
+     "in_file": 232,
+     "new": 199,
+     "changed": 0
+    },
+    "task": "SUCCEEDED",
+    "differences": {
+     "patient and a full rebuild": 0,
+     "encounter and a full rebuild": 0,
+     "claim and a full rebuild": 0,
+     "referral and a full rebuild": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0,
+     "changed rows and DuckDB": 0
+    }
+   },
+   {
+    "step": "a normal day",
+    "day": "2026-11-13",
+    "wrote": {
+     "in_file": 179,
+     "new": 155,
+     "changed": 0
+    },
+    "task": "SUCCEEDED",
+    "differences": {
+     "patient and a full rebuild": 0,
+     "encounter and a full rebuild": 0,
+     "claim and a full rebuild": 0,
+     "referral and a full rebuild": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0,
+     "changed rows and DuckDB": 0
+    }
+   },
+   {
+    "step": "a normal day",
+    "day": "2026-11-14",
+    "wrote": {
+     "in_file": 266,
+     "new": 237,
+     "changed": 0
+    },
+    "task": "SUCCEEDED",
+    "differences": {
+     "patient and a full rebuild": 0,
+     "encounter and a full rebuild": 0,
+     "claim and a full rebuild": 0,
+     "referral and a full rebuild": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0,
+     "changed rows and DuckDB": 0
+    }
+   },
+   {
+    "step": "the three visits arrive",
+    "day": "2026-11-15",
+    "wrote": {
+     "in_file": 405,
+     "new": 366,
+     "changed": 0
+    },
+    "task": "SUCCEEDED",
+    "differences": {
+     "patient and a full rebuild": 0,
+     "encounter and a full rebuild": 0,
+     "claim and a full rebuild": 0,
+     "referral and a full rebuild": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0,
+     "changed rows and DuckDB": 0
+    }
+   },
+   {
+    "step": "the late delivery again",
+    "day": "2026-11-15",
+    "wrote": {
+     "in_file": 405,
+     "new": 0,
+     "changed": 0
+    },
+    "task": "SKIPPED",
+    "raw_unchanged": true,
+    "differences": {
+     "marts changed": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0
+    }
+   }
+  ],
+  "corrections 1 to 3 and an old file": [
+   {
+    "step": "a normal day",
+    "day": "2026-11-12",
+    "wrote": {
+     "in_file": 277,
+     "new": 244,
+     "changed": 0
+    },
+    "task": "SUCCEEDED",
+    "differences": {
+     "patient and a full rebuild": 0,
+     "encounter and a full rebuild": 0,
+     "claim and a full rebuild": 0,
+     "referral and a full rebuild": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0,
+     "changed rows and DuckDB": 0
+    }
+   },
+   {
+    "step": "corrected: an amount and its balance",
+    "day": "2026-11-13",
+    "wrote": {
+     "in_file": 181,
+     "new": 155,
+     "changed": 2
+    },
+    "task": "SUCCEEDED",
+    "differences": {
+     "patient and a full rebuild": 0,
+     "encounter and a full rebuild": 0,
+     "claim and a full rebuild": 0,
+     "referral and a full rebuild": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0,
+     "changed rows and DuckDB": 0
+    },
+    "mart_rows_that_changed": 1375
+   },
+   {
+    "step": "the corrected delivery again",
+    "day": "2026-11-13",
+    "wrote": {
+     "in_file": 181,
+     "new": 0,
+     "changed": 0
+    },
+    "task": "SKIPPED",
+    "raw_unchanged": true,
+    "differences": {
+     "marts changed": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0
+    }
+   },
+   {
+    "step": "corrected: the payer of a claim",
+    "day": "2026-11-14",
+    "wrote": {
+     "in_file": 267,
+     "new": 237,
+     "changed": 1
+    },
+    "task": "SUCCEEDED",
+    "differences": {
+     "patient and a full rebuild": 0,
+     "encounter and a full rebuild": 0,
+     "claim and a full rebuild": 0,
+     "referral and a full rebuild": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0,
+     "changed rows and DuckDB": 0
+    },
+    "mart_rows_that_changed": 1399
+   },
+   {
+    "step": "the corrected delivery again",
+    "day": "2026-11-14",
+    "wrote": {
+     "in_file": 267,
+     "new": 0,
+     "changed": 0
+    },
+    "task": "SKIPPED",
+    "raw_unchanged": true,
+    "differences": {
+     "marts changed": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0
+    }
+   },
+   {
+    "step": "corrected: a claim moved to another visit",
+    "day": "2026-11-15",
+    "wrote": {
+     "in_file": 360,
+     "new": 321,
+     "changed": 2
+    },
+    "task": "SUCCEEDED",
+    "differences": {
+     "patient and a full rebuild": 0,
+     "encounter and a full rebuild": 0,
+     "claim and a full rebuild": 0,
+     "referral and a full rebuild": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0,
+     "changed rows and DuckDB": 0
+    },
+    "mart_rows_that_changed": 1445
+   },
+   {
+    "step": "the corrected delivery again",
+    "day": "2026-11-15",
+    "wrote": {
+     "in_file": 360,
+     "new": 0,
+     "changed": 0
+    },
+    "task": "SKIPPED",
+    "raw_unchanged": true,
+    "differences": {
+     "marts changed": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0
+    }
+   },
+   {
+    "step": "the old file again after the corrections",
+    "day": "2026-11-15",
+    "wrote": {
+     "in_file": 277,
+     "new": 0,
+     "changed": 0
+    },
+    "task": "SKIPPED",
+    "raw_unchanged": true,
+    "differences": {
+     "marts changed": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0
+    }
+   }
+  ],
+  "corrections 4 to 6 and an old file": [
+   {
+    "step": "a normal day",
+    "day": "2026-11-12",
+    "wrote": {
+     "in_file": 277,
+     "new": 244,
+     "changed": 0
+    },
+    "task": "SUCCEEDED",
+    "differences": {
+     "patient and a full rebuild": 0,
+     "encounter and a full rebuild": 0,
+     "claim and a full rebuild": 0,
+     "referral and a full rebuild": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0,
+     "changed rows and DuckDB": 0
+    }
+   },
+   {
+    "step": "corrected: a birth date, now the day of a visit",
+    "day": "2026-11-13",
+    "wrote": {
+     "in_file": 180,
+     "new": 155,
+     "changed": 1
+    },
+    "task": "SUCCEEDED",
+    "differences": {
+     "patient and a full rebuild": 0,
+     "encounter and a full rebuild": 0,
+     "claim and a full rebuild": 0,
+     "referral and a full rebuild": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0,
+     "changed rows and DuckDB": 0
+    },
+    "mart_rows_that_changed": 1379
+   },
+   {
+    "step": "the corrected delivery again",
+    "day": "2026-11-13",
+    "wrote": {
+     "in_file": 180,
+     "new": 0,
+     "changed": 0
+    },
+    "task": "SKIPPED",
+    "raw_unchanged": true,
+    "differences": {
+     "marts changed": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0
+    }
+   },
+   {
+    "step": "corrected: a renamed payer",
+    "day": "2026-11-14",
+    "wrote": {
+     "in_file": 266,
+     "new": 237,
+     "changed": 1
+    },
+    "task": "SUCCEEDED",
+    "differences": {
+     "patient and a full rebuild": 0,
+     "encounter and a full rebuild": 0,
+     "claim and a full rebuild": 0,
+     "referral and a full rebuild": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0,
+     "changed rows and DuckDB": 0
+    },
+    "mart_rows_that_changed": 20199
+   },
+   {
+    "step": "the corrected delivery again",
+    "day": "2026-11-14",
+    "wrote": {
+     "in_file": 266,
+     "new": 0,
+     "changed": 0
+    },
+    "task": "SKIPPED",
+    "raw_unchanged": true,
+    "differences": {
+     "marts changed": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0
+    }
+   },
+   {
+    "step": "corrected: one claim line",
+    "day": "2026-11-15",
+    "wrote": {
+     "in_file": 359,
+     "new": 321,
+     "changed": 2
+    },
+    "task": "SUCCEEDED",
+    "differences": {
+     "patient and a full rebuild": 0,
+     "encounter and a full rebuild": 0,
+     "claim and a full rebuild": 0,
+     "referral and a full rebuild": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0,
+     "changed rows and DuckDB": 0
+    },
+    "mart_rows_that_changed": 20259
+   },
+   {
+    "step": "the corrected delivery again",
+    "day": "2026-11-15",
+    "wrote": {
+     "in_file": 359,
+     "new": 0,
+     "changed": 0
+    },
+    "task": "SKIPPED",
+    "raw_unchanged": true,
+    "differences": {
+     "marts changed": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0
+    }
+   },
+   {
+    "step": "the old file again after the corrections",
+    "day": "2026-11-15",
+    "wrote": {
+     "in_file": 277,
+     "new": 0,
+     "changed": 0
+    },
+    "task": "SKIPPED",
+    "raw_unchanged": true,
+    "differences": {
+     "marts changed": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0
+    }
+   }
+  ],
+  "a failed task, and the schedule": [
+   {
+    "step": "the task fails between the two marts",
+    "day": "2026-11-12",
+    "task": "FAILED",
+    "died": true,
+    "differences": {
+     "tables changed": 0
+    }
+   },
+   {
+    "step": "the right task after the failed one",
+    "day": "2026-11-12",
+    "wrote": {
+     "in_file": 277,
+     "new": 244,
+     "changed": 0
+    },
+    "task": "SUCCEEDED",
+    "differences": {
+     "patient and a full rebuild": 0,
+     "encounter and a full rebuild": 0,
+     "claim and a full rebuild": 0,
+     "referral and a full rebuild": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0,
+     "changed rows and DuckDB": 0
+    }
+   },
+   {
+    "step": "a run started by the schedule",
+    "day": "2026-11-13",
+    "wrote": {
+     "in_file": 179,
+     "new": 155,
+     "changed": 0
+    },
+    "task": "SUCCEEDED",
+    "differences": {
+     "patient and a full rebuild": 0,
+     "encounter and a full rebuild": 0,
+     "claim and a full rebuild": 0,
+     "referral and a full rebuild": 0,
+     "patient and DuckDB": 0,
+     "encounter and DuckDB": 0,
+     "claim and DuckDB": 0,
+     "referral and DuckDB": 0,
+     "changed rows and DuckDB": 0
+    },
+    "died": true
+   }
+  ],
+  "control": [
+   {
+    "step": "streams emptied",
+    "day": "2026-11-12",
+    "wrote": {
+     "in_file": 277,
+     "new": 244,
+     "changed": 0
+    },
+    "task": "SKIPPED",
+    "differences": {
+     "patient and a full rebuild": 38,
+     "encounter and a full rebuild": 15,
+     "claim and a full rebuild": 25,
+     "referral and a full rebuild": 1311,
+     "patient and DuckDB": 38,
+     "encounter and DuckDB": 15,
+     "claim and DuckDB": 25,
+     "referral and DuckDB": 1311,
+     "changed rows and DuckDB": 244
+    }
+   }
+  ]
+ },
+ "passed": {
+  "1 to 4 every step": true,
+  "5 the control fails": true,
+  "6 no task running": true
+ }
+}

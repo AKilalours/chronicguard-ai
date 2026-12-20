@@ -60,3 +60,50 @@ def test_only_snowflakes_own_numbers_are_cut_from_an_error():
     assert message("100038 (22018): Numeric value '[hidden]' is not recognized (request_id=ab10003, sfqid=01-10003)").strip() \
         == "Numeric value '[hidden]' is not recognized"
     assert "10003" in message("100038 (22018): Numeric value '10003' is not recognized (request_id=a, sfqid=b)")
+
+
+# ---- Streams and the Task: the generated SQL only
+MARTS = {m: f"select {k}\nfrom x\nwhere not exists (select 1 from DB.raw.change_position where reader = '{m}')" if m in ("claim", "encounter")
+         else f"select {k} from x" for m, k in (("claim", "claim_id"), ("encounter", "encounter_id"), ("patient", "patient_id"), ("referral", "referral_id"))}
+
+
+def test_the_task_is_one_transaction_and_undoes_everything_on_a_failure():
+    from src.warehouse import snowflake_stream as stream
+    sql = stream.task(MARTS)
+    body = sql.split(" AS\nBEGIN\n", 1)[1]
+    assert body.startswith("BEGIN TRANSACTION;") and body.count("BEGIN TRANSACTION") == body.count("COMMIT") == 1
+    assert body.rstrip().endswith("EXCEPTION WHEN OTHER THEN\nROLLBACK;\nRAISE;\nEND")
+    assert not re.search(r"\b(CREATE|ALTER|DROP|TRUNCATE)\b", body)         # any of these would end the transaction halfway
+    assert "WAREHOUSE = CHRONICGUARD_WH" in sql                              # never serverless
+
+
+def test_every_raw_table_has_a_stream_and_the_task_reads_it():
+    from src.warehouse import snowflake_stream as stream
+    from src.warehouse.landing import TABLES
+    made, sql = stream.streams(), stream.task(MARTS)
+    assert len(made) == len(TABLES)
+    for t in TABLES:
+        assert f"CREATE OR REPLACE STREAM raw.{t}_changes ON TABLE raw.{t}" in made
+        assert f"SYSTEM$STREAM_HAS_DATA('raw.{t}_changes')" in sql and f"FROM raw.{t}_changes WHERE NOT METADATA$ISUPDATE" in sql
+
+
+def test_a_full_rebuild_is_the_same_sql_without_the_filter():
+    from src.warehouse import snowflake_stream as stream
+    assert stream.in_full(MARTS["claim"]) == "select claim_id\nfrom x" and stream.in_full(MARTS["patient"]) == MARTS["patient"]
+
+
+def test_trial_schemas_never_touch_the_real_ones():
+    wh = object.__new__(snowflake_wh.SnowWarehouse)
+    wh.prefix, seen = "trial1_", []
+
+    class Cursor:
+        description = None
+        execute = staticmethod(lambda sql, params: seen.append(sql))
+        close = staticmethod(lambda: None)
+    wh.con = type("Con", (), {"cursor": lambda self: Cursor()})()
+    from src.warehouse import load, snowflake_stream as stream
+    from src.warehouse.landing import TABLES
+    for sql in [*load.ddl(), *stream.streams(), stream.task(MARTS), *stream.today("2026-12-01"), "USE SCHEMA core",
+                *(q for t in TABLES for q in (load.changes(t), load.confirm(t), *load.write(t)))]:
+        wh.run(sql)
+    assert not [s for s in seen if re.search(r"(?<![\w])(raw|core|staging)(\.|\b(?= *$))", s)]

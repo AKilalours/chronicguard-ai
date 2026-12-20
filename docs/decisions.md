@@ -741,3 +741,15 @@ Task that fails halfway, and one run started by the schedule instead of by hand.
 4. After a failed Task every mart is as before, and the next run puts it right.
 5. **Control:** with the streams emptied before the Task runs, the comparison must report a difference.
 6. At the end no task is running.
+
+**Result, run once on 2026-12-20: passed.** Only the control was tried beforehand, to see that the code ran.
+- **30 of 30 steps without a difference,** against a full rebuild on Snowflake and against DuckDB.
+- **12 repeated deliveries,** two of them old files after corrections, added 0 rows and 0 changes. In all 12 the streams were empty, so Snowflake skipped
+  the Task.
+- The Task broken halfway left every mart as it was, and the next run caught up. One run was started by the schedule, without anyone asking.
+- The control failed as it should: 3,022 differences with the streams emptied, about half against the rebuild and half against DuckDB.
+- The resource monitor counted 0.25 credits for the test. It can lag behind.
+- The trial schemas are deleted. The real Task is installed on `RAW` and `CORE` and is **suspended**.
+
+**Limits:** rows deleted at the source are not handled, as on DuckDB. `patient` and `referral` depend on today's date, and the Task only runs when
+something arrives, so on a day without any delivery they would be a day old. The crash of the loading program itself was tested on DuckDB only.
