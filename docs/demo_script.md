@@ -38,8 +38,8 @@ python -m src.warehouse.schedule --fault 3 2>/dev/null
 cat data/ehr/pipeline/issue_drafts/*.md
 ```
 
-"I just emptied the claims file. The run stops before loading, yesterday's reports stay, and it writes an alert. It caught 54 of 54 planted
-faults. It does not notice one lost referral."
+"I just emptied the claims file. The run stops before loading, yesterday's reports stay, and it writes an alert. It caught 143 of 144
+planted faults. It notices one lost referral only if the sender says how many it sent."
 
 ## 1:35 Why referrals are stuck (15 seconds)
 

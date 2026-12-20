@@ -201,14 +201,19 @@ run stops, analysts keep the last good day, and an alert is written: a log line 
 
 | Tested | Result |
 |---|---|
-| 18 kinds of planted fault, on 3 days each (empty file, renamed column, yesterday's file again, ...) | 54 of 54 caught |
+| 24 kinds of planted fault, on 6 days each (empty file, renamed column, one record lost on the way, ...) | 143 of 144 caught. **The target was all, so this failed** |
+| The one missed: all times five hours early, on one day | nobody's visit that day was early enough to land on the day before |
 | Clean days | 1 false alarm in 91 |
-| Half a day's records missing | 1 of 3 caught |
-| One referral lost, or all times five hours off | **0 of 6 caught** |
+| One referral lost *before* the sender counted | **0 of 6 caught** |
+| All times five hours early, and the sender's counts made from the same wrong times | **0 of 6 caught** |
 
-Quiet faults get through. The volume limits are learned from the year before the first tested day. The first version, with limits chosen
+**One lost record is now noticed, because each delivery states its own record counts.** Here this project also plays the sender, and many
+real senders give no counts. Before this check, 0 of 3 lost referrals were noticed. Checking visit hours against earlier days caught nothing:
+simulated visits happen around the clock, so shifted times look normal.
+
+The volume limits are learned from the year before the first tested day. The first version, with limits chosen
 after seeing the tested days, had 0 false alarms, which was too kind. The one false alarm was a truly busy day. Expect more on real data
-([`results/monitoring.json`](results/monitoring.json), [decision 12](docs/decisions.md)). See [an alert](docs/alert_example.md) from breaking it on purpose.
+([`results/monitoring.json`](results/monitoring.json), [decisions 12 and 13](docs/decisions.md)). See [an alert](docs/alert_example.md) from breaking it on purpose.
 
 The same job runs once a day as a free GitHub Action. It can only read this repository; its output is a workflow artifact. GitHub turns
 scheduled Actions off after 60 days without activity in a public repository.
@@ -248,7 +253,7 @@ python -m src.warehouse.check_dbt                                             # 
 python -m src.warehouse.governance build                                       # one masked file per role
 python -m src.warehouse.check_governance                                      # try to get real values out
 python -m src.referrals.score_stall --half dev                                # why referrals are stuck
-python -m src.warehouse.check_monitoring                                      # plant every fault, 3 minutes
+python -m src.warehouse.check_monitoring                                      # plant every fault, 3 minutes on 6 cores
 pytest tests/warehouse
 
 # the daily job: pip install -r requirements-pipeline.txt first

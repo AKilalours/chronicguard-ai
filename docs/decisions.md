@@ -522,3 +522,23 @@ of the day), 26 and 27 (27 only if the visit hours show it).
 ### Pass rule, measured once
 Faults 1 to 24 caught on all six days; at most 2 false alarms in the 91 clean days. Old and new numbers are shown side by side. The lost-record
 result says how well the check works **if** a sender supplies counts. Many do not.
+
+**Result, run once on 2026-12-20: the pass rule FAILED.** Nothing was adjusted afterwards.
+
+| | Entry 12 (3 old days) | Now, 3 old days | Now, 3 new days |
+|---|---|---|---|
+| Faults 1 to 18 | 54 of 54 | 54 of 54 | 54 of 54 |
+| 19 half the records lost | 1 of 3 | 3 of 3 | 3 of 3 |
+| 20 one referral lost on the way | 0 of 3 | 3 of 3 | 3 of 3 |
+| 21 times five hours early | 0 of 3 | 3 of 3 | **2 of 3** |
+| 22 to 24 (new) | not tested | 9 of 9 | 9 of 9 |
+| 25 times one hour early | not tested | 3 of 3 | 1 of 3 |
+| 26 referral lost before counting | not tested | 0 of 3 | 0 of 3 |
+| 27 five hours early, counts agree | not tested | 0 of 3 | 0 of 3 |
+
+- Listed faults 143 of 144. False alarms 1 in 91 clean days, the same busy day as before (2026-11-05).
+- **The miss:** on 2026-10-07 no visit and no claim fell in the first five hours, so nothing moved to the day before.
+- **The visit-hours check found nothing at all.** Synthea's visits are spread almost evenly over 24 hours. It stays, because a clinic with
+  opening hours looks different, but its value on real data is untested. The time-zone line in the manifest would show a sender's
+  change of zone only if the sender states it.
+- I had seen before this run that the old days lost faults 19 to 21. The new days are the fairer test, and the miss is there.
