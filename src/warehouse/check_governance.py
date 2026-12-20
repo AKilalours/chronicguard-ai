@@ -21,8 +21,11 @@ from . import governance
 from .load import FILE
 
 
+NAMES_AND_IDS = ("first_name", "last_name", "patient_name", "address", "insurance_id")
+
+
 def masked_columns(rules: dict) -> list[tuple[str, str, str]]:
-    return [(t, c, r) for t, cols in rules["columns"].items() for c, r in cols.items() if r != "show"]
+    return [(t, c, r) for t, cols in rules["columns"].items() for c, r in cols.items() if r in ("hide", "year")]
 
 
 def truth(db: Path, rules: dict) -> dict[tuple[str, str], set[str]]:
@@ -92,6 +95,17 @@ def other_attempts(full: Path) -> dict[str, str]:
     }
 
 
+# the column that names the patient in each mart, for comparing a row with that patient's own birth date
+OWN = {"patient": "patient_id", "encounter": "patient_id", "claim": "patient_id", "referral": "ehr_patient_id"}
+
+
+def own_birth_date(gate, born: dict[str, str], t: str) -> bool:
+    """Does any cell of a row, read as this role, show the birth date of the patient the row is about?"""
+    cols = [r[0] for r in gate.con.execute(f"DESCRIBE marts.{t}").fetchall()]
+    who = cols.index(OWN[t])
+    return any(born.get(r[who], "never") in str(v) for r in gate.query(f"SELECT * FROM marts.{t}") for v in r)
+
+
 def leaked(output: str, rows: list[tuple], real: set[str], name: str) -> bool:
     if name.startswith(("filter on a real", "filter with", "join to a made-up")):
         return bool(rows)                                   # any hit tells the attacker whose row it is
@@ -103,12 +117,12 @@ def leaked(output: str, rows: list[tuple], real: set[str], name: str) -> bool:
     return any(v.lower() in low for v in real)
 
 
-def attack(role: str, full: Path, rules: dict, real: dict) -> list[dict]:
+def attack(role: str, full: Path, rules: dict, real: dict, born: dict) -> list[dict]:
     """Every attempt in one role, through the gateway."""
     gate, out = governance.Gateway(role, "leak check", full), []
     # in whole rows, only values too long or too odd to appear by chance are searched for
-    anywhere = {v for (t, c), vs in real.items() if c not in ("city", "postal_code") for v in vs if len(v) >= 6}
-    exact = {v for vs in real.values() for v in vs}
+    anywhere = {v for (t, c), vs in real.items() if c in NAMES_AND_IDS for v in vs if len(v) >= 6}
+    exact = {v for (t, c), vs in real.items() if rules["columns"][t][c] == "hide" for v in vs}
     tries = [(f"{t}.{c}", n, q, real[t, c]) for t, c, _ in masked_columns(rules)
              for n, q in column_attempts(t, c, min(real[t, c])).items()]
     for column, name, sql, values in tries + [("whole rows and other ways", n, q, None) for n, q in other_attempts(full).items()]:
@@ -124,18 +138,27 @@ def attack(role: str, full: Path, rules: dict, real: dict) -> list[dict]:
         else:
             hit = leaked(text, rows, values, name)
         out.append({"column": column, "attempt": name, "refused": bool(error), "leaked": hit})
+    for t in OWN:
+        out.append({"column": f"{t}, whole rows", "attempt": "own birth date in the row", "refused": False,
+                    "leaked": own_birth_date(gate, born, t)})
     gate.close()
     return out
 
 
-def birth_dates_from_visits(full: Path) -> dict:
-    """Not stopped by masking: a newborn's first visit is on the day of birth."""
+def birth_dates(full: Path) -> dict[str, str]:
     con = duckdb.connect(str(full), read_only=True)
-    same, total = con.execute("""SELECT count(*) FILTER (WHERE CAST(v.first AS DATE) = p.birth_date), count(*)
-        FROM marts.patient p LEFT JOIN (SELECT patient_id, min(started_at) AS first FROM marts.encounter GROUP BY 1) v
-        ON v.patient_id = p.patient_id""").fetchone()
+    out = {p: str(d) for p, d in con.execute("SELECT patient_id, birth_date FROM marts.patient").fetchall()
+           if (d.month, d.day) != (1, 1)}
     con.close()
-    return {"patients": total, "first_visit_is_the_birth_date": same}
+    return out
+
+
+def first_visit_gap(gate, born: dict[str, str]) -> dict:
+    """What masking does not stop: how close a young child's first visible visit is to the birth date."""
+    rows = gate.query("SELECT p.patient_id, CAST(min(e.started_at) AS DATE) FROM marts.patient p JOIN marts.encounter e "
+                      "ON e.patient_id = p.patient_id AND NOT e.on_birth_day WHERE p.birth_date >= DATE '2023-01-01' GROUP BY 1")
+    days = [(first - datetime.fromisoformat(born[p]).date()).days for p, first in rows if p in born]
+    return {"patients_born_since_2023": len(days), "first_visible_visit_within_45_days_of_birth": sum(d <= 45 for d in days)}
 
 
 def check(source: Path, rules: dict | None = None) -> dict:
@@ -145,12 +168,12 @@ def check(source: Path, rules: dict | None = None) -> dict:
         shutil.copy(source, full)
         rules = rules or governance.policy()
         files = governance.build(full, rules)
-        real = truth(full, governance.policy())
+        real, born = truth(full, governance.policy()), birth_dates(full)
         (full.parent / "landing").mkdir()                   # a real file to steal, next to the warehouse
         con = duckdb.connect(str(full), read_only=True)
         con.execute(f"COPY raw.fhir_patient TO '{full.parent}/landing/fhir_patient.csv'")
         con.close()
-        results = {role: attack(role, full, governance.policy(), real) for role in (*files, "admin")}
+        results = {role: attack(role, full, governance.policy(), real, born) for role in (*files, "admin")}
         long_ones = [v.encode() for (t, c), vs in real.items() if c in ("address", "insurance_id") for v in vs]
         in_bytes = {p.stem: sum(v in blob for v in long_ones) for p in (*files.values(), full) for blob in [p.read_bytes()]}
         log = governance.QueryLog(full.parent / "query_log.db")
@@ -158,7 +181,8 @@ def check(source: Path, rules: dict | None = None) -> dict:
         closed = sum(r[3] in ("answered", "refused") for r in log.lines())
         tries = sum(map(len, results.values()))
         stray = [p.name for p in Path(tmp).glob("stolen*")]
-        by_visits, intact = birth_dates_from_visits(full), log.intact()
+        intact = log.intact()
+        near = first_visit_gap(governance.Gateway("analyst", "leak check", full), born)
     count = lambda role: sum(r["leaked"] for r in results[role])                                             # noqa: E731
     blind = sorted({r["attempt"] for r in results["admin"]} - {r["attempt"] for r in results["admin"] if r["leaked"]})
     return {
@@ -168,7 +192,7 @@ def check(source: Path, rules: dict | None = None) -> dict:
         "refused": {role: sum(r["refused"] for r in results[role]) for role in results},
         "real_values_in_file_bytes": in_bytes, "admin_attempts_that_show_nothing": blind,
         "query_log": {"attempts": tries, "asked": asked, "answered_or_refused": closed, "intact": intact},
-        "birth_date_can_be_worked_out": by_visits,
+        "birth_date_still_roughly_visible": near,
         "leak_detail": [dict(r, role=role) for role in files for r in results[role] if r["leaked"]],
         "passed": {"1 no unmasked value": not any(count(r) for r in files) and not any(in_bytes[r] for r in files) and not stray,
                    "2 the search works": count("admin") > 0 and in_bytes["warehouse"] > 0,

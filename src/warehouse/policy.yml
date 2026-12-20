@@ -1,5 +1,6 @@
 # Who may read what, and how each mart column looks to everyone except admin. One source for DuckDB and Snowflake.
 #   show: as it is     hide: [hidden]     year: 1 January of that year
+#   year_if_birth_day: 1 January of that year when the row is about the day the patient was born, otherwise as it is
 # A mart column missing from this list stops the build.
 roles:
   analyst: [marts.patient, marts.encounter, marts.claim, marts.referral]
@@ -9,12 +10,13 @@ columns:
   patient:
     {patient_id: show, first_name: hide, last_name: hide, birth_date: year, sex: show, address: hide, city: hide,
      state: show, postal_code: hide, insurance_id: hide, payer_name: show, is_insured: show, encounter_count: show,
-     last_encounter_at: show}
+     last_encounter_at: year_if_birth_day, on_birth_day: show}
   encounter:
     {encounter_id: show, patient_id: show, encounter_class: show, status: show, type_code: show, type_text: show,
-     started_at: show, ended_at: show, minutes: show, organization: show, claim_count: show, visit_total_cost: show}
+     started_at: year_if_birth_day, ended_at: year_if_birth_day, minutes: show, on_birth_day: show, organization: show,
+     claim_count: show, visit_total_cost: show}
   claim:
-    {claim_id: show, patient_id: show, encounter_id: show, claim_type: show, billed_at: show, main_diagnosis_code: show,
+    {claim_id: show, patient_id: show, encounter_id: show, claim_type: show, billed_at: year_if_birth_day, on_birth_day: show, main_diagnosis_code: show,
      found_in: show, payer_id: show, payer_name: show, is_insured: show, billing_status: show, charged_amount: show,
      insurer_paid_amount: show, patient_paid_amount: show, outstanding_amount: show}
   referral:

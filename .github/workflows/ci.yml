@@ -25,6 +25,9 @@ jobs:
   warehouse:
     # DuckDB only. CI never connects to Snowflake.
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        part: [test_ingestion.py test_dbt.py, test_governance.py]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,7 +36,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-*.txt
       - run: pip install -r requirements-referrals.txt -r requirements-warehouse.txt
-      - run: pytest tests/warehouse -q
+      - run: cd tests/warehouse && pytest ${{ matrix.part }} -q
 
   syntax:
     # The older modules have no tests yet: at least every file must compile.

@@ -42,7 +42,7 @@ class NotAllowed(RuntimeError):
 
 def policy(path: Path = POLICY) -> dict:
     p = yaml.safe_load(path.read_text())
-    wrong = {r for cols in p["columns"].values() for r in cols.values()} - {"show", "hide", "year"}
+    wrong = {r for cols in p["columns"].values() for r in cols.values()} - {"show", "hide", "year", "year_if_birth_day"}
     if wrong or "admin" in p["roles"]:
         raise ValueError(f"policy.yml: unknown rule {wrong}" if wrong else "policy.yml: admin is not a masked role")
     return p
@@ -51,6 +51,7 @@ def policy(path: Path = POLICY) -> dict:
 def masked(column: str, rule: str) -> str:
     """The column as a non-admin sees it. Empty stays empty."""
     return {"show": column, "year": f"CAST(date_trunc('year', {column}) AS DATE) AS {column}",
+            "year_if_birth_day": f"CASE WHEN on_birth_day THEN date_trunc('year', {column}) ELSE {column} END AS {column}",
             "hide": f"CASE WHEN {column} IS NULL THEN NULL ELSE '{HIDDEN}' END AS {column}"}[rule]
 
 

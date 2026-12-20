@@ -275,3 +275,34 @@ carries the hash of the line before. Query text can hold a patient name someone 
 
 **Not promised:** this is masking of four kinds of field, not de-identification. Patient IDs and visit dates stay, and someone
 could work things out from them. How far that goes for birth dates is measured and reported.
+
+### First measured run: failed (`results/governance_first_run.json`)
+
+4 of 248 attempts per role were flagged, all reads of whole rows. Looking into them showed two things:
+
+1. **The flags themselves were coincidences.** A visit date or a referral date was the same day as *someone else's* birth date.
+   None was the same patient's.
+2. **The list of attempts had missed a real leak.** It never read whole rows of `encounter` and `claim`. 32 patients, nearly all
+   born since 2023, have a "well child visit" on the day they were born. Its date is their birth date, in full.
+
+**Changed, before the second run**
+- For a visit on the patient's day of birth, non-admin roles see only the year in the visit, claim and last-visit dates
+  (rule `year_if_birth_day`). If the patient is unknown the date is treated as a birth day.
+- The check compares each row of all four marts with **that patient's own** birth date (4 new attempts). A date equal to a
+  stranger's birth date no longer counts. Everything else in the check is as before.
+
+### Second measured run (2026-12-19, 1,000 patients, `results/governance.json`): passed
+
+| | analyst | ops | admin |
+|---|---|---|---|
+| Attempts | 252 | 252 | 252 |
+| Attempts that showed an unmasked value | **0** | **0** | 233 |
+| Real streets and insurance IDs found in the bytes of the role's file | 0 | 0 | 2,644 |
+
+All 756 attempts are in the query log, refused ones too. Removing any single mask is caught (13 tests, one per mask or date rule).
+
+**What masking does not stop.** For 31 of 35 patients born since 2023, the first visit still visible is within 45 days of birth,
+so the birth date can be guessed roughly. Hiding that would mean hiding visit dates, which the analyst needs. The leak in the
+first run was found by looking into a false alarm, not by the plan. There may be others this list does not try.
+
+**Snowflake** is not run yet: it waits for the trial account and comes as its own pull request.

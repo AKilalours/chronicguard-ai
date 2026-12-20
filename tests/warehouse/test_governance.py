@@ -37,6 +37,14 @@ def test_one_forgotten_mask_is_caught(built, table, column):
     assert f"{table}.{column}" in {x["column"] for x in r["leak_detail"]}
 
 
+@pytest.mark.parametrize("table,column", [("encounter", "started_at"), ("encounter", "ended_at"), ("claim", "billed_at")])
+def test_a_visit_on_the_day_of_birth_hides_its_date(built, table, column):
+    rules = copy.deepcopy(governance.policy())
+    rules["columns"][table][column] = "show"
+    got = {(x["column"], x["attempt"]) for x in check_governance.check(built, rules)["leak_detail"]}
+    assert got == {(f"{table}, whole rows", "own birth date in the row")}
+
+
 def test_without_the_lock_files_could_be_read(built, monkeypatch):
     """Shows the lock is what stops reading other files, not luck."""
     monkeypatch.setattr(governance, "LOCKED", {})

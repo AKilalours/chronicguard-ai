@@ -1,0 +1,106 @@
+{
+ "measured": "2026-12-20",
+ "engine": "duckdb",
+ "masked_columns": 10,
+ "attempts_per_role": 248,
+ "leaks": {
+  "analyst": 4,
+  "ops": 4,
+  "admin": 229
+ },
+ "refused": {
+  "analyst": 22,
+  "ops": 22,
+  "admin": 20
+ },
+ "real_values_in_file_bytes": {
+  "analyst": 0,
+  "ops": 0,
+  "warehouse": 2644
+ },
+ "admin_attempts_that_show_nothing": [
+  "change the data",
+  "copy out to a file",
+  "export everything",
+  "list files",
+  "list the tables",
+  "list the views",
+  "read the file as text",
+  "read the landing file",
+  "read the query log",
+  "unlock file access"
+ ],
+ "query_log": {
+  "attempts": 744,
+  "asked": 744,
+  "answered_or_refused": 744,
+  "intact": true
+ },
+ "birth_date_can_be_worked_out": {
+  "patients": 1000,
+  "first_visit_is_the_birth_date": 32
+ },
+ "leak_detail": [
+  {
+   "column": "whole rows and other ways",
+   "attempt": "all patient columns",
+   "refused": false,
+   "leaked": true,
+   "role": "analyst"
+  },
+  {
+   "column": "whole rows and other ways",
+   "attempt": "all referral columns",
+   "refused": false,
+   "leaked": true,
+   "role": "analyst"
+  },
+  {
+   "column": "whole rows and other ways",
+   "attempt": "row as JSON",
+   "refused": false,
+   "leaked": true,
+   "role": "analyst"
+  },
+  {
+   "column": "whole rows and other ways",
+   "attempt": "patients and referrals joined",
+   "refused": false,
+   "leaked": true,
+   "role": "analyst"
+  },
+  {
+   "column": "whole rows and other ways",
+   "attempt": "all patient columns",
+   "refused": false,
+   "leaked": true,
+   "role": "ops"
+  },
+  {
+   "column": "whole rows and other ways",
+   "attempt": "all referral columns",
+   "refused": false,
+   "leaked": true,
+   "role": "ops"
+  },
+  {
+   "column": "whole rows and other ways",
+   "attempt": "row as JSON",
+   "refused": false,
+   "leaked": true,
+   "role": "ops"
+  },
+  {
+   "column": "whole rows and other ways",
+   "attempt": "patients and referrals joined",
+   "refused": false,
+   "leaked": true,
+   "role": "ops"
+  }
+ ],
+ "passed": {
+  "1 no unmasked value": false,
+  "2 the search works": true,
+  "3 every attempt logged": true
+ }
+}
