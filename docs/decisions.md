@@ -306,3 +306,44 @@ so the birth date can be guessed roughly. Hiding that would mean hiding visit da
 first run was found by looking into a false alarm, not by the plan. There may be others this list does not try.
 
 **Snowflake** is not run yet: it waits for the trial account and comes as its own pull request.
+
+## 9. Daily pipeline, checks and alerts (written 2026-12-19, before the code and the measurement)
+
+**Example.** One morning the claims file arrives with only its header row. Nothing crashes: zero claims load, and every report
+quietly shows a day without claims. The pipeline must stop, keep yesterday's reports, and tell someone.
+
+**Arrivals are simulated.** Synthea's data does not grow. Everything before 2026-09-01 is loaded as history; the 91 days from
+2026-09-01 to 2026-11-30 arrive one per run, as if each were yesterday's file.
+
+**Each run (Dagster, daily at 06:00):** receive the day's files, check them, load, build the dbt models with their tests, rebuild
+the analyst and ops files. The first failure stops the run and raises an alert. Analysts then keep the last good day.
+
+| Check, before loading | Fails when |
+|---|---|
+| Freshness | the delivery is incomplete, or the newest visit or claim is not from the expected day |
+| Row volume | visits, claims, claim lines or referrals are under a quarter or over four times the middle value (median) of the last 28 days. Skipped with less than 14 days of history or a median under 5 |
+| Schema drift | a column is missing, new, renamed or moved, or a date, time or amount does not look like one |
+
+After loading, the 70 dbt tests check the content.
+
+**Alert:** a line in `alerts.log` and a GitHub issue **draft as a file**. Nothing is posted: the repository is public. Alerts hold
+counts, table and column names, never values from the data.
+
+**Where it runs:** on the Mac while it is on, and once a day as a free GitHub Action that makes the same patients, runs the same
+job and keeps its output as a workflow artifact. It has read-only access to the repository and cannot commit.
+
+### Pass rule
+Faults are planted in the day's files on three days (2026-10-01, 2026-10-20, 2026-11-12), one at a time:
+
+1. delivery never finished; 2. yesterday's files sent again; 3. claims file has only a header; 4. visits file has only a header;
+5. claim lines cut to 10%; 6. five times the visits; 7. column renamed; 8. column removed; 9. column added; 10. two columns
+swapped; 11. dates in US format; 12. amounts with a dollar sign; 13. visit class written as words; 14. sex written as a word;
+15. claims for unknown patients; 16. the same claims twice in one file; 17. insurer payments set to zero; 18. last names missing.
+
+**Target: all 18 caught on all 3 days, and at most 2 false alarms in the 91 clean days.**
+
+Three more are planted that I expect to be **missed**. They are reported, not counted: 19. visits and their claims cut to half;
+20. one referral lost; 21. all times five hours early (local time sent as UTC).
+
+**Not a clean test of false alarms:** the limits (a quarter, four times) were chosen after seeing the daily volumes of these same
+days, which stay between 0.33 and 2.75 times the median. Real volumes have holidays and weekends; these do not.
