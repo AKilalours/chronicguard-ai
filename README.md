@@ -82,6 +82,35 @@ But ChronicGuard AI goes further by:
 
 ---
 
+## Referral intake (specialist referrals)
+
+> **All patients are invented.** No real patient data is used anywhere in this feature. Patients, insurers, member
+> IDs, signers and signatures are made up, and every page is printed with "INVENTED TEST DOCUMENT". The referring
+> practices are real organizations from the public NPI registry, used only as names and numbers. They did not write
+> these documents and have no part in this project.
+
+A faxed referral comes in. The system reads it, checks it, lists what is missing and drafts the next step. A person
+decides, and nothing is ever sent.
+
+**Main limit:** the same author writes the test packets and the reader, so scores will probably be better than on
+real faxes. Four of the twelve layouts are kept out of development to reduce this. They do not remove it.
+
+| What | Where |
+|---|---|
+| 300 invented packets (200 development, 100 held out) | `data/referrals/packets/` |
+| Scoring rule, written before anything was built | [`docs/decisions.md`](docs/decisions.md) |
+
+Public sources: the [NPI registry](https://npiregistry.cms.hhs.gov/) and the
+[CMS ICD-10-CM code list](https://www.cms.gov/medicare/coding-billing/icd-10-codes).
+
+```bash
+pip install -r requirements-referrals.txt      # also needs Tesseract: brew install tesseract
+python -m src.referrals.generate --check       # the 300 files match the committed hashes
+pytest tests/referrals
+```
+
+---
+
 ## 🆚 ChronicGuard AI vs. Manual CCM Triage
 
 | Feature | Manual Triage | Basic Classifier | ChronicGuard AI |

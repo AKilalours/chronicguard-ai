@@ -1,0 +1,702 @@
+[
+ {
+  "npi": "1003017153",
+  "name": "ST LUKES METHODIST HOSPITAL",
+  "city": "CEDAR RAPIDS",
+  "state": "IA",
+  "specialty": "Obstetrics & Gynecology, Obstetrics"
+ },
+ {
+  "npi": "1003065574",
+  "name": "COMMUNITY HEALTH RESOURCES",
+  "city": "PARK FALLS",
+  "state": "WI",
+  "specialty": "Nursing Care"
+ },
+ {
+  "npi": "1003893017",
+  "name": "FAMILY HEALTH SERVICES S.C.",
+  "city": "WAUKEGAN",
+  "state": "IL",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1013831049",
+  "name": "COMMUNITY HEALTH SYSTEMS",
+  "city": "TUCSON",
+  "state": "AZ",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1023194065",
+  "name": "FAMILY HEALTH OF LAFAYETTE COUNTY",
+  "city": "ARGYLE",
+  "state": "WI",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1033140488",
+  "name": "FRANKLIN HOSPITAL DISTRICT",
+  "city": "BENTON",
+  "state": "IL",
+  "specialty": "Clinic/Center, Rural Health"
+ },
+ {
+  "npi": "1033471412",
+  "name": "COMMUNITY HEALTH SERVICES",
+  "city": "MEADVILLE",
+  "state": "PA",
+  "specialty": "Dentist"
+ },
+ {
+  "npi": "1033737382",
+  "name": "COMMUNITY HEALTH AND WELLNESS LAB",
+  "city": "ATLANTA",
+  "state": "GA",
+  "specialty": "Clinical Medical Laboratory"
+ },
+ {
+  "npi": "1063407922",
+  "name": "COMMUNITY HEALTH CLINIC",
+  "city": "STEPHENVILLE",
+  "state": "TX",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1063721892",
+  "name": "REGIONAL MEDICAL CONCEPTS",
+  "city": "CONROE",
+  "state": "TX",
+  "specialty": "Ambulance, Land Transport"
+ },
+ {
+  "npi": "1073025029",
+  "name": "REGIONAL MEDICAL RESPONSE CO",
+  "city": "PEACHTREE CORNERS",
+  "state": "GA",
+  "specialty": "Ambulance, Land Transport"
+ },
+ {
+  "npi": "1093043465",
+  "name": "COMMUNITY HEALTH ASSOC",
+  "city": "CLARKSTON",
+  "state": "WA",
+  "specialty": "Pharmacy, Community/Retail Pharmacy"
+ },
+ {
+  "npi": "1093269904",
+  "name": "COMMUNITY HEALTH CLINIC LUBBOCK",
+  "city": "LUBBOCK",
+  "state": "TX",
+  "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+ },
+ {
+  "npi": "1114282563",
+  "name": "KEARNY COUNTY HOSPITAL",
+  "city": "DEERFIELD",
+  "state": "KS",
+  "specialty": "Clinic/Center, Health Services"
+ },
+ {
+  "npi": "1124459318",
+  "name": "BALDWIN FAMILY HEALTH CARE",
+  "city": "BALDWIN",
+  "state": "MI",
+  "specialty": "Pharmacy, Community/Retail Pharmacy"
+ },
+ {
+  "npi": "1134182140",
+  "name": "DELAWARE COUNTY MEMORIAL HOSPITAL",
+  "city": "MANCHESTER",
+  "state": "IA",
+  "specialty": "Hospice Care, Community Based"
+ },
+ {
+  "npi": "1144344219",
+  "name": "COMMUNITY HEALTH CENTER NETWORK",
+  "city": "SAN LEANDRO",
+  "state": "CA",
+  "specialty": "Health Maintenance Organization"
+ },
+ {
+  "npi": "1144631326",
+  "name": "COMMUNITY HEALTH ALLIANCE",
+  "city": "ROSEBURG",
+  "state": "OR",
+  "specialty": "Community/Behavioral Health"
+ },
+ {
+  "npi": "1154493856",
+  "name": "FAMILY HEALTH CARE CENTER",
+  "city": "FARGO",
+  "state": "ND",
+  "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+ },
+ {
+  "npi": "1164158697",
+  "name": "FAMILY HEALTH CARE CORP",
+  "city": "SHERMAN OAKS",
+  "state": "CA",
+  "specialty": "Home Health"
+ },
+ {
+  "npi": "1184751505",
+  "name": "FAMILY HEALTH APOTHECARY",
+  "city": "YORK",
+  "state": "PA",
+  "specialty": "Pharmacist"
+ },
+ {
+  "npi": "1194794917",
+  "name": "COMMUNITY HEALTH IMPROVEMENT CENTER",
+  "city": "DECATUR",
+  "state": "IL",
+  "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+ },
+ {
+  "npi": "1194891739",
+  "name": "COMMUNITY HEALTH PARTNERSHIP",
+  "city": "EAU CLARIE",
+  "state": "WI",
+  "specialty": "Case Management"
+ },
+ {
+  "npi": "1194914051",
+  "name": "FAMILY HEALTH ASSOCIATES",
+  "city": "DREXEL HILL",
+  "state": "PA",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1205164688",
+  "name": "COMMUNITY HEALTH CARE OF DOUGLAS",
+  "city": "DOUGLAS",
+  "state": "AZ",
+  "specialty": "Radiology, Diagnostic Radiology"
+ },
+ {
+  "npi": "1215398573",
+  "name": "FAMILY HEALTH PARTNERSHIP",
+  "city": "CRYSTAL LAKE",
+  "state": "IL",
+  "specialty": "Clinic/Center, Community Health"
+ },
+ {
+  "npi": "1235211673",
+  "name": "FAMILY HEALTH CENTERS DENTAL",
+  "city": "OKANOGAN",
+  "state": "WA",
+  "specialty": "Clinic/Center, Dental"
+ },
+ {
+  "npi": "1235318353",
+  "name": "COMMUNITY HEALTH CARE",
+  "city": "MONROE",
+  "state": "NY",
+  "specialty": "Nursing Care"
+ },
+ {
+  "npi": "1245667120",
+  "name": "COMMUNITY HEALTH ASSOCIATES",
+  "city": "TOWANDA",
+  "state": "PA",
+  "specialty": "Nurse Practitioner"
+ },
+ {
+  "npi": "1255654513",
+  "name": "COMMUNITY HEALTH CARE CORP",
+  "city": "MINNEOLA",
+  "state": "FL",
+  "specialty": "Home Health"
+ },
+ {
+  "npi": "1265976823",
+  "name": "COMMUNITY HEALTH AND COMFORT CARE",
+  "city": "DAVISON",
+  "state": "MI",
+  "specialty": "Home Health"
+ },
+ {
+  "npi": "1275353633",
+  "name": "FAMILY HEALTH CENTERS OF AMERICA",
+  "city": "RIVERSIDE",
+  "state": "CA",
+  "specialty": "Internal Medicine"
+ },
+ {
+  "npi": "1275408767",
+  "name": "COMMUNITY HEALTH CENTERS OF AMERICA",
+  "city": "CHOWCHILLA",
+  "state": "CA",
+  "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+ },
+ {
+  "npi": "1285182899",
+  "name": "FAMILY HEALTH & WELLNESS P.C.",
+  "city": "BEAVERTON",
+  "state": "MI",
+  "specialty": "Physician Assistant, Medical"
+ },
+ {
+  "npi": "1306005715",
+  "name": "FAMILY HEALTH CENTERS",
+  "city": "OMAK",
+  "state": "WA",
+  "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+ },
+ {
+  "npi": "1326138314",
+  "name": "LANE COUNTY OREGON",
+  "city": "SPRINGFIELD",
+  "state": "OR",
+  "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+ },
+ {
+  "npi": "1336166420",
+  "name": "FAMILY HEALTH CARE OF THE ROCKIES",
+  "city": "FORT COLLINS",
+  "state": "CO",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1336193416",
+  "name": "FAMILY HEALTH CENTER",
+  "city": "WOODBURY",
+  "state": "NJ",
+  "specialty": "Chiropractor"
+ },
+ {
+  "npi": "1336194646",
+  "name": "FAMILY HEALTH CENTER OF BENICIA",
+  "city": "BENICIA",
+  "state": "CA",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1346803954",
+  "name": "COMMUNITY HEALTH CARE FOUNDATION",
+  "city": "SAN BERNARDINO",
+  "state": "CA",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1356609812",
+  "name": "REGIONAL MEDICAL SERVICES",
+  "city": "ANAHEIM",
+  "state": "CA",
+  "specialty": "Clinic/Center, Magnetic Resonance Imaging (MRI)"
+ },
+ {
+  "npi": "1376695205",
+  "name": "MARLETTE REGIONAL HOSPITAL",
+  "city": "BROWN CITY",
+  "state": "MI",
+  "specialty": "Clinic/Center, Rural Health"
+ },
+ {
+  "npi": "1417139825",
+  "name": "COMMUNITY HEALTH AGENCY",
+  "city": "RIVERSIDE",
+  "state": "CA",
+  "specialty": "Local Education Agency (LEA)"
+ },
+ {
+  "npi": "1417384223",
+  "name": "COMMUNITY HEALTH AWARENESS GROUP",
+  "city": "DETROIT",
+  "state": "MI",
+  "specialty": "Community/Behavioral Health"
+ },
+ {
+  "npi": "1437170685",
+  "name": "FAMILY HEALTH CARE OF SIOUXLAND PLC",
+  "city": "SIOUX CITY",
+  "state": "IA",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1437290798",
+  "name": "FAMILY HEALTH CLINIC",
+  "city": "LOUISVILLE",
+  "state": "IL",
+  "specialty": "Clinic/Center, Rural Health"
+ },
+ {
+  "npi": "1437326097",
+  "name": "COMMUNITY HEALTH INITIATIVES",
+  "city": "GLENWOOD SPRINGS",
+  "state": "CO",
+  "specialty": "Clinic/Center, Rehabilitation, Substance Use Disorder"
+ },
+ {
+  "npi": "1437550019",
+  "name": "FAMILY HEALTH CENTER OF PLAINFIELD",
+  "city": "PLAINFIELD",
+  "state": "IL",
+  "specialty": "Prosthetic/Orthotic Supplier"
+ },
+ {
+  "npi": "1437959145",
+  "name": "FAMILY HEALTH CENTERS OMAK",
+  "city": "OKANOGAN",
+  "state": "WA",
+  "specialty": "Case Management"
+ },
+ {
+  "npi": "1437967361",
+  "name": "HERMISTON MEDICAL CENTER P C",
+  "city": "UMATILLA",
+  "state": "OR",
+  "specialty": "Clinic/Center, Rural Health"
+ },
+ {
+  "npi": "1457749780",
+  "name": "COMMUNITY HEALTH CENTER",
+  "city": "JOHNSTOWN",
+  "state": "NY",
+  "specialty": "Home Health"
+ },
+ {
+  "npi": "1477855971",
+  "name": "FAMILY HEALTH SERVICES",
+  "city": "PATERSON",
+  "state": "NJ",
+  "specialty": "Internal Medicine"
+ },
+ {
+  "npi": "1477901833",
+  "name": "THEDACARE MEDICAL CENTER BERLIN",
+  "city": "BERLIN",
+  "state": "WI",
+  "specialty": "General Acute Care Hospital, Rural"
+ },
+ {
+  "npi": "1487105912",
+  "name": "COMMUNITY HEALTH HUB",
+  "city": "JERMYN",
+  "state": "PA",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1497281638",
+  "name": "FAMILY HEALTH CENTER OF MISSION",
+  "city": "MISSION",
+  "state": "TX",
+  "specialty": "Nurse Practitioner, Family"
+ },
+ {
+  "npi": "1508840497",
+  "name": "FAMILY HEALTH CARE",
+  "city": "DENTON",
+  "state": "TX",
+  "specialty": "Nurse Practitioner, Obstetrics & Gynecology"
+ },
+ {
+  "npi": "1558402545",
+  "name": "FAMILY HEALTH PSYCHOLOGY CENTER",
+  "city": "PHILADELPHIA",
+  "state": "PA",
+  "specialty": "Psychologist"
+ },
+ {
+  "npi": "1558438218",
+  "name": "FAMILY HEALTH & SPORTS CHIROPRACTIC",
+  "city": "ALTAMONT",
+  "state": "NY",
+  "specialty": "Chiropractor"
+ },
+ {
+  "npi": "1578706669",
+  "name": "REGIONAL MEDICAL GROUP",
+  "city": "ATLANTA",
+  "state": "GA",
+  "specialty": "Specialist"
+ },
+ {
+  "npi": "1578829545",
+  "name": "COMMUNITY HEALTH NETWORK",
+  "city": "MONTELLO",
+  "state": "WI",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1588660369",
+  "name": "FAMILY HEALTH & HOUSING FOUNDATION",
+  "city": "TORRANCE",
+  "state": "CA",
+  "specialty": "Skilled Nursing Facility"
+ },
+ {
+  "npi": "1588849061",
+  "name": "FAMILY HEALTH CARE OF CELEBRATION",
+  "city": "CELEBRATION",
+  "state": "FL",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1598952384",
+  "name": "FAMILY HEALTH CHIROPRACTIC",
+  "city": "BRUNSWICK",
+  "state": "GA",
+  "specialty": "Chiropractor, Sports Physician"
+ },
+ {
+  "npi": "1619190881",
+  "name": "FAMILY HEALTH ALLIANCE",
+  "city": "ENCINO",
+  "state": "CA",
+  "specialty": "Health Maintenance Organization"
+ },
+ {
+  "npi": "1629132402",
+  "name": "FAMILY HEALTH ASSOCIATES MIDWIFE",
+  "city": "LEWISTOWN",
+  "state": "PA",
+  "specialty": "Advanced Practice Midwife"
+ },
+ {
+  "npi": "1659624633",
+  "name": "COMMUNITY HEALTH MOBILE DENTAL",
+  "city": "TUBA CITY",
+  "state": "AZ",
+  "specialty": "Clinic/Center"
+ },
+ {
+  "npi": "1689850497",
+  "name": "REGIONAL MEDICAL LABORATORY",
+  "city": "VICTORIA",
+  "state": "TX",
+  "specialty": "Pathology, Anatomic Pathology"
+ },
+ {
+  "npi": "1689859720",
+  "name": "FAMILY HEALTH CENTER OF TIFTAREA",
+  "city": "TIFTON",
+  "state": "GA",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1700069994",
+  "name": "FAMILY HEALTH AND WELLNESS",
+  "city": "YUBA CITY",
+  "state": "CA",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1700901287",
+  "name": "GOSHEN MEDICAL CENTER INCORPORATED",
+  "city": "MOUNT OLIVE",
+  "state": "NC",
+  "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+ },
+ {
+  "npi": "1710399977",
+  "name": "COASTAL FAMILY HEALTH CENTER",
+  "city": "CLATSKANIE",
+  "state": "OR",
+  "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+ },
+ {
+  "npi": "1710954433",
+  "name": "DOLORES COUNTY HEALTH ASSOCIATION",
+  "city": "DOVE CREEK",
+  "state": "CO",
+  "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+ },
+ {
+  "npi": "1730166034",
+  "name": "PEAK VISTA COMMUNITY HEALTH CENTERS",
+  "city": "COLORADO SPRINGS",
+  "state": "CO",
+  "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+ },
+ {
+  "npi": "1730635152",
+  "name": "COMMUNITY HEALTH CENTER OF LUBBOCK",
+  "city": "LUBBOCK",
+  "state": "TX",
+  "specialty": "Clinic/Center, Mental Health (Including Community Mental Health Center)"
+ },
+ {
+  "npi": "1750304846",
+  "name": "FAMILY HEALTH CENTER LLP",
+  "city": "RIO GRANDE CITY",
+  "state": "TX",
+  "specialty": "Clinic/Center, Rural Health"
+ },
+ {
+  "npi": "1750524369",
+  "name": "BARNES-KASSON COUNTY HOSPITAL",
+  "city": "NEW MILFORD",
+  "state": "PA",
+  "specialty": "Clinic/Center"
+ },
+ {
+  "npi": "1750815239",
+  "name": "COMMUNITY HEALTH & REHAB CENTRE",
+  "city": "AUSTIN",
+  "state": "TX",
+  "specialty": "Physical Therapist"
+ },
+ {
+  "npi": "1760080881",
+  "name": "FAMILY HEALTH CARE RESOURCES",
+  "city": "LOS ANGELES",
+  "state": "CA",
+  "specialty": "Clinic/Center, Community Health"
+ },
+ {
+  "npi": "1780757757",
+  "name": "COMMUNITY HEALTH CONNECTIONS",
+  "city": "LYNN",
+  "state": "NC",
+  "specialty": "Home Health Aide"
+ },
+ {
+  "npi": "1790950426",
+  "name": "COMMUNITY HEALTH COLLABORATIVE",
+  "city": "PHILADELPHIA",
+  "state": "PA",
+  "specialty": "Local Education Agency (LEA)"
+ },
+ {
+  "npi": "1801266481",
+  "name": "COWLITZ FAMILY HEALTH CENTER",
+  "city": "CASTLE ROCK",
+  "state": "WA",
+  "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+ },
+ {
+  "npi": "1831484922",
+  "name": "COMMUNITY HEALTH NET",
+  "city": "ERIE",
+  "state": "PA",
+  "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+ },
+ {
+  "npi": "1861192569",
+  "name": "FAMILY HEALTH MEDICINE",
+  "city": "DOUGLASVILLE",
+  "state": "GA",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1871768606",
+  "name": "FAMILY HEALTH MEDICAL",
+  "city": "LEXINGTON",
+  "state": "MO",
+  "specialty": "Clinic/Center"
+ },
+ {
+  "npi": "1871931907",
+  "name": "FAMILY HEALTH & WELLNESS CENTER",
+  "city": "PERRY",
+  "state": "IA",
+  "specialty": "Chiropractor"
+ },
+ {
+  "npi": "1891495594",
+  "name": "REGIONAL MEDICAL EQUIPMENT",
+  "city": "REIDSVILLE",
+  "state": "NC",
+  "specialty": "Durable Medical Equipment & Medical Supplies"
+ },
+ {
+  "npi": "1891839379",
+  "name": "COMMUNITY HEALTH AWARENESS COUNCIL",
+  "city": "MOUNTAIN VIEW",
+  "state": "CA",
+  "specialty": "Community/Behavioral Health"
+ },
+ {
+  "npi": "1902270440",
+  "name": "LOWER VALLEY HOSPITAL ASSOCIATION",
+  "city": "FRUITA",
+  "state": "CO",
+  "specialty": "Physical Medicine & Rehabilitation, Pain Medicine"
+ },
+ {
+  "npi": "1902855059",
+  "name": "COMMUNITY HEALTH CARE RHC",
+  "city": "SHAMOKIN",
+  "state": "PA",
+  "specialty": "Clinic/Center, Rural Health"
+ },
+ {
+  "npi": "1922078591",
+  "name": "FAMILY HEALTH CONSULTANTS P A",
+  "city": "HOUSTON",
+  "state": "TX",
+  "specialty": "General Acute Care Hospital"
+ },
+ {
+  "npi": "1922425891",
+  "name": "REGIONAL MEDICAL ONCOLOGY CENTER",
+  "city": "WILSON",
+  "state": "NC",
+  "specialty": "Pharmacy Technician"
+ },
+ {
+  "npi": "1922926963",
+  "name": "COMMUNITY HEALTH LOGISTICS",
+  "city": "DETROIT",
+  "state": "MI",
+  "specialty": "Community Health Worker"
+ },
+ {
+  "npi": "1932421047",
+  "name": "FAMILY HEALTH ASSOCIATES SC",
+  "city": "MILLSTADT",
+  "state": "IL",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1952412140",
+  "name": "REGIONAL MEDICAL ASSOCIATES",
+  "city": "MILLVILLE",
+  "state": "NJ",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1962575852",
+  "name": "REGIONAL MEDICAL CENTER OF SAN JOSE",
+  "city": "SAN JOSE",
+  "state": "CA",
+  "specialty": "Internal Medicine"
+ },
+ {
+  "npi": "1972789782",
+  "name": "FAMILY HEALTH CENTERS OF SAN DIEGO",
+  "city": "SAN DIEGO",
+  "state": "CA",
+  "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+ },
+ {
+  "npi": "1972877017",
+  "name": "THE INSTITUTE FOR FAMILY HEALTH",
+  "city": "NEW YORK",
+  "state": "NY",
+  "specialty": "Family Medicine"
+ },
+ {
+  "npi": "1982000600",
+  "name": "FAMILY HEALTH AND WELLNESS SERVICES",
+  "city": "SUMMIT",
+  "state": "NJ",
+  "specialty": "Community/Behavioral Health"
+ },
+ {
+  "npi": "1982864294",
+  "name": "FAMILY HEALTH FIRST P.A.",
+  "city": "CLIFTON",
+  "state": "NJ",
+  "specialty": "Specialist"
+ },
+ {
+  "npi": "1992086698",
+  "name": "FAMILY HEALTH NETWORK DENTAL OFFICE",
+  "city": "MORAVIA",
+  "state": "NY",
+  "specialty": "Clinic/Center, Federally Qualified Health Center (FQHC)"
+ }
+]

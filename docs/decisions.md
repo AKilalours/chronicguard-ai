@@ -1,0 +1,57 @@
+# Decisions
+
+Each entry is written before the thing it decides is built or measured. Results are added under the entry
+afterwards, as measured, including losses.
+
+## 1. Referral intake: what is built and how it is scored (written 2026-12-19, before any reader exists)
+
+**The job.** A specialist's office receives a referral by fax. The system reads it, checks it, lists what is
+missing and drafts the next step. A person decides. Nothing is ever sent.
+
+**Example.** A rotated fax asks for a cardiology consultation, with a valid NPI and code I10, and no signature. The
+system proposes "ask the practice for a signature". It builds no 270, because the referral is incomplete.
+
+### Data
+- **No real patient data.** Patients, payers, member IDs and signers are invented. Every page is printed with
+  "INVENTED TEST DOCUMENT".
+- **Referring NPIs are real organization NPIs** from the public registry, never individuals: a made-up referral
+  naming a real doctor would be a false record about a real person. The practices have no part in this project.
+- **Diagnosis codes** come from the CMS ICD-10-CM list for fiscal year 2027 (in force 2026-10-01 to 2027-03-31).
+- **Requested services are plain words.** CPT codes are licensed by the AMA and are not used.
+- **300 packets:** 200 for development, 100 held out. There are 12 layouts. Layouts A to H appear in both sets.
+  Layouts I to L appear only in the held-out set, with their own label wording. Held-out: 50 packets from A to H,
+  50 from I to L. The practices in the two sets do not overlap.
+- File hashes of all 300 packets and their answers are committed before any reader is written.
+
+### Fields (8 per packet)
+Patient name, patient date of birth, referring NPI, diagnosis codes (as a set), requested service, insurance member
+ID, payer, signature present. Date of birth and payer were added to the original list because an eligibility
+request needs them.
+
+### What is compared
+- **Baseline (rules only):** Tesseract text plus label rules, and an ink check for the signature.
+- **Full system:** the same text, rules and ink check, plus a free vision model running on the laptop, asked only
+  about fields the rules could not settle.
+- Both get the same page rotation fix, so the comparison is about reading, not page turning.
+- Rules are written from development layouts only. Label wording from I to L is not added to them.
+
+### Scores (measured once on the 100 held-out packets)
+- **Field accuracy (primary):** share of the 800 fields that are exactly right after normalizing case, spacing,
+  punctuation, date format and name order. A blank field is right only if the system says it is blank; inventing
+  a value is an error. Also reported per field, and for seen and unseen layouts separately.
+- **Missing items:** an item is missing when the page does not carry it (label absent, left blank, or a filler such
+  as "pending"). "Signature on file" in type is a missing signature. Precision and recall over all 800 items.
+- **Intervals:** 95%, bootstrap over packets (10,000 resamples, seed 0); differences are paired by packet.
+
+### The ship rule
+The full system ships as the default reader only if (1) the 95% interval of its field accuracy gain over the
+baseline lies above zero, **and** (2) its missing-item recall is not lower than the baseline's. Otherwise the
+baseline is the default, and the result is reported as it is.
+
+### Stated now
+- **Main limit:** the same author writes the packets and the reader. Scores will probably be better than on real
+  faxes. Unseen layouts reduce this, they do not remove it.
+- The held-out layouts were looked at once, while drawing them, to check that they print correctly. That was
+  before any reader existed. They are not opened again before scoring.
+- 100 packets give intervals a few points wide.
+- The scorer refuses to run on the held-out set a second time.
