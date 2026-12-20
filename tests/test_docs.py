@@ -9,7 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ["customer_summary", "workflow_before_after", "implementation_spec", "demo_script"]
 # not results: settings, standards, versions and layout
-NOT_RESULTS = {"2": "limit of false alarms; HL7 v2; two roles", "3": "a fault number; days per fault", "6": "section",
+NOT_RESULTS = {"2": "limit of false alarms; HL7 v2; two roles", "3": "a fault number; days per fault", "4": "section", "6": "section",
                "95%": "target", "30": "days of the Snowflake trial", "271": "X12 form", "06:00": "schedule", "4.0.0": "Synthea version",
                "0:00": "demo", "0:15": "demo", "0:45": "demo", "1:10": "demo", "1:35": "demo", "1:50": "demo", "5": "section",
                "15": "seconds", "25": "seconds", "10": "seconds; payers", "1": "section", "8": "section", "9": "section", "7": "section"}
