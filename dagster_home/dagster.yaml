@@ -1,0 +1,3 @@
+# Run history stays on this computer. No usage data is sent.
+telemetry:
+  enabled: false

@@ -9,8 +9,6 @@ target-path: target
 clean-targets: [target, logs]
 flags:
   send_anonymous_usage_stats: false
-vars:
-  as_of: "2026-12-01"      # the day treated as today: the last day of the data
 models:
   chronicguard:
     staging: {+schema: staging, +materialized: view}

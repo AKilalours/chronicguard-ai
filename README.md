@@ -189,6 +189,26 @@ dates now show only the year ([decision 8](docs/decisions.md)). **Still open:** 
 chosen fields, not de-identification, and no claim of HIPAA compliance is made. Real protection of the files themselves depends
 on the computer's accounts.
 
+### Daily pipeline and alerts
+
+A Dagster job runs every morning at 06:00: receive, check, load, dbt models and tests, rebuild the masked files. If a step fails, the
+run stops, analysts keep the last good day, and an alert is written: a log line and a GitHub issue **draft file**. Nothing is posted.
+
+**Arrivals are simulated:** Synthea data does not grow, so each run loads the next of 91 held-back days.
+
+| Tested | Result |
+|---|---|
+| 18 kinds of planted fault, on 3 days each (empty file, renamed column, yesterday's file again, ...) | 54 of 54 caught |
+| Clean days | 0 false alarms in 91 |
+| Half a day's records missing | 1 of 3 caught |
+| One referral lost, or all times five hours off | **0 of 6 caught** |
+
+Quiet faults get through. The alarm limits were also chosen after seeing these days, so expect more false alarms on real data
+([`results/monitoring.json`](results/monitoring.json), [decision 9](docs/decisions.md)). See [an alert](docs/alert_example.md) from breaking it on purpose.
+
+The same job runs once a day as a free GitHub Action. It can only read this repository; its output is a workflow artifact. GitHub turns
+scheduled Actions off after 60 days without activity in a public repository.
+
 **Main limit:** FHIR and CSV come from the same generator and this project writes the simulated referrals, so results look
 better here than they would on real clinic data.
 
@@ -200,7 +220,13 @@ dbt build --project-dir dbt --profiles-dir dbt                                # 
 python -m src.warehouse.check_dbt                                             # plant a bad row for every test
 python -m src.warehouse.governance build                                       # one masked file per role
 python -m src.warehouse.check_governance                                      # try to get real values out
+python -m src.warehouse.check_monitoring                                      # plant every fault, 3 minutes
 pytest tests/warehouse
+
+# the daily job: pip install -r requirements-pipeline.txt first
+export DAGSTER_HOME=$PWD/dagster_home
+dagster dev -m src.warehouse.schedule                                         # web page, and the 06:00 schedule
+python -m src.warehouse.schedule --fault 3                                    # one run, broken on purpose
 ```
 
 ---

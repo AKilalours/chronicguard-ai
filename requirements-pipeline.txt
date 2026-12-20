@@ -1,0 +1,3 @@
+# The daily job (src/warehouse/schedule.py). Also needs requirements-referrals.txt and requirements-warehouse.txt.
+dagster==1.13.35
+dagster-webserver==1.13.35

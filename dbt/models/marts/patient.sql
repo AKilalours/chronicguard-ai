@@ -7,7 +7,7 @@ with visits as (
 cover as (
     select * from {{ ref('stg_coverage') }}
     where is_insured
-        and started_at <= cast('{{ var("as_of") }}' as timestamp) and ended_at > cast('{{ var("as_of") }}' as timestamp)
+        and started_at <= cast('{{ as_of() }}' as timestamp) and ended_at > cast('{{ as_of() }}' as timestamp)
 )
 
 select

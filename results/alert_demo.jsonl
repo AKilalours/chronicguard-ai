@@ -1,0 +1,1 @@
+{"at": "2026-12-20T04:20:48+00:00", "day": "2026-10-20", "step": "check delivery", "findings": [{"check": "freshness", "table": "fhir_claim", "what": "no dated record, expected 2026-10-20"}, {"check": "row volume", "table": "fhir_claim", "what": "0 rows, usually about 26.5"}]}
