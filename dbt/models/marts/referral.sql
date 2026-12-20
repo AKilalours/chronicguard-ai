@@ -8,5 +8,7 @@ select
     case when r.received_on <= cast('{{ as_of() }}' as date)
         then {{ dbt.datediff('r.received_on', "cast('" ~ as_of() ~ "' as date)", 'day') }}
     end as days_since_received,
-    r.missing_items, r.npi_status, r.wrong_codes, r.prior_auth_need, r.is_complete
+    r.missing_items, r.npi_status, r.wrong_codes, r.prior_auth_need, r.is_complete,
+    -- a fax packet has no EHR patient: the clinic is where the fax arrived
+    {{ home_clinic('coalesce(r.ehr_patient_id, r.referral_id)') }} as home_clinic
 from {{ ref('stg_referral') }} as r

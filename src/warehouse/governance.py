@@ -4,7 +4,7 @@
     python -m src.warehouse.governance query --role analyst --person "A. Lee" "select state, count(*) from marts.patient group by 1"
     python -m src.warehouse.governance log --person "A. Lee"                        # admin: read the query log
 
-Each role except admin has its own DuckDB file with only masked values in it (docs/decisions.md, entry 8).
+Each team has one DuckDB file per clinic, with masked values and that clinic's rows only (docs/decisions.md, entries 8 and 16).
 """
 
 from __future__ import annotations
@@ -45,6 +45,8 @@ def policy(path: Path = POLICY) -> dict:
     wrong = {r for cols in p["columns"].values() for r in cols.values()} - {"show", "hide", "year", "year_if_birth_day"}
     if wrong or "admin" in p["roles"]:
         raise ValueError(f"policy.yml: unknown rule {wrong}" if wrong else "policy.yml: admin is not a masked role")
+    if set(p["home"]) != set(p["roles"]) or not set(p["home"].values()) <= set(p["clinics"]):
+        raise ValueError("policy.yml: every role needs one of the clinics as its home")
     return p
 
 
@@ -55,16 +57,22 @@ def masked(column: str, rule: str) -> str:
             "hide": f"CASE WHEN {column} IS NULL THEN NULL ELSE '{HIDDEN}' END AS {column}"}[rule]
 
 
-def role_file(role: str, source: Path = FILE) -> Path:
-    return source.parent / "roles" / f"{role}.duckdb"
+def only(clinic: str) -> str:
+    """The row limit. A row without a clinic is in no file."""
+    return f" WHERE home_clinic = '{clinic}'"
+
+
+def role_file(role: str, source: Path = FILE, clinic: str | None = None) -> Path:
+    clinic = clinic or policy()["home"][role]
+    return source.parent / "roles" / f"{role}_{clinic.split()[0].lower()}.duckdb"
 
 
 def build(source: Path = FILE, rules: dict | None = None) -> dict[str, Path]:
-    """Write each role's file from the full warehouse. The old file is replaced only when the new one is complete."""
+    """Write a file per team and clinic from the full warehouse. The old file is replaced only when the new one is complete."""
     rules, out = rules or policy(), {}
     os.chmod(source, 0o600)
-    for role, tables in rules["roles"].items():
-        final = role_file(role, source)
+    for role, clinic in ((r, c) for r in rules["roles"] for c in rules["clinics"]):
+        tables, final = rules["roles"][role], role_file(role, source, clinic)
         final.parent.mkdir(exist_ok=True)
         new = final.with_suffix(".new")
         new.unlink(missing_ok=True)
@@ -79,12 +87,22 @@ def build(source: Path = FILE, rules: dict | None = None) -> dict[str, Path]:
                 con.close()
                 new.unlink()
                 raise NotAllowed(f"{t}: policy.yml and the table differ in {sorted(set(have) ^ set(listed)) or 'everything'}")
+            if "home_clinic" not in have and t not in rules["shared"]:
+                con.close()
+                new.unlink()
+                raise NotAllowed(f"{t}: no home_clinic column, and policy.yml does not list it as shared")
             con.execute(f"CREATE SCHEMA IF NOT EXISTS {schema}")
-            con.execute(f"CREATE TABLE {t} AS SELECT {', '.join(masked(c, listed[c]) for c in have)} FROM full_copy.{t}")
+            con.execute(f"CREATE TABLE {t} AS SELECT {', '.join(masked(c, listed[c]) for c in have)} FROM full_copy.{t}"
+                        + (only(clinic) if "home_clinic" in have else ""))
+            for c in have:
+                if listed[c] != "show":
+                    con.execute(f"COMMENT ON COLUMN {t}.{c} IS 'sensitive: {listed[c]}'")
         con.execute("DETACH full_copy")
         con.close()
         new.replace(final)
-        out[role] = final
+        out[final.stem] = final
+    for role in rules["roles"]:                              # from before entry 16: one file with every clinic's rows
+        (source.parent / "roles" / f"{role}.duckdb").unlink(missing_ok=True)
     return out
 
 
@@ -125,14 +143,16 @@ def _hash(row: list) -> str:
 
 
 class Gateway:
-    """Runs one person's queries in one role. A query that cannot be logged is not run."""
+    """Runs one person's queries in one role and clinic. A query that cannot be logged is not run."""
 
-    def __init__(self, role: str, person: str, source: Path = FILE):
+    def __init__(self, role: str, person: str, source: Path = FILE, clinic: str | None = None):
         if role != "admin" and role not in policy()["roles"]:
             raise NotAllowed(f"no role {role!r}")
-        self.role, self.person = role, person
+        if clinic and clinic not in policy()["clinics"]:
+            raise NotAllowed(f"no clinic {clinic!r}")
         self.log = QueryLog(source.parent / "query_log.db")
-        path = source if role == "admin" else role_file(role, source)
+        path = source if role == "admin" else role_file(role, source, clinic)
+        self.role, self.person = role if role == "admin" else path.stem, person
         if not path.exists():
             raise NotAllowed(f"{path.name} is not built yet")
         self.con = duckdb.connect(str(path), read_only=True, config=LOCKED)
@@ -156,13 +176,14 @@ if __name__ == "__main__":
     ap.add_argument("what", choices=["build", "query", "log"])
     ap.add_argument("sql", nargs="?")
     ap.add_argument("--role", default="analyst")
+    ap.add_argument("--clinic", help="default: the home clinic of the role in policy.yml")
     ap.add_argument("--person", default="")
     a = ap.parse_args()
     if a.what == "build":
         for role, path in build().items():
             print(role, path)
     elif a.what == "query":
-        for r in Gateway(a.role, a.person).query(a.sql):
+        for r in Gateway(a.role, a.person, clinic=a.clinic).query(a.sql):
             print(*r, sep=" | ")
     else:
         gate = Gateway("admin", a.person)

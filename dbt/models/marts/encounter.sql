@@ -16,7 +16,8 @@ select
     coalesce(cast(e.started_at as date) = p.birth_date or cast(e.ended_at as date) = p.birth_date, true) as on_birth_day,
     e.organization,
     coalesce(c.claim_count, 0) as claim_count,
-    c.visit_total_cost
+    c.visit_total_cost,
+    {{ home_clinic('e.patient_id') }} as home_clinic
 from {{ ref('stg_encounter') }} as e
 left join claims as c on c.encounter_id = e.encounter_id
 left join (select distinct patient_id, birth_date from {{ ref('stg_patient') }}) as p on p.patient_id = e.patient_id

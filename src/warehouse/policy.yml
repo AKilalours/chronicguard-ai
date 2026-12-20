@@ -6,24 +6,30 @@ roles:
   analyst: [marts.patient, marts.encounter, marts.claim, marts.referral]
   ops: [marts.patient, marts.encounter, marts.claim, marts.referral, raw.load_log]
 
+# A team sees the rows of one clinic only. home is the clinic of this project's own analyst and ops logins. Tables without home_clinic must be
+# listed as shared, or the build stops.
+clinics: [Maple Clinic, River Clinic, Hill Clinic, Lake Clinic]
+home: {analyst: Maple Clinic, ops: River Clinic}
+shared: [raw.load_log]
+
 columns:
   patient:
     {patient_id: show, first_name: hide, last_name: hide, birth_date: year, sex: show, address: hide, city: hide,
      state: show, postal_code: hide, insurance_id: hide, payer_name: show, is_insured: show, encounter_count: show,
-     last_encounter_at: year_if_birth_day, on_birth_day: show}
+     last_encounter_at: year_if_birth_day, on_birth_day: show, home_clinic: show}
   encounter:
     {encounter_id: show, patient_id: show, encounter_class: show, status: show, type_code: show, type_text: show,
      started_at: year_if_birth_day, ended_at: year_if_birth_day, minutes: show, on_birth_day: show, organization: show,
-     claim_count: show, visit_total_cost: show}
+     claim_count: show, visit_total_cost: show, home_clinic: show}
   claim:
     {claim_id: show, patient_id: show, encounter_id: show, claim_type: show, billed_at: year_if_birth_day, on_birth_day: show, main_diagnosis_code: show,
      found_in: show, payer_id: show, payer_name: show, is_insured: show, billing_status: show, charged_amount: show,
-     insurer_paid_amount: show, patient_paid_amount: show, outstanding_amount: show}
+     insurer_paid_amount: show, patient_paid_amount: show, outstanding_amount: show, home_clinic: show}
   referral:
     {referral_id: show, source: show, ehr_patient_id: show, ehr_match: show, patient_name: hide, patient_birth_date: year,
      insurance_id: hide, payer_name: show, referring_npi: show, referring_practice: show, diagnosis_codes: show,
      requested_service: show, signature_present: show, received_on: show, days_since_received: show, missing_items: show,
-     npi_status: show, wrong_codes: show, prior_auth_need: show, is_complete: show}
+     npi_status: show, wrong_codes: show, prior_auth_need: show, is_complete: show, home_clinic: show}
   load_log:
     {batch_id: show, table_name: show, rows_in_file: show, rows_new: show, rows_before: show, rows_after: show,
      loaded_at: show}

@@ -42,12 +42,12 @@ def planted(landing: Path, day: date, names: list[str]) -> list[dict]:
         for name in names:
             shutil.copytree(healthy.home, Path(tmp) / "run")
             p = Pipeline(Path(tmp) / "run", healthy.arrivals)
-            before = (p.home / "roles" / "analyst.duckdb").read_bytes()
+            before = (p.home / "roles" / "analyst_maple.duckdb").read_bytes()
             a = p.run(day, ALL[name])
             out.append({"fault": name, "day": str(day), "caught": a is not None, "step": a and a["step"],
                         "checks": sorted({f["check"] for f in a["findings"]}) if a else [],
                         "findings": a["findings"][:3] if a else [],
-                        "analyst_file_unchanged": before == (p.home / "roles" / "analyst.duckdb").read_bytes()})
+                        "analyst_file_unchanged": before == (p.home / "roles" / "analyst_maple.duckdb").read_bytes()})
             shutil.rmtree(p.home)
     return out
 

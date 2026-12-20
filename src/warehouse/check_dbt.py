@@ -31,6 +31,8 @@ PLANTS = {
                                       + FIRST.format(t="marts.encounter", where=""),
     "claim_and_visit_have_one_patient": "UPDATE marts.claim SET patient_id = (SELECT max(patient_id) FROM marts.patient) "
         "WHERE " + FIRST.format(t="marts.claim", where=" WHERE patient_id < (SELECT max(patient_id) FROM marts.patient)"),
+    "rows_follow_the_patients_clinic": "UPDATE marts.encounter SET home_clinic = CASE home_clinic WHEN 'Lake Clinic' THEN 'Hill Clinic' "
+        "ELSE 'Lake Clinic' END WHERE " + FIRST.format(t="marts.encounter", where=""),
     "claim_money_adds_up": "UPDATE marts.claim SET charged_amount = charged_amount + 0.02 WHERE "
                            + FIRST.format(t="marts.claim", where=""),
     "uninsured_claims_have_no_insurer_payment": "UPDATE marts.claim SET insurer_paid_amount = 1, is_insured = false WHERE "
