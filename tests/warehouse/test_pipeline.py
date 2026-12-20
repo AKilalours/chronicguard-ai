@@ -115,6 +115,30 @@ def test_a_person_can_release_an_unusual_volume_and_nothing_else(healthy, tmp_pa
         healthy.inspect(folder, DAY, "A. Lee")
 
 
+def test_volume_limits_come_only_from_days_before_the_first_delivery():
+    from src.warehouse import volume_limits
+    saved = json.loads(monitor.LIMITS.read_text())
+    assert saved["learned_from"] == [str(volume_limits.START), str(volume_limits.END)] and volume_limits.END < DAYS[0]
+    assert saved["limits"]["referral"] is None and set(saved["limits"]) == set(monitor.VOLUME)
+
+
+def test_ratios_look_only_at_the_28_days_before():
+    from src.warehouse.volume_limits import ratios
+    days = [f"2026-01-{d:02d}" for d in range(1, 29) for _ in range(10)] + ["2026-01-29"] * 5 + ["2026-01-30"] * 30
+    assert ratios(days, date(2026, 1, 29), date(2026, 1, 30)) == [0.5, 3.0]
+
+
+def test_an_empty_referral_day_alarms_and_a_small_one_does_not(healthy, tmp_path, monkeypatch):
+    monkeypatch.setattr(monitor, "past_volumes", lambda wh, t, day: [20] * 28)
+    monkeypatch.setattr(monitor, "VOLUME", {"referral": "received_on"})
+    folder = healthy.arrivals.delivery(DAY, tmp_path)
+    rows = faults.read(folder, "referral")
+    faults.write(folder, "referral", rows[:1])
+    assert rows and not monitor.volume(folder, DAY, None)
+    faults.write(folder, "referral", [])
+    assert [f["table"] for f in monitor.volume(folder, DAY, None)] == ["referral"]
+
+
 def test_slices_cover_everything_once(busy, tmp_path):
     """History plus the 91 deliveries is the full data, sent once, except 63 fax packets dated after the EHR data ends."""
     wh = DuckWarehouse(":memory:")
