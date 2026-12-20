@@ -237,3 +237,41 @@ time. Six more faults are planted in the raw feed (for example a claim for a pat
 stops on each one.
 
 All tests passed the first time on clean data because the data comes from a generator. Real clinic data would not.
+
+## 8. Roles, masking and query log (written 2026-12-19, before the code and the measurement)
+
+**Example.** An analyst asks for patients aged over 60 by state. They need the birth year and the state. They do not need to
+know that the patient is Ambrose Gerhold of 881 Dickinson Esplanade.
+
+**Who sees what**
+
+| | analyst | ops | admin |
+|---|---|---|---|
+| The four marts | masked | masked | full |
+| Load log (did today's data arrive) | no | yes | yes |
+| Raw and staging tables, query log | no | no | yes |
+
+**Masking:** name, street, city, postal code and insurance ID show `[hidden]`. The birth date shows 1 January of the birth
+year. The state stays. Every mart column must be listed in `src/warehouse/policy.yml`; **a column that is not listed stops the
+build**, so a new column cannot slip through.
+
+**DuckDB (the default) has no users.** Anyone who can open the file can read all of it. So masking at query time would protect
+nothing. Instead each non-admin role gets its own file that holds only masked values: what is not in the file cannot be read.
+Queries go through a gateway that logs first, then runs, with file access and settings locked. The gateway does not check who
+you are; that is the job of the computer's accounts, which decide who may open which file.
+
+**Snowflake (30-day trial demonstration)** has real users, so there the same policy file becomes masking policies and grants,
+and an analyst user that holds no other role.
+
+**Query log:** person, role, time, query text, result or refusal, number of rows. Lines cannot be changed or removed, and each
+carries the hash of the line before. Query text can hold a patient name someone typed, so only admin reads it.
+
+### Pass rule
+1. **Analyst and ops never get an unmasked value.** A fixed list of attempts for every masked column: direct reads, `SELECT *`,
+   joins, filters on a real value, casts, text functions, totals, copies, reading other files, error messages. Every result and
+   every error message is searched for the real values. Target: 0 found.
+2. **The search works:** the same attempts as admin must find real values, and a policy with one mask removed must be caught.
+3. **Every attempt is in the query log**, refused ones too.
+
+**Not promised:** this is masking of four kinds of field, not de-identification. Patient IDs and visit dates stay, and someone
+could work things out from them. How far that goes for birth dates is measured and reported.
