@@ -22,6 +22,16 @@ def test_every_dbt_test_passes_on_clean_data_and_fails_on_its_planted_row(wareho
     assert not silent and r["pass_on_clean_data"] == r["fail_on_planted_row"] == r["tests"] >= 70
 
 
+def test_no_referral_has_waited_a_negative_number_of_days(warehouse, tmp_path):
+    db = tmp_path / "warehouse.duckdb"
+    db.write_bytes(warehouse.read_bytes())
+    assert check_dbt.dbt("run", db, tmp_path / "t").returncode == 0
+    con = duckdb.connect(str(db))
+    assert con.execute("SELECT count(*), min(days_since_received) >= 0 FROM marts.referral WHERE days_since_received IS NOT NULL"
+                       ).fetchone() == (839, True)
+    con.close()
+
+
 # bad rows as they would arrive, and the dbt test that must stop each
 ARRIVING = {
     "UPDATE raw.fhir_claim SET patient_id = 'ghost' WHERE claim_id = (SELECT min(claim_id) FROM raw.fhir_claim)":

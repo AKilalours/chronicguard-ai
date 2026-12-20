@@ -27,7 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        part: [test_governance.py, --ignore=test_governance.py]   # the second part is everything else
+        # the last part is everything the others leave out
+        part: [test_governance.py, test_pipeline.py, --ignore=test_governance.py --ignore=test_pipeline.py]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,7 +36,7 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements-*.txt
-      - run: pip install -r requirements-referrals.txt -r requirements-warehouse.txt
+      - run: pip install -r requirements-referrals.txt -r requirements-warehouse.txt -r requirements-pipeline.txt
       - run: cd tests/warehouse && pytest ${{ matrix.part }} -q
 
   syntax:
@@ -56,4 +57,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pip-audit && pip-audit -r requirements-referrals.txt && pip-audit -r requirements-warehouse.txt
+      - run: pip install pip-audit && pip-audit -r requirements-referrals.txt && pip-audit -r requirements-warehouse.txt && pip-audit -r requirements-pipeline.txt

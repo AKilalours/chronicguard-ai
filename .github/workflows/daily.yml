@@ -1,0 +1,58 @@
+name: Daily pipeline
+
+# Runs the same job as the schedule on the Mac. It can only read this repository: results are kept as a workflow artifact
+# and nothing is committed or posted. A failed run means an alert fired; the issue draft is in the artifact.
+on:
+  schedule:
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+    inputs:
+      fault:
+        description: "Break it on purpose: number of a planted fault (0 = none)"
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DAGSTER_HOME: ${{ github.workspace }}/dagster_home
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-*.txt
+      - run: pip install -r requirements-referrals.txt -r requirements-warehouse.txt -r requirements-pipeline.txt
+      - uses: actions/cache@v4
+        id: patients
+        with:
+          path: data/ehr/landing
+          key: landing-${{ hashFiles('src/warehouse/*.py', 'src/referrals/*.py', 'data/ehr/adt/*', 'data/referrals/*.json') }}
+      - if: steps.patients.outputs.cache-hit != 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - if: steps.patients.outputs.cache-hit != 'true'
+        run: python -m src.warehouse.synthea && python -m src.warehouse.landing
+      - name: Run the job for today's simulated day
+        env:
+          FAULT: ${{ inputs.fault || '0' }}
+        run: python -m src.warehouse.schedule --calendar --fault "$FAULT"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-run
+          path: |
+            data/ehr/pipeline/run.json
+            data/ehr/pipeline/alerts.log
+            data/ehr/pipeline/issue_drafts/
+          retention-days: 30
+          if-no-files-found: warn

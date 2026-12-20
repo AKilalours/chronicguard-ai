@@ -347,3 +347,24 @@ Three more are planted that I expect to be **missed**. They are reported, not co
 
 **Not a clean test of false alarms:** the limits (a quarter, four times) were chosen after seeing the daily volumes of these same
 days, which stay between 0.33 and 2.75 times the median. Real volumes have holidays and weekends; these do not.
+
+### Result (measured once, 2026-12-19, `results/monitoring.json`): passed
+
+| | Result |
+|---|---|
+| The 18 listed faults, on 3 days each | 54 of 54 caught |
+| Clean days | 91 run, **0 false alarms** |
+| Analysts kept the last good day after a caught fault | always |
+| 19. half the visits and claims missing | 1 of 3 caught |
+| 20. one referral lost | **0 of 3 caught** |
+| 21. all times five hours early | **0 of 3 caught** |
+
+**What this means.** Loud faults are caught. Quiet ones are not: a day with half its records looks like a slow day, and nothing here
+can notice one missing referral. A sender's own record count in each delivery would catch both. Synthea gives none, so it is not
+built. Zero false alarms is partly because the limits were set after seeing these days.
+
+**Broken on purpose once through Dagster** (claims file with only a header, 2026-10-20): the run stopped before loading and the alert
+fired. The log line is `results/alert_demo.jsonl` and the issue draft is `docs/alert_example.md`.
+
+**Fixed on the way:** 63 fax packets are dated after the EHR data ends, so `days_since_received` in the referral mart was negative.
+It is now empty for those. They are in the full warehouse but not in the daily deliveries.
