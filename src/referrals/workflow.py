@@ -49,7 +49,9 @@ class Desk:
     # ---- taking in
     def receive(self, referral_id: str, packet: bytes, vision: bool = False) -> None:
         r = read_packet(packet, vision=vision)
-        content = self._checked(r.values, [f for f in FIELDS if not r.fields[f].settled], r.page, r.note)
+        # What the model read is always shown to a person, even when it passes its check: a misread digit can too.
+        unsure = [f for f in FIELDS if not r.fields[f].settled or r.fields[f].source == "vision"]
+        content = self._checked(r.values, unsure, r.page, r.note)
         with self.s as s:
             s.db.execute("INSERT INTO referral (referral_id, received_at, packet, content) VALUES (?,?,?,?)",
                          (referral_id, s.stamp(), s.lock(packet, f"packet:{referral_id}"), self._seal(referral_id, content)))

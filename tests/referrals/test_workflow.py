@@ -103,6 +103,13 @@ def test_unsure_fields_come_first(desk, monkeypatch):
     assert steps(desk) == {"confirm_prior_auth", "build_270"}
 
 
+def test_what_the_model_read_is_always_compared_by_a_person(desk, monkeypatch):
+    fields = {f: Found(FULL[f], True) for f in FIELDS} | {"insurance_id": Found("PEU28965443", True, "vision")}
+    monkeypatch.setattr(workflow, "read_packet", lambda data, vision=False: Reading(fields, 1))
+    desk.receive("R1", b"PACKET BYTES", True)
+    assert steps(desk) == {"check_reading"}
+
+
 def test_missing_signature_asks_the_practice_and_names_no_patient(desk, monkeypatch):
     receive(desk, monkeypatch, signature_present=False)
     assert steps(desk) == {"ask_practice", "confirm_prior_auth"}
