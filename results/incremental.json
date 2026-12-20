@@ -1,0 +1,668 @@
+{
+ "measured": "2026-12-20",
+ "seconds": 94,
+ "steps": 41,
+ "steps_right": 41,
+ "repeats": 12,
+ "rows_added_by_repeats": 0,
+ "passed": {
+  "same as a full rebuild, and repeats add nothing": true,
+  "the comparison can fail": true
+ },
+ "detail": {
+  "normal days": [
+   {
+    "step": "a normal day",
+    "day": "2026-09-02",
+    "wrote": {
+     "in_file": 314,
+     "new": 280,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "a normal day",
+    "day": "2026-09-03",
+    "wrote": {
+     "in_file": 343,
+     "new": 309,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "a normal day",
+    "day": "2026-09-04",
+    "wrote": {
+     "in_file": 420,
+     "new": 390,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "a normal day",
+    "day": "2026-09-05",
+    "wrote": {
+     "in_file": 146,
+     "new": 124,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "a normal day",
+    "day": "2026-09-06",
+    "wrote": {
+     "in_file": 308,
+     "new": 276,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "a normal day",
+    "day": "2026-09-07",
+    "wrote": {
+     "in_file": 259,
+     "new": 228,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "a normal day",
+    "day": "2026-09-08",
+    "wrote": {
+     "in_file": 193,
+     "new": 164,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "a normal day",
+    "day": "2026-09-09",
+    "wrote": {
+     "in_file": 237,
+     "new": 205,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "a normal day",
+    "day": "2026-09-10",
+    "wrote": {
+     "in_file": 278,
+     "new": 243,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "a normal day",
+    "day": "2026-09-11",
+    "wrote": {
+     "in_file": 477,
+     "new": 436,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   }
+  ],
+  "each day twice": [
+   {
+    "step": "a normal day",
+    "day": "2026-10-05",
+    "wrote": {
+     "in_file": 280,
+     "new": 249,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "the same day again",
+    "day": "2026-10-05",
+    "wrote": {
+     "in_file": 280,
+     "new": 0,
+     "changed": 0
+    },
+    "raw_unchanged": true,
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "a normal day",
+    "day": "2026-10-06",
+    "wrote": {
+     "in_file": 397,
+     "new": 363,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "the same day again",
+    "day": "2026-10-06",
+    "wrote": {
+     "in_file": 397,
+     "new": 0,
+     "changed": 0
+    },
+    "raw_unchanged": true,
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "a normal day",
+    "day": "2026-10-07",
+    "wrote": {
+     "in_file": 249,
+     "new": 223,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "the same day again",
+    "day": "2026-10-07",
+    "wrote": {
+     "in_file": 249,
+     "new": 0,
+     "changed": 0
+    },
+    "raw_unchanged": true,
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   }
+  ],
+  "crashes": [
+   {
+    "step": "killed while loading",
+    "day": "2026-10-20",
+    "died": true,
+    "raw_unchanged": true,
+    "differences": {}
+   },
+   {
+    "step": "the day again after being killed while loading",
+    "day": "2026-10-20",
+    "wrote": {
+     "in_file": 215,
+     "new": 188,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "the day again after it stopped after loading",
+    "day": "2026-10-21",
+    "wrote": {
+     "in_file": 264,
+     "new": 0,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "the day again after it stopped between the two marts",
+    "day": "2026-10-22",
+    "wrote": {
+     "in_file": 179,
+     "new": 0,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   }
+  ],
+  "late records": [
+   {
+    "step": "three visits held back",
+    "day": "2026-11-12",
+    "wrote": {
+     "in_file": 232,
+     "new": 199,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "a normal day",
+    "day": "2026-11-13",
+    "wrote": {
+     "in_file": 179,
+     "new": 155,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "a normal day",
+    "day": "2026-11-14",
+    "wrote": {
+     "in_file": 266,
+     "new": 237,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "the three visits arrive",
+    "day": "2026-11-15",
+    "wrote": {
+     "in_file": 405,
+     "new": 366,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "the late delivery again",
+    "day": "2026-11-15",
+    "wrote": {
+     "in_file": 405,
+     "new": 0,
+     "changed": 0
+    },
+    "raw_unchanged": true,
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   }
+  ],
+  "corrections 1 to 3 and an old file": [
+   {
+    "step": "a normal day",
+    "day": "2026-11-12",
+    "wrote": {
+     "in_file": 277,
+     "new": 244,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "corrected: an amount and its balance",
+    "day": "2026-11-13",
+    "wrote": {
+     "in_file": 181,
+     "new": 155,
+     "changed": 2
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    },
+    "mart_rows_that_changed": 1375
+   },
+   {
+    "step": "the corrected delivery again",
+    "day": "2026-11-13",
+    "wrote": {
+     "in_file": 181,
+     "new": 0,
+     "changed": 0
+    },
+    "raw_unchanged": true,
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "corrected: the payer of a claim",
+    "day": "2026-11-14",
+    "wrote": {
+     "in_file": 267,
+     "new": 237,
+     "changed": 1
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    },
+    "mart_rows_that_changed": 1399
+   },
+   {
+    "step": "the corrected delivery again",
+    "day": "2026-11-14",
+    "wrote": {
+     "in_file": 267,
+     "new": 0,
+     "changed": 0
+    },
+    "raw_unchanged": true,
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "corrected: a claim moved to another visit",
+    "day": "2026-11-15",
+    "wrote": {
+     "in_file": 360,
+     "new": 321,
+     "changed": 2
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    },
+    "mart_rows_that_changed": 1445
+   },
+   {
+    "step": "the corrected delivery again",
+    "day": "2026-11-15",
+    "wrote": {
+     "in_file": 360,
+     "new": 0,
+     "changed": 0
+    },
+    "raw_unchanged": true,
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "the old file again after the corrections",
+    "day": "2026-11-15",
+    "wrote": {
+     "in_file": 277,
+     "new": 0,
+     "changed": 0
+    },
+    "raw_unchanged": true,
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   }
+  ],
+  "corrections 4 to 6 and an old file": [
+   {
+    "step": "a normal day",
+    "day": "2026-11-12",
+    "wrote": {
+     "in_file": 277,
+     "new": 244,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "corrected: a birth date, now the day of a visit",
+    "day": "2026-11-13",
+    "wrote": {
+     "in_file": 180,
+     "new": 155,
+     "changed": 1
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    },
+    "mart_rows_that_changed": 1379
+   },
+   {
+    "step": "the corrected delivery again",
+    "day": "2026-11-13",
+    "wrote": {
+     "in_file": 180,
+     "new": 0,
+     "changed": 0
+    },
+    "raw_unchanged": true,
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "corrected: a renamed payer",
+    "day": "2026-11-14",
+    "wrote": {
+     "in_file": 266,
+     "new": 237,
+     "changed": 1
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    },
+    "mart_rows_that_changed": 20199
+   },
+   {
+    "step": "the corrected delivery again",
+    "day": "2026-11-14",
+    "wrote": {
+     "in_file": 266,
+     "new": 0,
+     "changed": 0
+    },
+    "raw_unchanged": true,
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "corrected: one claim line",
+    "day": "2026-11-15",
+    "wrote": {
+     "in_file": 359,
+     "new": 321,
+     "changed": 2
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    },
+    "mart_rows_that_changed": 20259
+   },
+   {
+    "step": "the corrected delivery again",
+    "day": "2026-11-15",
+    "wrote": {
+     "in_file": 359,
+     "new": 0,
+     "changed": 0
+    },
+    "raw_unchanged": true,
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   },
+   {
+    "step": "the old file again after the corrections",
+    "day": "2026-11-15",
+    "wrote": {
+     "in_file": 277,
+     "new": 0,
+     "changed": 0
+    },
+    "raw_unchanged": true,
+    "differences": {
+     "patient": 0,
+     "encounter": 0,
+     "claim": 0,
+     "referral": 0
+    }
+   }
+  ],
+  "control": [
+   {
+    "step": "change log emptied",
+    "day": "2026-11-12",
+    "wrote": {
+     "in_file": 277,
+     "new": 244,
+     "changed": 0
+    },
+    "differences": {
+     "patient": 0,
+     "encounter": 15,
+     "claim": 25,
+     "referral": 0
+    }
+   }
+  ]
+ }
+}

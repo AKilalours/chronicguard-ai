@@ -601,3 +601,12 @@ renamed payer, one claim line; 6. an old file run again after a correction.
 **Pass rule:** 0 differences after every step, and a repeated delivery adds 0 rows and 0 changes in every raw table and leaves every mart as it was.
 `raw.load_log` still gets its lines, because it records runs. **Control:** with the change log emptied before the marts run, the comparison must
 report a difference. If it does not, the test proves nothing.
+
+**Result, run once on 2026-12-20: passed.** 41 of 41 steps without a difference. 12 repeated deliveries, two of them old files after
+corrections, added 0 rows and 0 changes. A loader killed halfway left every raw table as it was. The control failed as it should: without the
+change log, 40 mart rows were wrong.
+
+- A normal day wrote 124 to 436 rows; before, all marts were built again from about 370,000 raw rows. No time saving is claimed, because
+  none was measured.
+- While writing the code, before the run, one gap was closed: a row confirmed by a newer file could be overwritten by a file from in between.
+- The corrections were made by this project, one at a time. Rows deleted at the source are **not** handled: no delivery says what was deleted.

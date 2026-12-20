@@ -184,6 +184,15 @@ are cut to the year. A real EHR also needs a sign-in, which is not built. These 
 **One trap found:** in FHIR, a visit claim's `total` is the cost of the whole visit, not of the claim. Adding those totals gives
 $73.0 million; the claims' own lines add up to $52.7 million. The marts use the lines ([decision 7](docs/decisions.md)).
 
+### Loading only what is new
+
+A delivered row is written only if it is new or different, and an old file never overwrites a newer row. A change log tells the `claim` and
+`encounter` marts which rows to update. `patient` and `referral` depend on today's date and are small, so they are built in full.
+
+**Tested once on all 1,000 patients:** after normal days, repeats, crashes, late records and corrections, the marts matched a full rebuild in 41 of
+41 steps. Repeating a delivery 12 times added 0 rows ([`results/incremental.json`](results/incremental.json), [decision 15](docs/decisions.md)).
+**Not handled:** records deleted at the source. This is the DuckDB version; Snowflake Streams and Tasks have not been run yet.
+
 ### Who sees what
 
 | | analyst | ops | admin |
@@ -262,6 +271,7 @@ python -m src.warehouse.landing --sample && python -m src.warehouse.load      # 
 python -m src.warehouse.synthea && python -m src.warehouse.landing            # all 1,000: needs Java 17, writes 1.2 GB
 dbt build --project-dir dbt --profiles-dir dbt                                # models and their tests
 python -m src.warehouse.check_dbt                                             # plant a bad row for every test
+python -m src.warehouse.check_incremental                                     # incremental marts against a full rebuild, 2 minutes
 python -m src.warehouse.governance build                                       # one masked file per role
 python -m src.warehouse.check_governance                                      # try to get real values out
 python -m src.referrals.score_stall --half dev                                # why referrals are stuck
