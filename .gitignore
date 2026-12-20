@@ -19,3 +19,10 @@ data/ehr/*.part
 dbt/target/
 dbt/logs/
 logs/
+data/ehr/roles/
+data/ehr/query_log.db*
+# Snowflake: the key lives outside the repo; these lines are a second guard
+*.p8
+*.pem
+snowflake.env
+secrets/
