@@ -1,0 +1,11 @@
+rule,words,basis,source
+Blepharoplasty,blepharoplasty|eyelid surgery,cms,CMS hospital outpatient prior authorization list
+Botulinum toxin injections,botulinum,cms,CMS hospital outpatient prior authorization list
+Panniculectomy,panniculectomy,cms,CMS hospital outpatient prior authorization list
+Rhinoplasty,rhinoplasty,cms,CMS hospital outpatient prior authorization list
+Vein ablation,vein ablation,cms,CMS hospital outpatient prior authorization list
+Implanted spinal neurostimulator,neurostimulator|spinal cord stimulator,cms,CMS hospital outpatient prior authorization list
+Cervical fusion with disc removal,cervical fusion,cms,CMS hospital outpatient prior authorization list
+Facet joint interventions,facet joint,cms,CMS hospital outpatient prior authorization list
+Advanced imaging,mri|ct scan|pet scan,illustrative,Written for this project: many plans ask for it but no single public list applies
+Sleep study,sleep study,illustrative,Written for this project: many plans ask for it but no single public list applies
