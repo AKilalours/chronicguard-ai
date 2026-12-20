@@ -98,6 +98,8 @@ real faxes. Four of the twelve layouts are kept out of development to reduce thi
 | What | Where |
 |---|---|
 | 300 invented packets (200 development, 100 held out) | `data/referrals/packets/` |
+| Reading: OCR and rules, plus a free vision model on your own computer for what the rules leave open | `src/referrals/reader.py` |
+| Checks: NPI against the public registry, codes against the CMS list, missing items | `src/referrals/checks.py` |
 | Scoring rule, written before anything was built | [`docs/decisions.md`](docs/decisions.md) |
 
 Public sources: the [NPI registry](https://npiregistry.cms.hhs.gov/) and the
@@ -108,6 +110,8 @@ pip install -r requirements-referrals.txt      # also needs Tesseract: brew inst
 python -m src.referrals.generate --check       # the 300 files match the committed hashes
 pytest tests/referrals
 ```
+
+The vision model is optional ([setup](docs/decisions.md)). Without it, pages are read with rules only.
 
 ---
 

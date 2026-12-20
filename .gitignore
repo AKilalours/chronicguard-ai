@@ -8,3 +8,5 @@ models/clinicalbert/checkpoint-*/
 .env
 venv/
 results/active_learning/
+data/referrals/cache/
+data/referrals/store/
