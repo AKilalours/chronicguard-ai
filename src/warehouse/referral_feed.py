@@ -53,8 +53,10 @@ def packets() -> list[dict]:
             for split in ("dev", "heldout") for p in generate.plan(split)]
 
 
-def simulated(patients: dict[str, dict], coverage: list[dict], count: int = SIMULATED) -> list[dict]:
-    """Referrals for insured Synthea patients. coverage rows need payer_name."""
+def simulated(patients: dict[str, dict], coverage: list[dict], count: int = SIMULATED,
+              planted: dict | None = None) -> list[dict]:
+    """Referrals for insured Synthea patients. coverage rows need payer_name. planted, if given, is filled with what was done
+    to each referral and the coverage it is based on, for scoring."""
     rng = random.Random(SEED)
     insured: dict[str, list[dict]] = {}
     for c in coverage:
@@ -72,11 +74,15 @@ def simulated(patients: dict[str, dict], coverage: list[dict], count: int = SIMU
              "insurance_id": cover["member_id"], "payer": cover["payer_name"], "referring_npi": office["npi"],
              "diagnosis_codes": rng.sample(codes, rng.randint(1, min(3, len(codes)))), "requested_service": service,
              "signature_present": True}
-        if rng.random() < 0.08:
+        wrong, gone = rng.random() < 0.08, []
+        if wrong:
             v["diagnosis_codes"][0] = rng.choice(BAD_CODES)
         if rng.random() < 0.30:
             for f in rng.sample([f for f in FIELDS if f != "patient_name"], rng.choices([1, 2], [75, 25])[0]):
                 v[f] = False if f == "signature_present" else None
+                gone.append(f)
+        if planted is not None:
+            planted[f"sim-{n:04d}"] = {"missing": gone, "wrong_code": wrong and "diagnosis_codes" not in gone, "cover": cover}
         out.append(_row(f"sim-{n:04d}", "simulated", pid, v, office["name"], received.isoformat()))
     return out
 

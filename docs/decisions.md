@@ -420,3 +420,11 @@ held-out half. Pass: main reason right for at least 95%, and **no unusable answe
 **Main limit.** I write the referrals, the payer answers and the classifier, so the score will look better than real life. Missing
 information goes through the same checks that planted it, and prior authorization uses the same table that defines it, so those two are not
 real tests at all. **The CMS sample is the only independent check.**
+
+**First contact with the CMS sample (before any simulated answer existed):** the parser stopped on it. The sample labels two date ranges as
+single dates (`DTP*292*D8*20240301-20240315`). What is meant is clear, so the form of the value now decides. After that all answers were
+as expected in the table above.
+
+**Development half:** 298 of 300 right at first. The two misses were broken files from the generator: it ended lines with an apostrophe while
+the patient's name had one in it. The parser refused them, which is right. The generator was corrected; the parser and classifier were not
+changed.
