@@ -1,0 +1,32 @@
+{
+ "measured": "2026-12-20",
+ "note": "Public test servers. Counts only, no records.",
+ "smart": {
+  "server": "https://r4.smarthealthit.org",
+  "status": "complete",
+  "missing": [],
+  "patients_on_server": 1007,
+  "patients": 200,
+  "visits": 6386,
+  "visits_stated": 6386,
+  "visits_without_start": 0,
+  "patients_without_birth_year": 0,
+  "requests": 138,
+  "retries": 2,
+  "seconds": 541
+ },
+ "hapi": {
+  "server": "https://hapi.fhir.org/baseR4",
+  "status": "complete",
+  "missing": [],
+  "patients_on_server": 43200,
+  "patients": 200,
+  "visits": 90,
+  "visits_stated": 90,
+  "visits_without_start": 0,
+  "patients_without_birth_year": 120,
+  "requests": 15,
+  "retries": 0,
+  "seconds": 23
+ }
+}

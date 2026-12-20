@@ -27,5 +27,6 @@ data/ehr/query_log.db*
 snowflake.env
 secrets/
 data/ehr/pipeline/
+data/ehr/fhir_api/
 dagster_home/*
 !dagster_home/dagster.yaml
