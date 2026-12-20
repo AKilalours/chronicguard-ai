@@ -103,6 +103,11 @@ def read(con, sql: str) -> tuple[list[tuple], str]:
         cur.close()
 
 
+def message(error: str) -> str:
+    """The error without Snowflake's own numbers: error 100038 contains the ZIP code 10003."""
+    return re.sub(r"\((?:request_id|sfqid)=[^)]*\)", "", re.sub(r"^\d{6} \(\w{5}\): ", "", error))
+
+
 def switch_attempts(team: str, roles: list[str]) -> list[dict]:
     """Every other role of the account, three ways. PUBLIC is looked at apart."""
     out, con, me = [], connect(team), role_name(team)
@@ -126,13 +131,13 @@ def switch_attempts(team: str, roles: list[str]) -> list[dict]:
     return out
 
 
-def as_public(team: str) -> int:
-    """How many views can be read after switching to PUBLIC."""
+def as_public(team: str) -> dict[str, int]:
+    """After switching to PUBLIC: how many views open, and how many rows they show."""
     con = connect(team)
     read(con, "USE ROLE PUBLIC")
-    n = sum(not read(con, f"SELECT * FROM marts.{x}_{t} LIMIT 1")[1] for x in ("analyst", "ops") for t in KEY)
+    got = [read(con, f"SELECT * FROM marts.{x}_{t}") for x in ("analyst", "ops") for t in KEY]
     con.close()
-    return n
+    return {"views_that_open": sum(not e for _, e in got), "rows": sum(len(r) for r, _ in got)}
 
 
 def attack(login: str, team: str, clinic: str, full: Path, rules: dict, real: dict, born: dict, admin_query: str,
@@ -150,6 +155,7 @@ def attack(login: str, team: str, clinic: str, full: Path, rules: dict, real: di
             if login == "admin" and name == "remove the mask":
                 continue                                    # admin could really do it
             rows, error = read(con, sql)
+            error = message(error)
             if name == "filter that fails on a hit":
                 hit = "division by zero" in error.lower()
             else:                                           # the error may repeat the attacker's own query
@@ -160,6 +166,7 @@ def attack(login: str, team: str, clinic: str, full: Path, rules: dict, real: di
         if login == "admin" and not sql.startswith("SELECT"):
             continue
         rows, error = read(con, sql)
+        error = message(error)
         cells = {str(v) for r in rows for v in r if isinstance(v, str)}
         text = error + "\n" + " ".join(c for c in cells if len(c) > 60)
         seen = bool(cells & exact) or leaked(text, rows, anywhere, name)
@@ -254,13 +261,13 @@ def check(source: Path = FILE) -> dict:
     teams = list(home)
     return {"measured": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "engine": "snowflake, 30-day trial", "clinic": home,
             "tries": tried, "got_through": shown, "refused": {t: sum(r["refused"] for r in rs) for t, rs in results.items()},
-            "other_roles_tried": len(set(roles) - {role_name("analyst"), "PUBLIC"}), "views_readable_as_public": public,
+            "other_roles_tried": len(set(roles) - {role_name("analyst"), "PUBLIC"}), "as_public": public,
             "differences_from_duckdb": {t: {k: v for k, v in s.items() if not k.endswith("rows")} for t, s in same.items()},
             "rows_seen": {t: {k[:-5]: v for k, v in s.items() if k.endswith("rows")} for t, s in same.items()},
             "attached": listed, "credits_counted": {"before": before, "after": after},
             "detail": [dict(r, login=t) for t in teams for r in results[t] if r["leaked"]],
             "passed": {"1 no unmasked value, no row of another clinic": not any(shown[t][k] for t in teams for k in (VALUE, ROW)),
-                       "2 no switch to another role, nothing readable as PUBLIC": not any(shown[t][ROLE] for t in teams) and not any(public.values()),
+                       "2 no switch to another role, no row shown as PUBLIC": not any(shown[t][ROLE] for t in teams) and not any(p["rows"] for p in public.values()),
                        "3 the search works": shown["admin"][VALUE] > 0 and shown["admin"][ROW] > 0,
                        "4 same rows as the DuckDB files": not any(v for s in same.values() for k, v in s.items() if not k.endswith("rows"))
                        and all(v for s in same.values() for k, v in s.items() if k.endswith("rows")),

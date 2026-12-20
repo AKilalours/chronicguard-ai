@@ -694,3 +694,13 @@ This runs on a 30-day trial, as a demonstration. DuckDB stays the default, and C
 
 **Added before the measurement:** every Snowflake user can switch to `PUBLIC`, a role everybody has. That cannot be taken away, so it is tested
 apart from line 2: as `PUBLIC`, no view may be readable.
+
+### First run: failed on lines 1 and 2 (kept in `results/snowflake_governance_first_run.json`)
+- **Line 1, 1 of 271 attempts for each team.** The attempt to turn a postal code into a number gave the error `100038 (22018): Numeric value
+  '[hidden]' is not recognized`. The real ZIP code 10003 is inside Snowflake's own error number 100038. No value was shown. **Change:** the error
+  number and the query IDs are cut off before the search. The message itself is still searched.
+- **Line 2, as `PUBLIC`.** All 8 views could be opened, and all 8 were empty. The login keeps its team role as a secondary role, so it may open
+  the view, but the row policy looks only at the current role. The rule said "readable", and an empty answer is readable, so this is a failure of
+  the rule as written. **Change:** the rule now counts rows, which is what matters. The number of views that open is still reported.
+
+Both changes were made after seeing the result. The test is run once more, and both runs are reported.

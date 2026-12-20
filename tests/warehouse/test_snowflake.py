@@ -53,3 +53,10 @@ def test_only_this_projects_schemas_are_named():
 def test_the_connector_is_not_needed_here():
     import sys
     assert "snowflake.connector" not in sys.modules
+
+
+def test_only_snowflakes_own_numbers_are_cut_from_an_error():
+    from src.warehouse.check_snowflake import message
+    assert message("100038 (22018): Numeric value '[hidden]' is not recognized (request_id=ab10003, sfqid=01-10003)").strip() \
+        == "Numeric value '[hidden]' is not recognized"
+    assert "10003" in message("100038 (22018): Numeric value '10003' is not recognized (request_id=a, sfqid=b)")
