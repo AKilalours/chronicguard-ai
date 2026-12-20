@@ -80,3 +80,14 @@ baseline is the default, and the result is reported as it is.
 - **Structure follows the sample in the public CMS HETS 270/271 companion guide** (v14.0, appendix A). The official X12
   guide is paid and was not used, so full conformance is not claimed.
 - **Service type 30** (general coverage) is always asked. A narrower type would need a mapping we cannot source.
+
+## 4. Approval, records and the log (written 2026-12-19)
+
+- **SQLite, not a server.** This repository had no database. The rules that matter (no file without a person's approval,
+  decisions final, log append-only) are triggers, so the app cannot skip them. SQLite has no user accounts, so someone
+  with the file itself could remove them; the hash chain in the log is there to show it.
+- **Audit lines hold reference numbers and field names, never patient values.** Otherwise the retention purge could not
+  work, because the log cannot be edited.
+- **No upload on the review page.** It is the simplest way to keep a real patient's document out.
+- **The page reads with rules only.** It marks what it is unsure of and a person compares it with the page. Which
+  reader becomes the default is decided by the ship rule in entry 1.

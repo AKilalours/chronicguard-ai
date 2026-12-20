@@ -102,6 +102,9 @@ real faxes. Four of the twelve layouts are kept out of development to reduce thi
 | Checks: NPI against the public registry, codes against the CMS list, missing items | `src/referrals/checks.py` |
 | Prior authorization: "likely" from a small table, never "required" | `data/referrals/prior_auth_rules.csv` |
 | X12 270 eligibility request for complete referrals: test format only, no code sends it | `src/referrals/x12_270.py` |
+| Review page: a person checks the fields and approves or rejects each step | `dashboard/referrals.py` |
+| Encrypted records, audit log, retention | `src/referrals/store.py` |
+| Safeguards and what is missing (no claim of HIPAA compliance) | [`docs/hipaa.md`](docs/hipaa.md) |
 | Scoring rule, written before anything was built | [`docs/decisions.md`](docs/decisions.md) |
 
 Public sources: the [NPI registry](https://npiregistry.cms.hhs.gov/) and the
@@ -111,6 +114,9 @@ Public sources: the [NPI registry](https://npiregistry.cms.hhs.gov/) and the
 pip install -r requirements-referrals.txt      # also needs Tesseract: brew install tesseract
 python -m src.referrals.generate --check       # the 300 files match the committed hashes
 pytest tests/referrals
+
+export REFERRALS_KEY=$(python -m src.referrals.store newkey)     # keep it: records cannot be opened without it
+streamlit run dashboard/referrals.py           # the review page; it has no upload, only the invented packets
 ```
 
 The vision model is optional ([setup](docs/decisions.md)). Without it, pages are read with rules only.
