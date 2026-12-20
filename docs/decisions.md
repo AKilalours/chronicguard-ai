@@ -447,3 +447,24 @@ would do.
 The row volume check could block the pipeline for good: a truly quiet day fails every time it is run. A person can now release that one
 check by name (`--release "A. Lee"`), and the release is logged. Freshness, schema and dbt failures cannot be released. The measured
 results of entry 9 do not change: no release was used there and no limit was changed.
+
+## 12. Alarm limits from earlier days only (written before any new limit was computed)
+
+**Why.** The limits of entry 9 (a quarter, four times) were chosen after looking at the same 91 days they were then tested on. That makes
+zero false alarms look better than it is.
+
+**The new rule, fixed now.** For each feed, take every day from 2025-09-01 to 2026-08-31 and divide its rows by the median of the 28 days
+before it. The smallest and the largest of these values are the limits. They are computed by a script from days before the first delivery
+and saved in a file. Nothing is adjusted afterwards, whatever the result.
+
+**Referrals have no earlier days:** the first one is dated 2026-09-01. No limit can be learned, so that feed only raises an alarm when a
+day is empty.
+
+**What I expect.** A limit set at the most extreme of 365 days should be crossed now and then in 91 new days. So some false alarms are
+likely, and that is the honest price.
+
+**Measured once:** the same 18 listed faults, the same 3 hard ones and the same 91 clean days as in entry 9, with the same target (all 18
+caught on all 3 days, at most 2 false alarms). The result replaces the old numbers everywhere, better or worse.
+
+**Still not a clean test.** I had already seen the volumes of June to November before writing this rule. The limits no longer come from the
+tested days, but the person who wrote the rule had seen them.
