@@ -1,0 +1,4866 @@
+{
+ "split": "heldout",
+ "measured": "2026-12-19",
+ "packets": 100,
+ "totals": {
+  "rules": {
+   "packets": 100,
+   "fields": 800,
+   "field_accuracy": 0.50625,
+   "by_field": {
+    "patient_name": 0.52,
+    "patient_dob": 0.53,
+    "referring_npi": 0.48,
+    "diagnosis_codes": 0.43,
+    "requested_service": 0.43,
+    "insurance_id": 0.48,
+    "payer": 0.59,
+    "signature_present": 0.59
+   },
+   "missing_precision": 0.1834862385321101,
+   "missing_recall": 0.963855421686747,
+   "missing_counts": {
+    "correct": 80,
+    "reported": 436,
+    "true": 83
+   }
+  },
+  "full": {
+   "packets": 100,
+   "fields": 800,
+   "field_accuracy": 0.88125,
+   "by_field": {
+    "patient_name": 0.88,
+    "patient_dob": 0.93,
+    "referring_npi": 0.8,
+    "diagnosis_codes": 0.93,
+    "requested_service": 0.98,
+    "insurance_id": 0.84,
+    "payer": 0.99,
+    "signature_present": 0.7
+   },
+   "missing_precision": 0.5801526717557252,
+   "missing_recall": 0.9156626506024096,
+   "missing_counts": {
+    "correct": 76,
+    "reported": 131,
+    "true": 83
+   }
+  }
+ },
+ "intervals_95": {
+  "rules": {
+   "field_accuracy": [
+    0.4275,
+    0.5863
+   ],
+   "missing_precision": [
+    0.1391,
+    0.2353
+   ],
+   "missing_recall": [
+    0.9176,
+    1.0
+   ]
+  },
+  "full": {
+   "field_accuracy": [
+    0.855,
+    0.9062
+   ],
+   "missing_precision": [
+    0.4803,
+    0.6786
+   ],
+   "missing_recall": [
+    0.8537,
+    0.97
+   ]
+  },
+  "full minus rules": {
+   "field_accuracy": [
+    0.3112,
+    0.4388
+   ],
+   "missing_precision": [
+    0.3338,
+    0.4566
+   ],
+   "missing_recall": [
+    -0.0964,
+    -0.0111
+   ]
+  }
+ },
+ "seen_layouts": {
+  "rules": {
+   "packets": 50,
+   "fields": 400,
+   "field_accuracy": 0.88,
+   "by_field": {
+    "patient_name": 0.9,
+    "patient_dob": 0.9,
+    "referring_npi": 0.86,
+    "diagnosis_codes": 0.8,
+    "requested_service": 0.86,
+    "insurance_id": 0.82,
+    "payer": 0.92,
+    "signature_present": 0.98
+   },
+   "missing_precision": 0.6307692307692307,
+   "missing_recall": 0.9761904761904762,
+   "missing_counts": {
+    "correct": 41,
+    "reported": 65,
+    "true": 42
+   }
+  },
+  "full": {
+   "packets": 50,
+   "fields": 400,
+   "field_accuracy": 0.965,
+   "by_field": {
+    "patient_name": 0.98,
+    "patient_dob": 0.98,
+    "referring_npi": 0.94,
+    "diagnosis_codes": 0.96,
+    "requested_service": 0.96,
+    "insurance_id": 0.94,
+    "payer": 0.98,
+    "signature_present": 0.98
+   },
+   "missing_precision": 0.8888888888888888,
+   "missing_recall": 0.9523809523809523,
+   "missing_counts": {
+    "correct": 40,
+    "reported": 45,
+    "true": 42
+   }
+  }
+ },
+ "unseen_layouts": {
+  "rules": {
+   "packets": 50,
+   "fields": 400,
+   "field_accuracy": 0.1325,
+   "by_field": {
+    "patient_name": 0.14,
+    "patient_dob": 0.16,
+    "referring_npi": 0.1,
+    "diagnosis_codes": 0.06,
+    "requested_service": 0.0,
+    "insurance_id": 0.14,
+    "payer": 0.26,
+    "signature_present": 0.2
+   },
+   "missing_precision": 0.10512129380053908,
+   "missing_recall": 0.9512195121951219,
+   "missing_counts": {
+    "correct": 39,
+    "reported": 371,
+    "true": 41
+   }
+  },
+  "full": {
+   "packets": 50,
+   "fields": 400,
+   "field_accuracy": 0.7975,
+   "by_field": {
+    "patient_name": 0.78,
+    "patient_dob": 0.88,
+    "referring_npi": 0.66,
+    "diagnosis_codes": 0.9,
+    "requested_service": 1.0,
+    "insurance_id": 0.74,
+    "payer": 1.0,
+    "signature_present": 0.42
+   },
+   "missing_precision": 0.4186046511627907,
+   "missing_recall": 0.8780487804878049,
+   "missing_counts": {
+    "correct": 36,
+    "reported": 86,
+    "true": 41
+   }
+  }
+ },
+ "by_quality": {
+  "clean": {
+   "rules": 0.4962121212121212,
+   "full": 0.8977272727272727
+  },
+  "fax": {
+   "rules": 0.5475,
+   "full": 0.895
+  },
+  "bad": {
+   "rules": 0.40441176470588236,
+   "full": 0.8088235294117647
+  }
+ },
+ "ship_rule": {
+  "accuracy_gain_interval": [
+   0.3112,
+   0.4388
+  ],
+  "full_system_ships": false
+ },
+ "setup": {
+  "tesseract": "tesseract 5.5.4",
+  "model": "qwen2.5vl:7b",
+  "page_width": 1008,
+  "machine": "arm64",
+  "rules_seconds_median": 2.5,
+  "model_packets": 87,
+  "model_seconds_median": 24.8
+ },
+ "readings": [
+  {
+   "packet_id": "heldout-001",
+   "layout": "L",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": "Pinecrest Family Plan",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Remy Juniperson",
+    "patient_dob": "1973-06-04",
+    "referring_npi": "1235368353",
+    "diagnosis_codes": [
+     "L98.9"
+    ],
+    "requested_service": "Dermatology consultation",
+    "insurance_id": "PINECRESTFAMILYPLANPC-6716-7804",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Remy Juniperson",
+    "patient_dob": "1973-06-04",
+    "referring_npi": "1235368353",
+    "requested_service": "Dermatology consultation",
+    "diagnosis_codes": [
+     "L98.9"
+    ],
+    "insurance_id": "PC-6716-7804",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-002",
+   "layout": "J",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "First Born Iast",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "First Born Iast",
+    "patient_dob": "1975-06-14",
+    "referring_npi": "1710399977",
+    "diagnosis_codes": [
+     "R13.10"
+    ],
+    "requested_service": "Gastroenterology consultation",
+    "insurance_id": "169945901-62",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer"
+   ],
+   "truth": {
+    "patient_name": "Anouk Quillmarsh",
+    "patient_dob": "1975-06-14",
+    "referring_npi": "1710399977",
+    "requested_service": "Gastroenterology consultation",
+    "diagnosis_codes": [
+     "R13.10"
+    ],
+    "insurance_id": "169945901-62",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-003",
+   "layout": "B",
+   "quality": "bad",
+   "rules": {
+    "patient_name": "Coral Fauxley",
+    "patient_dob": null,
+    "referring_npi": "1093369904",
+    "diagnosis_codes": null,
+    "requested_service": "MRLof the right knee ae ee eee",
+    "insurance_id": null,
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Coral Fauxley",
+    "patient_dob": null,
+    "referring_npi": "1093569904",
+    "diagnosis_codes": [
+     "M17.11",
+     "M25.561"
+    ],
+    "requested_service": "MRI of the right knee",
+    "insurance_id": "PC-1410-8504",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id"
+   ],
+   "truth": {
+    "patient_name": "Coral Fauxley",
+    "patient_dob": null,
+    "referring_npi": "1093369904",
+    "requested_service": "MRI of the right knee",
+    "diagnosis_codes": [
+     "M17.11",
+     "M25.561"
+    ],
+    "insurance_id": "PC-1410-8504",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-004",
+   "layout": "L",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": "Summit Vale Health",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Kit Oakenfable",
+    "patient_dob": "2005-04-25",
+    "referring_npi": "1999999976",
+    "diagnosis_codes": [
+     "I48.91",
+     "N18.3",
+     "R07.9"
+    ],
+    "requested_service": "Echocardiogram",
+    "insurance_id": null,
+    "payer": "Summit Vale Health",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Kit Oakenfable",
+    "patient_dob": "2005-04-25",
+    "referring_npi": "1999999976",
+    "requested_service": "Echocardiogram",
+    "diagnosis_codes": [
+     "N18.3",
+     "R07.9",
+     "I48.91"
+    ],
+    "insurance_id": null,
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-005",
+   "layout": "L",
+   "quality": "clean",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": "Summit Vale Health",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Nils Placeholt",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "M17.11",
+     "M54.5"
+    ],
+    "requested_service": "Orthopedic surgery consultation",
+    "insurance_id": "SUMMITVALEHEALTH320825280-78",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Nils Placeholt",
+    "patient_dob": null,
+    "referring_npi": null,
+    "requested_service": "Orthopedic surgery consultation",
+    "diagnosis_codes": [
+     "M54.5",
+     "M17.11"
+    ],
+    "insurance_id": "320825280-78",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-006",
+   "layout": "F",
+   "quality": "bad",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": "Cataract surgery evoluation",
+    "insurance_id": null,
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Petra Lanternby",
+    "patient_dob": "1980-07-05",
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": "Cataract surgery evaluation",
+    "insurance_id": "PC-6190-2685",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "requested_service",
+    "insurance_id"
+   ],
+   "truth": {
+    "patient_name": "Petra Lanternby",
+    "patient_dob": "1980-07-05",
+    "referring_npi": "1336193416",
+    "requested_service": "Cataract surgery evaluation",
+    "diagnosis_codes": [
+     "H25.11"
+    ],
+    "insurance_id": "PC-6190-2685",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-007",
+   "layout": "D",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": "2005-07-21",
+    "referring_npi": "1023194065",
+    "diagnosis_codes": [
+     "M17.19"
+    ],
+    "requested_service": "Screening colonoscopy",
+    "insurance_id": "NFY2296628",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": null,
+    "patient_dob": "2005-07-21",
+    "referring_npi": "1023194065",
+    "diagnosis_codes": [
+     "M17.19"
+    ],
+    "requested_service": "Screening colonoscopy",
+    "insurance_id": "NFY2296628",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   },
+   "from_model": [
+    "diagnosis_codes"
+   ],
+   "truth": {
+    "patient_name": null,
+    "patient_dob": "2005-07-21",
+    "referring_npi": "1023194065",
+    "requested_service": "Screening colonoscopy",
+    "diagnosis_codes": [
+     "M17.19"
+    ],
+    "insurance_id": "NFY2296628",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-008",
+   "layout": "L",
+   "quality": "clean",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": "Tidewell Care",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": null,
+    "patient_dob": "1993-12-02",
+    "referring_npi": "1063721892",
+    "diagnosis_codes": [
+     "G43.709",
+     "R42",
+     "R56.9"
+    ],
+    "requested_service": "Neurology consultation",
+    "insurance_id": "TIDEWELLCARETW0590029938",
+    "payer": "Tidewell Care",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": null,
+    "patient_dob": "1993-12-02",
+    "referring_npi": "1063721892",
+    "requested_service": "Neurology consultation",
+    "diagnosis_codes": [
+     "G43.709",
+     "R42",
+     "R56.9"
+    ],
+    "insurance_id": "TW0590029938",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-009",
+   "layout": "H",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Tobin Placeholt",
+    "patient_dob": "1991-12-09",
+    "referring_npi": "1629132402",
+    "diagnosis_codes": [
+     "M54.50",
+     "M75.01"
+    ],
+    "requested_service": "Physical therapy evaluation",
+    "insurance_id": null,
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Tobin Placeholt",
+    "patient_dob": "1991-12-09",
+    "referring_npi": "1629132402",
+    "diagnosis_codes": [
+     "M54.50",
+     "M75.01"
+    ],
+    "requested_service": "Physical therapy evaluation",
+    "insurance_id": null,
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_dob"
+   ],
+   "truth": {
+    "patient_name": "Tobin Placeholt",
+    "patient_dob": "1991-12-09",
+    "referring_npi": "1629132402",
+    "requested_service": "Physical therapy evaluation",
+    "diagnosis_codes": [
+     "M75.01",
+     "M54.50"
+    ],
+    "insurance_id": null,
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-010",
+   "layout": "J",
+   "quality": "bad",
+   "rules": {
+    "patient_name": "Fest Born Chast",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Fest Born Chast",
+    "patient_dob": "1974-07-07",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "I20.9",
+     "I48.91"
+    ],
+    "requested_service": "Cardiology consultation",
+    "insurance_id": "NEK2913852",
+    "payer": "Northfern Mutual",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_dob",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer"
+   ],
+   "truth": {
+    "patient_name": null,
+    "patient_dob": "1974-07-07",
+    "referring_npi": "1999999950",
+    "requested_service": "Cardiology consultation",
+    "diagnosis_codes": [
+     "I20.9",
+     "I48.91"
+    ],
+    "insurance_id": "NFK2913852",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-011",
+   "layout": "K",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Ivo Mockridge",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "E11",
+     "M75.01"
+    ],
+    "requested_service": "Physical therapy evaluation",
+    "insurance_id": "DRY18726773",
+    "payer": "Bluequarry Insurance",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Ivo Mockridge",
+    "patient_dob": "1969-11-11",
+    "referring_npi": "1999999968",
+    "requested_service": "Physical therapy evaluation",
+    "diagnosis_codes": [
+     "E11",
+     "M75.01"
+    ],
+    "insurance_id": "DRY18726773",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-012",
+   "layout": "C",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Una Yarrowgate",
+    "patient_dob": null,
+    "referring_npi": "1033737382",
+    "diagnosis_codes": [
+     "K21.9",
+     "N20.0",
+     "R31.9"
+    ],
+    "requested_service": "CT scan of the abdomen",
+    "insurance_id": "BBU62829976",
+    "payer": "Bluequarry Insurance",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Una Yarrowgate",
+    "patient_dob": null,
+    "referring_npi": "1033737382",
+    "diagnosis_codes": [
+     "K21.9",
+     "N20.0",
+     "R31.9"
+    ],
+    "requested_service": "CT scan of the abdomen",
+    "insurance_id": "BBU62829976",
+    "payer": "Bluequarry Insurance",
+    "signature_present": false
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Una Yarrowgate",
+    "patient_dob": null,
+    "referring_npi": "1033737382",
+    "requested_service": "CT scan of the abdomen",
+    "diagnosis_codes": [
+     "K21.9",
+     "N20.0",
+     "R31.9"
+    ],
+    "insurance_id": "BBU62829976",
+    "payer": "Bluequarry Insurance",
+    "signature_present": false
+   }
+  },
+  {
+   "packet_id": "heldout-013",
+   "layout": "J",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "First Born Iast",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "First Born Iast",
+    "patient_dob": "1998-11-01",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "Z12.11"
+    ],
+    "requested_service": "Screening colonoscopy",
+    "insurance_id": "NFC7137206",
+    "payer": "Northfern Mutual",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_dob",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer"
+   ],
+   "truth": {
+    "patient_name": "Xenia Applegarthen",
+    "patient_dob": "1998-11-01",
+    "referring_npi": "1922078591",
+    "requested_service": "Screening colonoscopy",
+    "diagnosis_codes": [
+     "Z12.11"
+    ],
+    "insurance_id": "NFC7137206",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-014",
+   "layout": "L",
+   "quality": "clean",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": "no Summit Vale Health will send",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Hugo Nettlewick",
+    "patient_dob": "1984-02-22",
+    "referring_npi": "1023194065",
+    "diagnosis_codes": [
+     "M25.561",
+     "M54.50",
+     "M75.01"
+    ],
+    "requested_service": "Physical therapy evaluation",
+    "insurance_id": null,
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Hugo Nettlewick",
+    "patient_dob": "1984-02-22",
+    "referring_npi": "1023194065",
+    "requested_service": "Physical therapy evaluation",
+    "diagnosis_codes": [
+     "M54.50",
+     "M25.561",
+     "M75.01"
+    ],
+    "insurance_id": null,
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-015",
+   "layout": "B",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Iris Glimmerton",
+    "patient_dob": "1982-01-27",
+    "referring_npi": "1154493856",
+    "diagnosis_codes": [
+     "H02.831"
+    ],
+    "requested_service": "Upper eyelid blepharoplasty",
+    "insurance_id": "175959551-71",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Iris Glimmerton",
+    "patient_dob": "1982-01-27",
+    "referring_npi": "1154493856",
+    "diagnosis_codes": [
+     "H02.831"
+    ],
+    "requested_service": "Upper eyelid blepharoplasty",
+    "insurance_id": "175959551-71",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_dob"
+   ],
+   "truth": {
+    "patient_name": "Iris Glimmerton",
+    "patient_dob": "1982-01-27",
+    "referring_npi": "1154493856",
+    "requested_service": "Upper eyelid blepharoplasty",
+    "diagnosis_codes": [
+     "H02.831"
+    ],
+    "insurance_id": "175959551-71",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-016",
+   "layout": "I",
+   "quality": "bad",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Hugo Dunmarrow",
+    "patient_dob": "1945-04-26",
+    "referring_npi": "1760080881",
+    "diagnosis_codes": null,
+    "requested_service": "Upper eyelid blepharoplasty",
+    "insurance_id": "HBL972208416",
+    "payer": "Harborline Health Plan",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Hugo Dunmarrow",
+    "patient_dob": "1945-04-26",
+    "referring_npi": "1760080881",
+    "requested_service": "Upper eyelid blepharoplasty",
+    "diagnosis_codes": [
+     "H02.831"
+    ],
+    "insurance_id": "HBL972208416",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-017",
+   "layout": "J",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "First Bom Iast",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Una Zephyrdale",
+    "patient_dob": "1954-05-05",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "H93.13",
+     "R42"
+    ],
+    "requested_service": "Hearing evaluation",
+    "insurance_id": "NFY1951357",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer"
+   ],
+   "truth": {
+    "patient_name": "Una Zephyrdale",
+    "patient_dob": "1954-05-05",
+    "referring_npi": "1063721892",
+    "requested_service": "Hearing evaluation",
+    "diagnosis_codes": [
+     "H93.13",
+     "R42"
+    ],
+    "insurance_id": "NFY1951357",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-018",
+   "layout": "L",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": "Tidewell Care",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Willa Umberleigh",
+    "patient_dob": "2002-03-03",
+    "referring_npi": "1497281638",
+    "diagnosis_codes": [
+     "K21.9",
+     "N20.0"
+    ],
+    "requested_service": "CT scan of the abdomen",
+    "insurance_id": "TIDEWELLCARETW6176548965",
+    "payer": "Tidewell Care",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Willa Umberleigh",
+    "patient_dob": "2002-03-03",
+    "referring_npi": "1497281638",
+    "requested_service": "CT scan of the abdomen",
+    "diagnosis_codes": [
+     "K21.9",
+     "N20.0"
+    ],
+    "insurance_id": "TW6176548965",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-019",
+   "layout": "J",
+   "quality": "bad",
+   "rules": {
+    "patient_name": "Fest Hast",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Hugo Hazelfook",
+    "patient_dob": null,
+    "referring_npi": "1234567895",
+    "diagnosis_codes": null,
+    "requested_service": "MRI of the right knee",
+    "insurance_id": "PC-5142-5545",
+    "payer": null,
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "referring_npi",
+    "requested_service",
+    "insurance_id"
+   ],
+   "truth": {
+    "patient_name": "Hugo Hazelrook",
+    "patient_dob": null,
+    "referring_npi": "1336193416",
+    "requested_service": "MRI of the right knee",
+    "diagnosis_codes": null,
+    "insurance_id": "PC-3142-5343",
+    "payer": null,
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-020",
+   "layout": "D",
+   "quality": "bad",
+   "rules": {
+    "patient_name": "Finn Nightingstow",
+    "patient_dob": "1976-03-10",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "H25.14"
+    ],
+    "requested_service": "Cataract surgery evaluation",
+    "insurance_id": "1W6953013716",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Finn Nightingstow",
+    "patient_dob": "1976-03-10",
+    "referring_npi": "1891495594",
+    "diagnosis_codes": [
+     "H25.11"
+    ],
+    "requested_service": "Cataract surgery evaluation",
+    "insurance_id": "TW6953013716",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "insurance_id"
+   ],
+   "truth": {
+    "patient_name": "Finn Nightingstow",
+    "patient_dob": "1976-03-10",
+    "referring_npi": "1891495594",
+    "requested_service": "Cataract surgery evaluation",
+    "diagnosis_codes": [
+     "H25.11"
+    ],
+    "insurance_id": "TW6953013716",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-021",
+   "layout": "L",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": "Summit Vale Health",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Zeke Nettlewick",
+    "patient_dob": "1952-09-19",
+    "referring_npi": "1750524369",
+    "diagnosis_codes": [
+     "L40.9",
+     "L98.9"
+    ],
+    "requested_service": "Dermatology consultation",
+    "insurance_id": "SUMMITVALEHEALTH687720129-93",
+    "payer": "Summit Vale Health",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Zeke Nettlewick",
+    "patient_dob": "1952-09-19",
+    "referring_npi": "1750524369",
+    "requested_service": "Dermatology consultation",
+    "diagnosis_codes": [
+     "L98.9",
+     "L40.9"
+    ],
+    "insurance_id": "687720129-93",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-022",
+   "layout": "F",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": "1943-04-29",
+    "referring_npi": "4154493856",
+    "diagnosis_codes": [
+     "M4T.22"
+    ],
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": "Northfern Mutual",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": null,
+    "patient_dob": "1943-04-29",
+    "referring_npi": "1154493856",
+    "diagnosis_codes": [
+     "M47.22",
+     "M50.122"
+    ],
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": "Northfern Mutual",
+    "signature_present": false
+   },
+   "from_model": [
+    "referring_npi",
+    "diagnosis_codes"
+   ],
+   "truth": {
+    "patient_name": null,
+    "patient_dob": "1943-04-29",
+    "referring_npi": "1154493856",
+    "requested_service": null,
+    "diagnosis_codes": [
+     "M47.22",
+     "M50.122"
+    ],
+    "insurance_id": "NFF9937001",
+    "payer": "Northfern Mutual",
+    "signature_present": false
+   }
+  },
+  {
+   "packet_id": "heldout-023",
+   "layout": "A",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Gwen Drizzlecombe",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "K75.81"
+    ],
+    "requested_service": "Gastroenterology consultation",
+    "insurance_id": "447749483-81",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Gwen Drizzlecombe",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "K75.81"
+    ],
+    "requested_service": "Gastroenterology consultation",
+    "insurance_id": "447749483-81",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Gwen Drizzlecombe",
+    "patient_dob": null,
+    "referring_npi": null,
+    "requested_service": "Gastroenterology consultation",
+    "diagnosis_codes": [
+     "K75.81"
+    ],
+    "insurance_id": "447749483-81",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-024",
+   "layout": "A",
+   "quality": "clean",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": "1990-02-07",
+    "referring_npi": "1376695205",
+    "diagnosis_codes": [
+     "L98.9"
+    ],
+    "requested_service": "Dermatology consultation",
+    "insurance_id": "TW8155564174",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": null,
+    "patient_dob": "1990-02-07",
+    "referring_npi": "1376695205",
+    "diagnosis_codes": [
+     "L98.9"
+    ],
+    "requested_service": "Dermatology consultation",
+    "insurance_id": "TW8155564174",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": null,
+    "patient_dob": "1990-02-07",
+    "referring_npi": "1376695205",
+    "requested_service": "Dermatology consultation",
+    "diagnosis_codes": [
+     "L98.9"
+    ],
+    "insurance_id": "TW8155564174",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-025",
+   "layout": "E",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Ursa Saltwhistle",
+    "patient_dob": "1971-10-27",
+    "referring_npi": "1023194065",
+    "diagnosis_codes": null,
+    "requested_service": "Spinal neurostimulator implant",
+    "insurance_id": "DPT57067752",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Ursa Saltwhistle",
+    "patient_dob": "1971-10-27",
+    "referring_npi": "1023194065",
+    "diagnosis_codes": null,
+    "requested_service": "Spinal neurostimulator implant",
+    "insurance_id": "DPT57067752",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Ursa Saltwhistle",
+    "patient_dob": "1971-10-27",
+    "referring_npi": "1023194065",
+    "requested_service": "Spinal neurostimulator implant",
+    "diagnosis_codes": null,
+    "insurance_id": "DPT57067752",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-026",
+   "layout": "I",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Cleo Brindlecroft",
+    "patient_dob": "2026-11-21",
+    "referring_npi": "1265976823",
+    "diagnosis_codes": [
+     "L40.9"
+    ],
+    "requested_service": "Dermatology consultation",
+    "insurance_id": null,
+    "payer": "Tidewell Care",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Cleo Brindlecroft",
+    "patient_dob": null,
+    "referring_npi": "1265976823",
+    "requested_service": "Dermatology consultation",
+    "diagnosis_codes": [
+     "L40.9"
+    ],
+    "insurance_id": null,
+    "payer": "Tidewell Care",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-027",
+   "layout": "L",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": "Northfern Mutual",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": null,
+    "patient_dob": "1995-10-19",
+    "referring_npi": "1154493856",
+    "diagnosis_codes": [
+     "G89.29",
+     "M54.16"
+    ],
+    "requested_service": "Spinal neurostimulator implant",
+    "insurance_id": "NORTHERNMUTUALNFM3301126",
+    "payer": "Northfern Mutual",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": null,
+    "patient_dob": "1995-10-19",
+    "referring_npi": "1154493856",
+    "requested_service": "Spinal neurostimulator implant",
+    "diagnosis_codes": [
+     "G89.29",
+     "M54.16"
+    ],
+    "insurance_id": "NFM3301126",
+    "payer": "Northfern Mutual",
+    "signature_present": false
+   }
+  },
+  {
+   "packet_id": "heldout-028",
+   "layout": "D",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "Hattie Foxgloveson",
+    "patient_dob": "1976-07-10",
+    "referring_npi": "1336198416",
+    "diagnosis_codes": [
+     "E66.01",
+     "M79.3"
+    ],
+    "requested_service": "Panniculectomy consultation",
+    "insurance_id": "PC-3087-0716",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Hattie Foxgloveson",
+    "patient_dob": "1976-07-10",
+    "referring_npi": "1336198416",
+    "diagnosis_codes": [
+     "E66.01",
+     "M79.3"
+    ],
+    "requested_service": "Panniculectomy consultation",
+    "insurance_id": "PC-3087-0716",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   },
+   "from_model": [
+    "referring_npi"
+   ],
+   "truth": {
+    "patient_name": "Hattie Foxgloveson",
+    "patient_dob": "1976-07-10",
+    "referring_npi": "1336198416",
+    "requested_service": "Panniculectomy consultation",
+    "diagnosis_codes": [
+     "M79.3",
+     "E66.01"
+    ],
+    "insurance_id": "PC-3087-0716",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-029",
+   "layout": "G",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Saskia Ombershaw",
+    "patient_dob": "1993-06-20",
+    "referring_npi": "1063407222",
+    "diagnosis_codes": [
+     "G89.29",
+     "M54.50"
+    ],
+    "requested_service": "Lumbar facet joint injection",
+    "insurance_id": "TW3190325773",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Saskia Ombershaw",
+    "patient_dob": "1993-06-20",
+    "referring_npi": "1063407222",
+    "diagnosis_codes": [
+     "G89.29",
+     "M54.50"
+    ],
+    "requested_service": "Lumbar facet joint injection",
+    "insurance_id": "TW3190325773",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   },
+   "from_model": [
+    "referring_npi"
+   ],
+   "truth": {
+    "patient_name": "Saskia Ombershaw",
+    "patient_dob": "1993-06-20",
+    "referring_npi": "1063407222",
+    "requested_service": "Lumbar facet joint injection",
+    "diagnosis_codes": [
+     "G89.29",
+     "M54.50"
+    ],
+    "insurance_id": "TW3190325773",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-030",
+   "layout": "A",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Quinn Dunmarrow",
+    "patient_dob": "1938-01-15",
+    "referring_npi": "1093269904",
+    "diagnosis_codes": [
+     "R94.31"
+    ],
+    "requested_service": null,
+    "insurance_id": "KWF78378119",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Quinn Dunmarrow",
+    "patient_dob": "1938-01-15",
+    "referring_npi": "1093269904",
+    "diagnosis_codes": [
+     "R94.31"
+    ],
+    "requested_service": null,
+    "insurance_id": "KWF78378119",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Quinn Dunmarrow",
+    "patient_dob": "1938-01-15",
+    "referring_npi": "1093269904",
+    "requested_service": null,
+    "diagnosis_codes": [
+     "R94.31"
+    ],
+    "insurance_id": "KWF78378119",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-031",
+   "layout": "C",
+   "quality": "bad",
+   "rules": {
+    "patient_name": "Elka Zephyrdale",
+    "patient_dob": "1975-12-29",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "G43.7",
+     "I98.9"
+    ],
+    "requested_service": "Dermatology consultation",
+    "insurance_id": "NFU6470284",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Elka Zephyrdale",
+    "patient_dob": "1975-12-29",
+    "referring_npi": "1999999950",
+    "diagnosis_codes": [
+     "G43.7",
+     "L98.9"
+    ],
+    "requested_service": "Dermatology consultation",
+    "insurance_id": "NFU6470284",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   },
+   "from_model": [
+    "referring_npi",
+    "diagnosis_codes"
+   ],
+   "truth": {
+    "patient_name": "Elka Zephyrdale",
+    "patient_dob": "1975-12-29",
+    "referring_npi": "1999999950",
+    "requested_service": "Dermatology consultation",
+    "diagnosis_codes": [
+     "G43.7",
+     "L98.9"
+    ],
+    "insurance_id": "NFU6470284",
+    "payer": "Northfern Mutual",
+    "signature_present": false
+   }
+  },
+  {
+   "packet_id": "heldout-032",
+   "layout": "L",
+   "quality": "clean",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": "Northfern Mutual",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Gwen Mosswhittle",
+    "patient_dob": "2000-09-11",
+    "referring_npi": "1972789782",
+    "diagnosis_codes": [
+     "H93.13",
+     "R42"
+    ],
+    "requested_service": "Hearing evaluation",
+    "insurance_id": "NORTHERNMUTUALNFC3629277",
+    "payer": "Northfern Mutual",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Gwen Mosswhittle",
+    "patient_dob": "2000-09-11",
+    "referring_npi": "1972789782",
+    "requested_service": "Hearing evaluation",
+    "diagnosis_codes": [
+     "R42",
+     "H93.13"
+    ],
+    "insurance_id": "NFC3629277",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-033",
+   "layout": "E",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "Vera Gossamere",
+    "patient_dob": "1994-12-28",
+    "referring_npi": "1922078591",
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": "062314962-70",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Vera Gossamere",
+    "patient_dob": "1994-12-28",
+    "referring_npi": "1922078591",
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": "062314962-70",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Vera Gossamere",
+    "patient_dob": "1994-12-28",
+    "referring_npi": "1922078591",
+    "requested_service": null,
+    "diagnosis_codes": null,
+    "insurance_id": "062314962-70",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-034",
+   "layout": "H",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "Thea Feathergale",
+    "patient_dob": "2002-05-20",
+    "referring_npi": "1023194065",
+    "diagnosis_codes": [
+     "I87.2"
+    ],
+    "requested_service": null,
+    "insurance_id": "TW2915724160",
+    "payer": "Tidewell Care",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Thea Feathergale",
+    "patient_dob": "2002-05-20",
+    "referring_npi": "1023194065",
+    "diagnosis_codes": [
+     "I87.2"
+    ],
+    "requested_service": null,
+    "insurance_id": "TW2915724160",
+    "payer": "Tidewell Care",
+    "signature_present": false
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Thea Feathergale",
+    "patient_dob": "2002-05-20",
+    "referring_npi": "1023194065",
+    "requested_service": null,
+    "diagnosis_codes": [
+     "I87.2"
+    ],
+    "insurance_id": "TW2915724160",
+    "payer": "Tidewell Care",
+    "signature_present": false
+   }
+  },
+  {
+   "packet_id": "heldout-035",
+   "layout": "I",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Otto Eldermoth",
+    "patient_dob": "1993-01-21",
+    "referring_npi": "1700069994",
+    "diagnosis_codes": [
+     "I10"
+    ],
+    "requested_service": "Cardiology consultation",
+    "insurance_id": "PC-3156-6767",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Otto Eldermoth",
+    "patient_dob": "1993-01-21",
+    "referring_npi": "1700069994",
+    "requested_service": "Cardiology consultation",
+    "diagnosis_codes": [
+     "I10"
+    ],
+    "insurance_id": "PC-3156-6767",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-036",
+   "layout": "D",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "Dov Mockridge",
+    "patient_dob": "1941-08-11",
+    "referring_npi": "1922078291",
+    "diagnosis_codes": [
+     "M25.561",
+     "M54.50",
+     "M75.01"
+    ],
+    "requested_service": null,
+    "insurance_id": "TW5674093076",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Dov Mockridge",
+    "patient_dob": "1941-08-11",
+    "referring_npi": "1922078291",
+    "diagnosis_codes": [
+     "M25.561",
+     "M54.50",
+     "M75.01"
+    ],
+    "requested_service": null,
+    "insurance_id": "TW5674093076",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   },
+   "from_model": [
+    "referring_npi"
+   ],
+   "truth": {
+    "patient_name": "Dov Mockridge",
+    "patient_dob": "1941-08-11",
+    "referring_npi": "1922078291",
+    "requested_service": null,
+    "diagnosis_codes": [
+     "M75.01",
+     "M54.50",
+     "M25.561"
+    ],
+    "insurance_id": "TW5674093076",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-037",
+   "layout": "K",
+   "quality": "bad",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": null,
+    "patient_dob": "1962-05-19",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "N20.0"
+    ],
+    "requested_service": "CT scan of the abdomen",
+    "insurance_id": "HBL475693743",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_dob",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": null,
+    "patient_dob": "1962-05-19",
+    "referring_npi": "1972789782",
+    "requested_service": "CT scan of the abdomen",
+    "diagnosis_codes": [
+     "N20.0"
+    ],
+    "insurance_id": "HBL476603743",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-038",
+   "layout": "G",
+   "quality": "bad",
+   "rules": {
+    "patient_name": "Viggo Brambiewit",
+    "patient_dob": "1951-09-01",
+    "referring_npi": "1730166034",
+    "diagnosis_codes": [
+     "M17.19",
+     "R42"
+    ],
+    "requested_service": "Hearing valuation",
+    "insurance_id": null,
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Viggo Bramblewit",
+    "patient_dob": "1951-09-01",
+    "referring_npi": "1730166034",
+    "diagnosis_codes": [
+     "M17.19",
+     "R42"
+    ],
+    "requested_service": "Hearing valuation",
+    "insurance_id": "HBL466886744",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "diagnosis_codes",
+    "insurance_id"
+   ],
+   "truth": {
+    "patient_name": "Viggo Bramblewit",
+    "patient_dob": "1951-09-01",
+    "referring_npi": "1730166034",
+    "requested_service": "Hearing evaluation",
+    "diagnosis_codes": [
+     "M17.19",
+     "R42"
+    ],
+    "insurance_id": "HBL466886744",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-039",
+   "layout": "K",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Greta Nightingstow",
+    "patient_dob": "1967-05-30",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "M54.16"
+    ],
+    "requested_service": "Spinal neurostimulator implant",
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "diagnosis_codes",
+    "requested_service",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Greta Nightingstow",
+    "patient_dob": "1967-05-30",
+    "referring_npi": "1376695205",
+    "requested_service": "Spinal neurostimulator implant",
+    "diagnosis_codes": [
+     "G89.29",
+     "M54.16"
+    ],
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-040",
+   "layout": "A",
+   "quality": "bad",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": "1994-11-05",
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": "Pascal",
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Bram Pebblethorn",
+    "patient_dob": "1994-11-05",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "M54.50",
+     "M75.01"
+    ],
+    "requested_service": "Physical therapy evaluation",
+    "insurance_id": null,
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "diagnosis_codes",
+    "requested_service",
+    "payer"
+   ],
+   "truth": {
+    "patient_name": "Bram Pebblethorn",
+    "patient_dob": "1994-11-05",
+    "referring_npi": null,
+    "requested_service": "Physical therapy evaluation",
+    "diagnosis_codes": [
+     "M75.01",
+     "M54.50"
+    ],
+    "insurance_id": null,
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-041",
+   "layout": "G",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Una Drizzlecombe",
+    "patient_dob": "1974-06-17",
+    "referring_npi": "1982000600",
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": "PC-9505-9120",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Una Drizzlecombe",
+    "patient_dob": "1974-06-17",
+    "referring_npi": "1982000600",
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": "PC-9505-9120",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": false
+   },
+   "from_model": [
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Una Drizzlecombe",
+    "patient_dob": "1974-06-17",
+    "referring_npi": "1982000600",
+    "requested_service": null,
+    "diagnosis_codes": null,
+    "insurance_id": "PC-9505-9120",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": false
+   }
+  },
+  {
+   "packet_id": "heldout-042",
+   "layout": "K",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Viggo Saltwhistle",
+    "patient_dob": "1938-07-07",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "J34.2"
+    ],
+    "requested_service": "Rhinoplasty evaluation",
+    "insurance_id": "FJY88928407",
+    "payer": "Bluequarry Insurance",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Viggo Saltwhistle",
+    "patient_dob": "1938-07-07",
+    "referring_npi": "1629132402",
+    "requested_service": "Rhinoplasty evaluation",
+    "diagnosis_codes": [
+     "J34.2"
+    ],
+    "insurance_id": "FJY88928407",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-043",
+   "layout": "G",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Felix Mosswhittle",
+    "patient_dob": "1954-05-05",
+    "referring_npi": "1730166034",
+    "diagnosis_codes": [
+     "K21.9",
+     "K75.81",
+     "R13.10"
+    ],
+    "requested_service": "Gastroenterology consultation",
+    "insurance_id": "684171213-53",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Felix Mosswhittle",
+    "patient_dob": "1954-05-05",
+    "referring_npi": "1730166034",
+    "diagnosis_codes": [
+     "K21.9",
+     "K75.81",
+     "R13.10"
+    ],
+    "requested_service": "Gastroenterology consultation",
+    "insurance_id": "684171213-53",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Felix Mosswhittle",
+    "patient_dob": "1954-05-05",
+    "referring_npi": "1730166034",
+    "requested_service": "Gastroenterology consultation",
+    "diagnosis_codes": [
+     "R13.10",
+     "K21.9",
+     "K75.81"
+    ],
+    "insurance_id": "684171213-53",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-044",
+   "layout": "E",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "Kaia Cinderhollow",
+    "patient_dob": "1997-11-20",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "H02.831"
+    ],
+    "requested_service": "Upper eyelid blepharoplasty",
+    "insurance_id": "HBL799631521",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Kaia Cinderhollow",
+    "patient_dob": "1997-11-20",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "H02.831"
+    ],
+    "requested_service": "Upper eyelid blepharoplasty",
+    "insurance_id": "HBL799631521",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Kaia Cinderhollow",
+    "patient_dob": "1997-11-20",
+    "referring_npi": null,
+    "requested_service": "Upper eyelid blepharoplasty",
+    "diagnosis_codes": [
+     "H02.831"
+    ],
+    "insurance_id": "HBL799631521",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-045",
+   "layout": "I",
+   "quality": "clean",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Edda Dunmarrow",
+    "patient_dob": "1949-11-30",
+    "referring_npi": "1265976823",
+    "diagnosis_codes": [
+     "L40.9"
+    ],
+    "requested_service": "Dermatology consultation",
+    "insurance_id": "PNN70368409",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Edda Dunmarrow",
+    "patient_dob": "1949-11-30",
+    "referring_npi": "1265976823",
+    "requested_service": "Dermatology consultation",
+    "diagnosis_codes": [
+     "L40.9"
+    ],
+    "insurance_id": "PNN70368409",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-046",
+   "layout": "L",
+   "quality": "clean",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": "no Harborline Health Plan will send",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Petra Tumbledown",
+    "patient_dob": "1991-02-14",
+    "referring_npi": "1144631326",
+    "diagnosis_codes": [
+     "D64.9"
+    ],
+    "requested_service": "Hematology consultation",
+    "insurance_id": null,
+    "payer": "Harborline Health Plan",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Petra Tumbledown",
+    "patient_dob": "1991-02-14",
+    "referring_npi": "1144631326",
+    "requested_service": "Hematology consultation",
+    "diagnosis_codes": [
+     "D64.9"
+    ],
+    "insurance_id": null,
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-047",
+   "layout": "B",
+   "quality": "bad",
+   "rules": {
+    "patient_name": "Juno Yarrowgate",
+    "patient_dob": "1942-10-24",
+    "referring_npi": "1164158697",
+    "diagnosis_codes": [
+     "Z12.11"
+    ],
+    "requested_service": "Screening colonoscopy ee ee",
+    "insurance_id": "EBR85309098OE",
+    "payer": null,
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Juno Yarrowgate",
+    "patient_dob": "1942-10-24",
+    "referring_npi": "1164158697",
+    "diagnosis_codes": [
+     "Z12.11"
+    ],
+    "requested_service": "Screening colonoscopy",
+    "insurance_id": "EBR85309098",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_dob",
+    "requested_service",
+    "insurance_id",
+    "payer"
+   ],
+   "truth": {
+    "patient_name": "Juno Yarrowgate",
+    "patient_dob": "1942-10-24",
+    "referring_npi": "1164158697",
+    "requested_service": "Screening colonoscopy",
+    "diagnosis_codes": [
+     "Z12.11"
+    ],
+    "insurance_id": "EBR85309098",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-048",
+   "layout": "J",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "First Born Iast",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "First Born Iast",
+    "patient_dob": "1970-01-20",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "Z99.999"
+    ],
+    "requested_service": "Neurology consultation",
+    "insurance_id": "PC-5605-6047",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_dob",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer"
+   ],
+   "truth": {
+    "patient_name": "Quinn Brindlecroft",
+    "patient_dob": "1970-01-20",
+    "referring_npi": null,
+    "requested_service": "Neurology consultation",
+    "diagnosis_codes": [
+     "Z99.999"
+    ],
+    "insurance_id": "PC-5605-6047",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-049",
+   "layout": "J",
+   "quality": "bad",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": null,
+    "patient_dob": "1948-06-18",
+    "referring_npi": "1556195416",
+    "diagnosis_codes": [
+     "M25.561",
+     "M75.01"
+    ],
+    "requested_service": "Physical therapy evaluation",
+    "insurance_id": "TW0608100573",
+    "payer": "Tidewell Care",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer"
+   ],
+   "truth": {
+    "patient_name": null,
+    "patient_dob": "1948-06-18",
+    "referring_npi": "1336193416",
+    "requested_service": "Physical therapy evaluation",
+    "diagnosis_codes": [
+     "M25.561",
+     "M75.01"
+    ],
+    "insurance_id": "TW0608100373",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-050",
+   "layout": "C",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Leona Hollowbeck",
+    "patient_dob": "1970-12-14",
+    "referring_npi": "1487105912",
+    "diagnosis_codes": [
+     "Z12.11"
+    ],
+    "requested_service": null,
+    "insurance_id": "PC-7159-5797",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Leona Hollowbeck",
+    "patient_dob": "1970-12-14",
+    "referring_npi": "1487105912",
+    "diagnosis_codes": [
+     "Z12.11"
+    ],
+    "requested_service": null,
+    "insurance_id": "PC-7159-5797",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Leona Hollowbeck",
+    "patient_dob": "1970-12-14",
+    "referring_npi": "1487105912",
+    "requested_service": null,
+    "diagnosis_codes": [
+     "Z12.11"
+    ],
+    "insurance_id": "PC-7159-5797",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-051",
+   "layout": "I",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Willa Drizzlecombe",
+    "patient_dob": "2005-03-20",
+    "referring_npi": "1245667120",
+    "diagnosis_codes": null,
+    "requested_service": "Vein ablation of the left leg",
+    "insurance_id": "NFH0920465",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Willa Drizzlecombe",
+    "patient_dob": "2005-03-20",
+    "referring_npi": "1245667120",
+    "requested_service": "Vein ablation of the left leg",
+    "diagnosis_codes": [
+     "I83.812"
+    ],
+    "insurance_id": "NFH0920465",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-052",
+   "layout": "C",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Saskia Nettlewick",
+    "patient_dob": "1992-05-28",
+    "referring_npi": "1750304846",
+    "diagnosis_codes": [
+     "H02.831"
+    ],
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Saskia Nettlewick",
+    "patient_dob": "1992-05-28",
+    "referring_npi": "1750304846",
+    "diagnosis_codes": [
+     "H02.831"
+    ],
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Saskia Nettlewick",
+    "patient_dob": "1992-05-28",
+    "referring_npi": "1750304846",
+    "requested_service": null,
+    "diagnosis_codes": [
+     "H02.831"
+    ],
+    "insurance_id": null,
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-053",
+   "layout": "I",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Zora Mockridge",
+    "patient_dob": "2026-11-20",
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": "MRI of the right knee",
+    "insurance_id": "CFM94341837",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Zora Mockridge",
+    "patient_dob": null,
+    "referring_npi": null,
+    "requested_service": "MRI of the right knee",
+    "diagnosis_codes": null,
+    "insurance_id": "CFM94341837",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-054",
+   "layout": "J",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "First Born Iast",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "First Born Iast",
+    "patient_dob": "1974-08-20",
+    "referring_npi": "1922425891",
+    "diagnosis_codes": null,
+    "requested_service": "Dermatology consultation",
+    "insurance_id": "NFE7027495",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_dob",
+    "referring_npi",
+    "requested_service",
+    "insurance_id",
+    "payer"
+   ],
+   "truth": {
+    "patient_name": null,
+    "patient_dob": "1974-08-20",
+    "referring_npi": "1922425891",
+    "requested_service": "Dermatology consultation",
+    "diagnosis_codes": null,
+    "insurance_id": "NFE7027495",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-055",
+   "layout": "F",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Otto Saltuhistle",
+    "patient_dob": "1966-03-13",
+    "referring_npi": "1265976823",
+    "diagnosis_codes": null,
+    "requested_service": "Hearing evaluation",
+    "insurance_id": "TW4922193504",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Otto Saltwhistle",
+    "patient_dob": "1966-03-17",
+    "referring_npi": "1265976823",
+    "diagnosis_codes": null,
+    "requested_service": "Hearing evaluation",
+    "insurance_id": "TW4922193504",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "insurance_id"
+   ],
+   "truth": {
+    "patient_name": "Otto Saltwhistle",
+    "patient_dob": "1966-03-17",
+    "referring_npi": "1265976823",
+    "requested_service": "Hearing evaluation",
+    "diagnosis_codes": null,
+    "insurance_id": "TW4922193504",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-056",
+   "layout": "B",
+   "quality": "bad",
+   "rules": {
+    "patient_name": "Nell Thistlevane",
+    "patient_dob": "1940-02-28",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "G89.29",
+     "M54.50"
+    ],
+    "requested_service": null,
+    "insurance_id": "PC-3675-0395",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Nell Thistlevane",
+    "patient_dob": "1940-02-28",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "G89.29",
+     "M54.50"
+    ],
+    "requested_service": "Lumbar facet joint injection",
+    "insurance_id": "PC-5675-0595",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "requested_service",
+    "insurance_id"
+   ],
+   "truth": {
+    "patient_name": "Nell Thistlevane",
+    "patient_dob": "1940-02-28",
+    "referring_npi": "1033471412",
+    "requested_service": "Lumbar facet joint injection",
+    "diagnosis_codes": [
+     "G89.29",
+     "M54.50"
+    ],
+    "insurance_id": "PC-3675-0395",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-057",
+   "layout": "K",
+   "quality": "bad",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Remy Mosswhittle",
+    "patient_dob": "2001-07-25",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "G89.29",
+     "M54.16"
+    ],
+    "requested_service": "Spinal neurostimulator implant",
+    "insurance_id": "PC-3646-4790",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Remy Mosswhittle",
+    "patient_dob": "2001-07-25",
+    "referring_npi": "1477901833",
+    "requested_service": "Spinal neurostimulator implant",
+    "diagnosis_codes": [
+     "M54.16",
+     "G89.29"
+    ],
+    "insurance_id": "PC-3646-4790",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-058",
+   "layout": "H",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Kaia Applegarthen",
+    "patient_dob": "1951-08-18",
+    "referring_npi": "1235318353",
+    "diagnosis_codes": [
+     "E11.65"
+    ],
+    "requested_service": "Endocrinology consultation",
+    "insurance_id": "778501217-32",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Kaia Applegarthen",
+    "patient_dob": "1951-08-18",
+    "referring_npi": "1235318353",
+    "diagnosis_codes": [
+     "E11.65"
+    ],
+    "requested_service": "Endocrinology consultation",
+    "insurance_id": "778501217-32",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Kaia Applegarthen",
+    "patient_dob": "1951-08-18",
+    "referring_npi": "1235318353",
+    "requested_service": "Endocrinology consultation",
+    "diagnosis_codes": [
+     "E11.65"
+    ],
+    "insurance_id": "778501217-32",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-059",
+   "layout": "L",
+   "quality": "clean",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": "no Harborline Health Plan will send",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Quinn Lanternby",
+    "patient_dob": "1957-12-10",
+    "referring_npi": "1033737382",
+    "diagnosis_codes": [
+     "J45.20",
+     "J45.909"
+    ],
+    "requested_service": "Pulmonary function test",
+    "insurance_id": null,
+    "payer": "Harborline Health Plan",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Quinn Lanternby",
+    "patient_dob": "1957-12-10",
+    "referring_npi": "1033737382",
+    "requested_service": "Pulmonary function test",
+    "diagnosis_codes": [
+     "J45.909",
+     "J45.20"
+    ],
+    "insurance_id": null,
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-060",
+   "layout": "G",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "Remy Nettlewick",
+    "patient_dob": "1953-07-18",
+    "referring_npi": "1760080881",
+    "diagnosis_codes": [
+     "I48.91",
+     "R94.31"
+    ],
+    "requested_service": null,
+    "insurance_id": "HBL830380654",
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Remy Nettlewick",
+    "patient_dob": "1953-07-18",
+    "referring_npi": "1760080881",
+    "diagnosis_codes": [
+     "I48.91",
+     "R94.31"
+    ],
+    "requested_service": null,
+    "insurance_id": "HBL830380654",
+    "payer": null,
+    "signature_present": false
+   },
+   "from_model": [
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Remy Nettlewick",
+    "patient_dob": "1953-07-18",
+    "referring_npi": "1760080881",
+    "requested_service": null,
+    "diagnosis_codes": [
+     "I48.91",
+     "R94.31"
+    ],
+    "insurance_id": "HBL830380654",
+    "payer": null,
+    "signature_present": false
+   }
+  },
+  {
+   "packet_id": "heldout-061",
+   "layout": "J",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "First Born Cast",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Leona Juniperson",
+    "patient_dob": "1952-08-15",
+    "referring_npi": "1134182140",
+    "diagnosis_codes": [
+     "E03.9",
+     "E05.00",
+     "E11.9"
+    ],
+    "requested_service": "Endocrinology consultation",
+    "insurance_id": "992052900-69",
+    "payer": "Summit Vale Health",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer"
+   ],
+   "truth": {
+    "patient_name": "Leona Juniperson",
+    "patient_dob": "1952-08-15",
+    "referring_npi": "1134182140",
+    "requested_service": "Endocrinology consultation",
+    "diagnosis_codes": [
+     "E05.00",
+     "E03.9",
+     "E11.9"
+    ],
+    "insurance_id": "992052900-69",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-062",
+   "layout": "J",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "First Iast",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "First Iast",
+    "patient_dob": null,
+    "referring_npi": "1033140488",
+    "diagnosis_codes": [
+     "M54.5"
+    ],
+    "requested_service": "Pulmonary function test",
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": true
+   },
+   "from_model": [
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service"
+   ],
+   "truth": {
+    "patient_name": "Vera Larkspindle",
+    "patient_dob": null,
+    "referring_npi": "1033140488",
+    "requested_service": "Pulmonary function test",
+    "diagnosis_codes": [
+     "M54.5"
+    ],
+    "insurance_id": "935597768-92",
+    "payer": null,
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-063",
+   "layout": "C",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Basil Nightingstow",
+    "patient_dob": "2005-04-17",
+    "referring_npi": "1629132402",
+    "diagnosis_codes": [
+     "H25.11"
+    ],
+    "requested_service": "Cataract surgery evaluation",
+    "insurance_id": "NFN6746304",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Basil Nightingstow",
+    "patient_dob": "2005-04-17",
+    "referring_npi": "1629132402",
+    "diagnosis_codes": [
+     "H25.11"
+    ],
+    "requested_service": "Cataract surgery evaluation",
+    "insurance_id": "NFN6746304",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Basil Nightingstow",
+    "patient_dob": "2005-04-17",
+    "referring_npi": "1629132402",
+    "requested_service": "Cataract surgery evaluation",
+    "diagnosis_codes": [
+     "H25.11"
+    ],
+    "insurance_id": "NFN6746304",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-064",
+   "layout": "B",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "Hugo Quillmarsh",
+    "patient_dob": "1976-09-09",
+    "referring_npi": "1629132402",
+    "diagnosis_codes": [
+     "Z12.11"
+    ],
+    "requested_service": "Screening colonoscopy",
+    "insurance_id": "TW1288222072",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Hugo Quillmarsh",
+    "patient_dob": "1976-09-09",
+    "referring_npi": "1629132402",
+    "diagnosis_codes": [
+     "Z12.11"
+    ],
+    "requested_service": "Screening colonoscopy",
+    "insurance_id": "TW1288222072",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Hugo Quillmarsh",
+    "patient_dob": "1976-09-09",
+    "referring_npi": "1629132402",
+    "requested_service": "Screening colonoscopy",
+    "diagnosis_codes": [
+     "Z12.11"
+    ],
+    "insurance_id": "TW1288222072",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-065",
+   "layout": "I",
+   "quality": "clean",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Dov Foxgloveson",
+    "patient_dob": "2026-10-12",
+    "referring_npi": "1144631326",
+    "diagnosis_codes": [
+     "H93.13",
+     "R42"
+    ],
+    "requested_service": "Hearing evaluation",
+    "insurance_id": null,
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Dov Foxgloveson",
+    "patient_dob": null,
+    "referring_npi": "1144631326",
+    "requested_service": "Hearing evaluation",
+    "diagnosis_codes": [
+     "H93.13",
+     "R42"
+    ],
+    "insurance_id": null,
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-066",
+   "layout": "A",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Viggo Lanternby",
+    "patient_dob": "1969-08-19",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "M17.11"
+    ],
+    "requested_service": "Orthopedic surgery consultation",
+    "insurance_id": "WEP99000892",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Viggo Lanternby",
+    "patient_dob": "1969-08-19",
+    "referring_npi": "1972877017",
+    "diagnosis_codes": [
+     "M17.11"
+    ],
+    "requested_service": "Orthopedic surgery consultation",
+    "insurance_id": "WEP99000892",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_dob",
+    "referring_npi"
+   ],
+   "truth": {
+    "patient_name": "Viggo Lanternby",
+    "patient_dob": "1969-08-19",
+    "referring_npi": "1972877017",
+    "requested_service": "Orthopedic surgery consultation",
+    "diagnosis_codes": [
+     "M17.11"
+    ],
+    "insurance_id": "WEP99000892",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-067",
+   "layout": "I",
+   "quality": "clean",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Iris Yarrowgate",
+    "patient_dob": "1979-06-01",
+    "referring_npi": "1999999984",
+    "diagnosis_codes": [
+     "I10",
+     "R07.89"
+    ],
+    "requested_service": "Cardiology consultation",
+    "insurance_id": "XRB56253874",
+    "payer": "Bluequarry Insurance",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Iris Yarrowgate",
+    "patient_dob": "1979-06-01",
+    "referring_npi": "1999999984",
+    "requested_service": "Cardiology consultation",
+    "diagnosis_codes": [
+     "I10",
+     "R07.89"
+    ],
+    "insurance_id": "XRB56253874",
+    "payer": "Bluequarry Insurance",
+    "signature_present": false
+   }
+  },
+  {
+   "packet_id": "heldout-068",
+   "layout": "J",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "First Born Iast",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "First Born Iast",
+    "patient_dob": "1979-09-10",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "E11",
+     "G47.33"
+    ],
+    "requested_service": "Overnight sleep study",
+    "insurance_id": "TW4731889764",
+    "payer": "Tidewell Care",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_dob",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer"
+   ],
+   "truth": {
+    "patient_name": "Otto Nightingstow",
+    "patient_dob": "1979-09-10",
+    "referring_npi": "1063721892",
+    "requested_service": "Overnight sleep study",
+    "diagnosis_codes": [
+     "E11",
+     "G47.33"
+    ],
+    "insurance_id": "TW4731889764",
+    "payer": "Tidewell Care",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-069",
+   "layout": "K",
+   "quality": "clean",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": null,
+    "patient_dob": "1998-05-02",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "J34.2"
+    ],
+    "requested_service": "Rhinoplasty evaluation",
+    "insurance_id": "HBL412638877",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_dob",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": null,
+    "patient_dob": "1998-05-02",
+    "referring_npi": "1033140488",
+    "requested_service": "Rhinoplasty evaluation",
+    "diagnosis_codes": [
+     "J34.2"
+    ],
+    "insurance_id": "HBL412638877",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-070",
+   "layout": "H",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Hattie Glimmerton",
+    "patient_dob": "1984-07-03",
+    "referring_npi": "1710399977",
+    "diagnosis_codes": [
+     "G56.01",
+     "M17.11",
+     "M75.101"
+    ],
+    "requested_service": "Orthopedic surgery consultation",
+    "insurance_id": "HBL737272501",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Hattie Glimmerton",
+    "patient_dob": "1984-07-03",
+    "referring_npi": "1710399977",
+    "diagnosis_codes": [
+     "G56.01",
+     "M17.11",
+     "M75.101"
+    ],
+    "requested_service": "Orthopedic surgery consultation",
+    "insurance_id": "HBL737272501",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Hattie Glimmerton",
+    "patient_dob": "1984-07-03",
+    "referring_npi": "1710399977",
+    "requested_service": "Orthopedic surgery consultation",
+    "diagnosis_codes": [
+     "M17.11",
+     "G56.01",
+     "M75.101"
+    ],
+    "insurance_id": "HBL737272501",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-071",
+   "layout": "J",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "First Born Iast",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "First Born Iast",
+    "patient_dob": "1981-01-24",
+    "referring_npi": "1346803954",
+    "diagnosis_codes": [
+     "M48.02"
+    ],
+    "requested_service": "Cervical fusion consultation",
+    "insurance_id": "TW7915996490",
+    "payer": "Tidewell Care",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer"
+   ],
+   "truth": {
+    "patient_name": "Nell Eldermoth",
+    "patient_dob": "1981-01-24",
+    "referring_npi": "1346803954",
+    "requested_service": "Cervical fusion consultation",
+    "diagnosis_codes": [
+     "M48.02"
+    ],
+    "insurance_id": "TW7915996490",
+    "payer": "Tidewell Care",
+    "signature_present": false
+   }
+  },
+  {
+   "packet_id": "heldout-072",
+   "layout": "J",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "First Born Iast",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "First Born Iast",
+    "patient_dob": "2000-04-15",
+    "referring_npi": "1154493856",
+    "diagnosis_codes": [
+     "M25.561",
+     "M54.50"
+    ],
+    "requested_service": "Physical therapy evaluation",
+    "insurance_id": "PC-6913-9428",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer"
+   ],
+   "truth": {
+    "patient_name": "Gwen Lanternby",
+    "patient_dob": "2000-04-15",
+    "referring_npi": "1154493856",
+    "requested_service": "Physical therapy evaluation",
+    "diagnosis_codes": [
+     "M54.50",
+     "M25.561"
+    ],
+    "insurance_id": "PC-6913-9428",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-073",
+   "layout": "I",
+   "quality": "clean",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Jonas Velvetoak",
+    "patient_dob": "1963-10-03",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "I10"
+    ],
+    "requested_service": "Cardiology consultation",
+    "insurance_id": "TW2107462057",
+    "payer": null,
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Jonas Velvetoak",
+    "patient_dob": "1963-10-03",
+    "referring_npi": null,
+    "requested_service": "Cardiology consultation",
+    "diagnosis_codes": [
+     "I10"
+    ],
+    "insurance_id": "TW2107462057",
+    "payer": null,
+    "signature_present": false
+   }
+  },
+  {
+   "packet_id": "heldout-074",
+   "layout": "I",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": null,
+    "patient_dob": "1985-12-15",
+    "referring_npi": "1023194065",
+    "diagnosis_codes": [
+     "M47.22",
+     "M48.02",
+     "M50.122"
+    ],
+    "requested_service": "Cervical fusion consultation",
+    "insurance_id": "BJB61913465",
+    "payer": "Bluequarry Insurance",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": null,
+    "patient_dob": "1985-12-15",
+    "referring_npi": "1023194065",
+    "requested_service": "Cervical fusion consultation",
+    "diagnosis_codes": [
+     "M48.02",
+     "M47.22",
+     "M50.122"
+    ],
+    "insurance_id": "BJB61913465",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-075",
+   "layout": "H",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Bram Tumbledown",
+    "patient_dob": "2002-10-14",
+    "referring_npi": "1700069994",
+    "diagnosis_codes": [
+     "E66.01",
+     "G47.33",
+     "I10"
+    ],
+    "requested_service": null,
+    "insurance_id": "977542597-94",
+    "payer": "Summit Vale Health",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Bram Tumbledown",
+    "patient_dob": "2002-10-14",
+    "referring_npi": "1700069994",
+    "diagnosis_codes": [
+     "E66.01",
+     "G47.33",
+     "I10"
+    ],
+    "requested_service": null,
+    "insurance_id": "977542597-94",
+    "payer": "Summit Vale Health",
+    "signature_present": false
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Bram Tumbledown",
+    "patient_dob": "2002-10-14",
+    "referring_npi": "1700069994",
+    "requested_service": null,
+    "diagnosis_codes": [
+     "E66.01",
+     "I10",
+     "G47.33"
+    ],
+    "insurance_id": "977542597-94",
+    "payer": "Summit Vale Health",
+    "signature_present": false
+   }
+  },
+  {
+   "packet_id": "heldout-076",
+   "layout": "B",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Gwen Vexwater",
+    "patient_dob": "1996-11-12",
+    "referring_npi": "1629132402",
+    "diagnosis_codes": [
+     "I10",
+     "I48.91"
+    ],
+    "requested_service": "Cardiology consultation",
+    "insurance_id": "JYK52612059",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Gwen Vexwater",
+    "patient_dob": "1996-11-12",
+    "referring_npi": "1629132402",
+    "diagnosis_codes": [
+     "I10",
+     "I48.91"
+    ],
+    "requested_service": "Cardiology consultation",
+    "insurance_id": "JYK52612059",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Gwen Vexwater",
+    "patient_dob": "1996-11-12",
+    "referring_npi": "1629132402",
+    "requested_service": "Cardiology consultation",
+    "diagnosis_codes": [
+     "I10",
+     "I48.91"
+    ],
+    "insurance_id": "JYK52612059",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-077",
+   "layout": "K",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Felix Oakenfable",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "G89.29",
+     "M47.816",
+     "M54.50"
+    ],
+    "requested_service": "Lumbar facet joint injection",
+    "insurance_id": "NFP0267485",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Felix Oakenfable",
+    "patient_dob": null,
+    "referring_npi": "1700069994",
+    "requested_service": "Lumbar facet joint injection",
+    "diagnosis_codes": [
+     "G89.29",
+     "M47.816",
+     "M54.50"
+    ],
+    "insurance_id": "NFP0267485",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-078",
+   "layout": "D",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "Nell Saltwhistle",
+    "patient_dob": "1943-11-01",
+    "referring_npi": "1760080881",
+    "diagnosis_codes": [
+     "M17.19"
+    ],
+    "requested_service": "Gastroenterology consultation",
+    "insurance_id": "HBL317284953",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Nell Saltwhistle",
+    "patient_dob": "1943-11-01",
+    "referring_npi": "1760080881",
+    "diagnosis_codes": [
+     "M17.19"
+    ],
+    "requested_service": "Gastroenterology consultation",
+    "insurance_id": "HBL317284953",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   },
+   "from_model": [
+    "diagnosis_codes"
+   ],
+   "truth": {
+    "patient_name": "Nell Saltwhistle",
+    "patient_dob": "1943-11-01",
+    "referring_npi": "1760080881",
+    "requested_service": "Gastroenterology consultation",
+    "diagnosis_codes": [
+     "M17.19"
+    ],
+    "insurance_id": "HBL317284953",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-079",
+   "layout": "B",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Dario Eldermoth",
+    "patient_dob": "1971-08-17",
+    "referring_npi": "1346803954",
+    "diagnosis_codes": [
+     "Z12.11"
+    ],
+    "requested_service": "Screening colonoscopy",
+    "insurance_id": null,
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Dario Eldermoth",
+    "patient_dob": "1971-08-17",
+    "referring_npi": "1346803954",
+    "diagnosis_codes": [
+     "Z12.11"
+    ],
+    "requested_service": "Screening colonoscopy",
+    "insurance_id": null,
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Dario Eldermoth",
+    "patient_dob": "1971-08-17",
+    "referring_npi": "1346803954",
+    "requested_service": "Screening colonoscopy",
+    "diagnosis_codes": [
+     "Z12.11"
+    ],
+    "insurance_id": null,
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-080",
+   "layout": "K",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Jonas Fauxley",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "M25.561",
+     "M54.50",
+     "M75.01"
+    ],
+    "requested_service": "Physical therapy evaluation",
+    "insurance_id": "CCD64089921",
+    "payer": "Bluequarry Insurance",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Jonas Fauxley",
+    "patient_dob": "1991-07-14",
+    "referring_npi": null,
+    "requested_service": "Physical therapy evaluation",
+    "diagnosis_codes": [
+     "M54.50",
+     "M25.561",
+     "M75.01"
+    ],
+    "insurance_id": "CCD64089921",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-081",
+   "layout": "H",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "Ursa Bramblewit",
+    "patient_dob": "1937-04-11",
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": "Orthopedic surgery consultation",
+    "insurance_id": "PC-6165-4628",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Ursa Bramblewit",
+    "patient_dob": "1937-04-11",
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": "Orthopedic surgery consultation",
+    "insurance_id": "PC-6165-4628",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Ursa Bramblewit",
+    "patient_dob": "1937-04-11",
+    "referring_npi": null,
+    "requested_service": "Orthopedic surgery consultation",
+    "diagnosis_codes": null,
+    "insurance_id": "PC-6165-4628",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-082",
+   "layout": "A",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "Yusuf Vexwater",
+    "patient_dob": "1962-02-11",
+    "referring_npi": "1972789782",
+    "diagnosis_codes": [
+     "D64.9"
+    ],
+    "requested_service": "Hematology consultation",
+    "insurance_id": "HBL313042623",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Yusuf Vexwater",
+    "patient_dob": "1962-02-11",
+    "referring_npi": "1972789782",
+    "diagnosis_codes": [
+     "D64.9"
+    ],
+    "requested_service": "Hematology consultation",
+    "insurance_id": "HBL313042623",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Yusuf Vexwater",
+    "patient_dob": "1962-02-11",
+    "referring_npi": "1972789782",
+    "requested_service": "Hematology consultation",
+    "diagnosis_codes": [
+     "D64.9"
+    ],
+    "insurance_id": "HBL313042623",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-083",
+   "layout": "K",
+   "quality": "clean",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Dov Hazelbrook",
+    "patient_dob": "1973-08-04",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "R07.89"
+    ],
+    "requested_service": "Cardiology consultation",
+    "insurance_id": "ENB86744659",
+    "payer": "Bluequarry Insurance",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Dov Hazelrook",
+    "patient_dob": "1973-08-04",
+    "referring_npi": "1487105912",
+    "requested_service": "Cardiology consultation",
+    "diagnosis_codes": [
+     "I20.9",
+     "I48.91",
+     "R07.89"
+    ],
+    "insurance_id": "ENB86744659",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-084",
+   "layout": "K",
+   "quality": "clean",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Edda Quillmarsh",
+    "patient_dob": "1942-03-01",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "M47.22",
+     "M48.02"
+    ],
+    "requested_service": "Cervical fusion consultation",
+    "insurance_id": "HBL273036077",
+    "payer": "Harborline Health Plan",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Edda Quillmarsh",
+    "patient_dob": "1942-03-01",
+    "referring_npi": "1063407922",
+    "requested_service": "Cervical fusion consultation",
+    "diagnosis_codes": [
+     "M48.02",
+     "M47.22"
+    ],
+    "insurance_id": "HBL273036077",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-085",
+   "layout": "C",
+   "quality": "bad",
+   "rules": {
+    "patient_name": "Mina Hazelrook",
+    "patient_dob": "1997-02-12",
+    "referring_npi": "1326138314",
+    "diagnosis_codes": [
+     "M25.56",
+     "M54.50"
+    ],
+    "requested_service": "Physical therapy evaluation",
+    "insurance_id": "474474582",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Mina Hazelrook",
+    "patient_dob": "1997-02-12",
+    "referring_npi": "1326138314",
+    "diagnosis_codes": [
+     "M25.561",
+     "M54.50"
+    ],
+    "requested_service": "Physical therapy evaluation",
+    "insurance_id": "474474582",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   },
+   "from_model": [
+    "diagnosis_codes",
+    "requested_service"
+   ],
+   "truth": {
+    "patient_name": "Mina Hazelrook",
+    "patient_dob": "1997-02-12",
+    "referring_npi": "1326138314",
+    "requested_service": "Physical therapy evaluation",
+    "diagnosis_codes": [
+     "M25.561",
+     "M54.50"
+    ],
+    "insurance_id": "474474582-02",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-086",
+   "layout": "E",
+   "quality": "bad",
+   "rules": {
+    "patient_name": "Gwen Drizzlecombe",
+    "patient_dob": null,
+    "referring_npi": "1999999984",
+    "diagnosis_codes": null,
+    "requested_service": "Rhinoplasty evaluation",
+    "insurance_id": "PC5784-8984",
+    "payer": null,
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Gwen Drizzlecombe",
+    "patient_dob": "1937-06-10",
+    "referring_npi": "1999999984",
+    "diagnosis_codes": [
+     "J34.2"
+    ],
+    "requested_service": "Rhinoplasty evaluation",
+    "insurance_id": "PC-5784-8984",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_dob",
+    "diagnosis_codes",
+    "insurance_id",
+    "payer"
+   ],
+   "truth": {
+    "patient_name": "Gwen Drizzlecombe",
+    "patient_dob": "1937-06-10",
+    "referring_npi": "1999999984",
+    "requested_service": "Rhinoplasty evaluation",
+    "diagnosis_codes": [
+     "J34.2"
+    ],
+    "insurance_id": "PC-5784-8984",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-087",
+   "layout": "E",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "Cleo Inkwhistle",
+    "patient_dob": "1968-11-25",
+    "referring_npi": "1033737382",
+    "diagnosis_codes": [
+     "G89.29",
+     "M54.16",
+     "M54.50"
+    ],
+    "requested_service": "MRI of the lumbar spine",
+    "insurance_id": "NFA9049973",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Cleo Inkwhistle",
+    "patient_dob": "1968-11-25",
+    "referring_npi": "1033737382",
+    "diagnosis_codes": [
+     "G89.29",
+     "M54.16",
+     "M54.50"
+    ],
+    "requested_service": "MRI of the lumbar spine",
+    "insurance_id": "NFA9049973",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Cleo Inkwhistle",
+    "patient_dob": "1968-11-25",
+    "referring_npi": "1033737382",
+    "requested_service": "MRI of the lumbar spine",
+    "diagnosis_codes": [
+     "M54.50",
+     "M54.16",
+     "G89.29"
+    ],
+    "insurance_id": "NFA9049973",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-088",
+   "layout": "F",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "Ivo Tumbledown",
+    "patient_dob": null,
+    "referring_npi": "1235318353",
+    "diagnosis_codes": [
+     "Z99.999"
+    ],
+    "requested_service": "Cardiology consultation",
+    "insurance_id": "PC-0308-9319",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Ivo Tumbledown",
+    "patient_dob": null,
+    "referring_npi": "1235318353",
+    "diagnosis_codes": [
+     "Z99.999"
+    ],
+    "requested_service": "Cardiology consultation",
+    "insurance_id": "PC-0308-9319",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "diagnosis_codes",
+    "insurance_id"
+   ],
+   "truth": {
+    "patient_name": "Ivo Tumbledown",
+    "patient_dob": "1977-02-27",
+    "referring_npi": "1235318353",
+    "requested_service": "Cardiology consultation",
+    "diagnosis_codes": [
+     "Z99.999"
+    ],
+    "insurance_id": "PC-0308-9319",
+    "payer": "Pinecrest Family Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-089",
+   "layout": "I",
+   "quality": "clean",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Greta Rushmallow",
+    "patient_dob": "2004-09-24",
+    "referring_npi": "1730166034",
+    "diagnosis_codes": [
+     "H25.11"
+    ],
+    "requested_service": "Cataract surgery evaluation",
+    "insurance_id": "NFC0537995",
+    "payer": "Northfern Mutual",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Greta Rushmallow",
+    "patient_dob": "2004-09-24",
+    "referring_npi": "1730166034",
+    "requested_service": "Cataract surgery evaluation",
+    "diagnosis_codes": [
+     "H25.11"
+    ],
+    "insurance_id": "NFC0537995",
+    "payer": "Northfern Mutual",
+    "signature_present": false
+   }
+  },
+  {
+   "packet_id": "heldout-090",
+   "layout": "F",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Leona Lanternby",
+    "patient_dob": "2000-08-28",
+    "referring_npi": "1023194065",
+    "diagnosis_codes": [
+     "H93.13",
+     "R42"
+    ],
+    "requested_service": "Ring ev ion",
+    "insurance_id": "TW9433738T95",
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Leona Lanternby",
+    "patient_dob": "2000-08-28",
+    "referring_npi": "1023194065",
+    "diagnosis_codes": [
+     "H93.13",
+     "R42"
+    ],
+    "requested_service": "Ring ev ion",
+    "insurance_id": "TW9433738795",
+    "payer": "FAMILY HEALTH OF LAFAYETTE COUNTY ARGYLE",
+    "signature_present": false
+   },
+   "from_model": [
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Leona Lanternby",
+    "patient_dob": "2000-08-28",
+    "referring_npi": "1023194065",
+    "requested_service": "Hearing evaluation",
+    "diagnosis_codes": [
+     "H93.13",
+     "R42"
+    ],
+    "insurance_id": "TW9433738795",
+    "payer": null,
+    "signature_present": false
+   }
+  },
+  {
+   "packet_id": "heldout-091",
+   "layout": "I",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Yusuf Mosswhittle",
+    "patient_dob": "1984-10-11",
+    "referring_npi": "1999999950",
+    "diagnosis_codes": [
+     "G89.29",
+     "M47.816"
+    ],
+    "requested_service": "Lumbar facet joint injection",
+    "insurance_id": "536702831-64",
+    "payer": "Summit Vale Health",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Yusuf Mosswhittle",
+    "patient_dob": "1984-10-11",
+    "referring_npi": "1999999950",
+    "requested_service": "Lumbar facet joint injection",
+    "diagnosis_codes": [
+     "M47.816",
+     "G89.29"
+    ],
+    "insurance_id": "536702831-64",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-092",
+   "layout": "E",
+   "quality": "clean",
+   "rules": {
+    "patient_name": "Bram Zephyrdale",
+    "patient_dob": "1965-09-06",
+    "referring_npi": "1265976823",
+    "diagnosis_codes": [
+     "G56.01",
+     "M17.11",
+     "M75.101"
+    ],
+    "requested_service": "Orthopedic surgery consultation",
+    "insurance_id": "NFW0386695",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Bram Zephyrdale",
+    "patient_dob": "1965-09-06",
+    "referring_npi": "1265976823",
+    "diagnosis_codes": [
+     "G56.01",
+     "M17.11",
+     "M75.101"
+    ],
+    "requested_service": "Orthopedic surgery consultation",
+    "insurance_id": "NFW0386695",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Bram Zephyrdale",
+    "patient_dob": "1965-09-06",
+    "referring_npi": "1265976823",
+    "requested_service": "Orthopedic surgery consultation",
+    "diagnosis_codes": [
+     "G56.01",
+     "M17.11",
+     "M75.101"
+    ],
+    "insurance_id": "NFW0386695",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-093",
+   "layout": "G",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Remy Placeholt",
+    "patient_dob": "1963-05-06",
+    "referring_npi": "1093093465",
+    "diagnosis_codes": [
+     "Z12.11"
+    ],
+    "requested_service": "Screening colonoscopy",
+    "insurance_id": "EAW87958393",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Remy Placeholt",
+    "patient_dob": "1963-05-06",
+    "referring_npi": "1093093465",
+    "diagnosis_codes": [
+     "Z12.11"
+    ],
+    "requested_service": "Screening colonoscopy",
+    "insurance_id": "EAW87958393",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_name",
+    "referring_npi"
+   ],
+   "truth": {
+    "patient_name": "Remy Placeholt",
+    "patient_dob": "1963-05-06",
+    "referring_npi": "1093093465",
+    "requested_service": "Screening colonoscopy",
+    "diagnosis_codes": [
+     "Z12.11"
+    ],
+    "insurance_id": "EAW87958393",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-094",
+   "layout": "A",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": "1144631326",
+    "diagnosis_codes": [
+     "S34.2"
+    ],
+    "requested_service": "Rhinoplasty evaluation",
+    "insurance_id": null,
+    "payer": "Member",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": "1144631326",
+    "diagnosis_codes": [
+     "J34.2"
+    ],
+    "requested_service": "Rhinoplasty evaluation",
+    "insurance_id": "TW7594762128",
+    "payer": "Tidewell Care",
+    "signature_present": false
+   },
+   "from_model": [
+    "diagnosis_codes",
+    "insurance_id",
+    "payer"
+   ],
+   "truth": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": "1144631326",
+    "requested_service": "Rhinoplasty evaluation",
+    "diagnosis_codes": [
+     "J34.2"
+    ],
+    "insurance_id": "TW7594762128",
+    "payer": "Tidewell Care",
+    "signature_present": false
+   }
+  },
+  {
+   "packet_id": "heldout-095",
+   "layout": "K",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Opal Glimmerton",
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "M54.16"
+    ],
+    "requested_service": "Spinal neurostimulator implant",
+    "insurance_id": "638311452-34",
+    "payer": "Summit Vale Health",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Opal Glimmerton",
+    "patient_dob": "1997-10-15",
+    "referring_npi": "1730166034",
+    "requested_service": "Spinal neurostimulator implant",
+    "diagnosis_codes": [
+     "G89.29",
+     "M54.16"
+    ],
+    "insurance_id": "638311452-34",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-096",
+   "layout": "D",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Xenia Applegarthen",
+    "patient_dob": "2002-04-30",
+    "referring_npi": "1326138314",
+    "diagnosis_codes": [
+     "H02.831"
+    ],
+    "requested_service": "Upper eyelid blepharoplasty",
+    "insurance_id": "HBL367704935",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Xenia Applegarthen",
+    "patient_dob": "2002-04-30",
+    "referring_npi": "1326138314",
+    "diagnosis_codes": [
+     "H02.831"
+    ],
+    "requested_service": "Upper eyelid blepharoplasty",
+    "insurance_id": "HBL367704935",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   },
+   "from_model": [],
+   "truth": {
+    "patient_name": "Xenia Applegarthen",
+    "patient_dob": "2002-04-30",
+    "referring_npi": "1326138314",
+    "requested_service": "Upper eyelid blepharoplasty",
+    "diagnosis_codes": [
+     "H02.831"
+    ],
+    "insurance_id": "HBL367704935",
+    "payer": "Harborline Health Plan",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-097",
+   "layout": "F",
+   "quality": "fax",
+   "rules": {
+    "patient_name": "Hugo Ni",
+    "patient_dob": "1911-06-13",
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "R02"
+    ],
+    "requested_service": "Echocardiogram",
+    "insurance_id": "NFE1896669",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   },
+   "full": {
+    "patient_name": "Hugo Ni",
+    "patient_dob": "1991-06-13",
+    "referring_npi": "1023194065",
+    "diagnosis_codes": [
+     "R02"
+    ],
+    "requested_service": "Echocardiogram",
+    "insurance_id": "NFE1896669",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   },
+   "from_model": [
+    "patient_dob",
+    "referring_npi"
+   ],
+   "truth": {
+    "patient_name": "Hugo Juniperson",
+    "patient_dob": "1991-06-13",
+    "referring_npi": "1023194065",
+    "requested_service": "Echocardiogram",
+    "diagnosis_codes": [
+     "R07.9"
+    ],
+    "insurance_id": "NFE1896669",
+    "payer": "Northfern Mutual",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-098",
+   "layout": "L",
+   "quality": "bad",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": "Summit Vale Health",
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Viggo Mockridge",
+    "patient_dob": "1950-02-27",
+    "referring_npi": "1033471412",
+    "diagnosis_codes": [
+     "K75.81"
+    ],
+    "requested_service": "Gastroenterology consultation",
+    "insurance_id": "SUMMITVALEHEALTH800259104-97",
+    "payer": "Summit Vale Health",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Viggo Mockridge",
+    "patient_dob": "1950-02-27",
+    "referring_npi": "1033471412",
+    "requested_service": "Gastroenterology consultation",
+    "diagnosis_codes": [
+     "K75.81"
+    ],
+    "insurance_id": "800259104-97",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-099",
+   "layout": "K",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": [
+     "J34.2"
+    ],
+    "requested_service": "Rhinoplasty evaluation",
+    "insurance_id": "451915502-54",
+    "payer": "Summit Vale Health",
+    "signature_present": false
+   },
+   "from_model": [
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": "1629132402",
+    "requested_service": "Rhinoplasty evaluation",
+    "diagnosis_codes": [
+     "J34.2"
+    ],
+    "insurance_id": "451915502-54",
+    "payer": "Summit Vale Health",
+    "signature_present": true
+   }
+  },
+  {
+   "packet_id": "heldout-100",
+   "layout": "I",
+   "quality": "fax",
+   "rules": {
+    "patient_name": null,
+    "patient_dob": null,
+    "referring_npi": null,
+    "diagnosis_codes": null,
+    "requested_service": null,
+    "insurance_id": null,
+    "payer": null,
+    "signature_present": false
+   },
+   "full": {
+    "patient_name": "Gwen Wickerstrand",
+    "patient_dob": "2004-12-21",
+    "referring_npi": "1265976823",
+    "diagnosis_codes": [
+     "J34.2"
+    ],
+    "requested_service": "Rhinoplasty evaluation",
+    "insurance_id": "KTX36784316",
+    "payer": "Bluequarry Insurance",
+    "signature_present": false
+   },
+   "from_model": [
+    "patient_name",
+    "patient_dob",
+    "referring_npi",
+    "diagnosis_codes",
+    "requested_service",
+    "insurance_id",
+    "payer",
+    "signature_present"
+   ],
+   "truth": {
+    "patient_name": "Gwen Wickerstrand",
+    "patient_dob": "2004-12-21",
+    "referring_npi": "1265976823",
+    "requested_service": "Rhinoplasty evaluation",
+    "diagnosis_codes": [
+     "J34.2"
+    ],
+    "insurance_id": "KTX36784316",
+    "payer": "Bluequarry Insurance",
+    "signature_present": true
+   }
+  }
+ ]
+}

@@ -95,10 +95,25 @@ decides, and nothing is ever sent.
 **Main limit:** the same author writes the test packets and the reader, so scores will probably be better than on
 real faxes. Four of the twelve layouts are kept out of development to reduce this. They do not remove it.
 
+**Result: the fuller reader lost, so it is not the default.** Scored once on 100 held-out packets
+([details](docs/decisions.md)):
+
+| | Rules only (the default) | Rules plus a vision model |
+|---|---|---|
+| Fields read correctly | 50.6% | **88.1%** |
+| ... on form layouts seen in development | 88.0% | 96.5% |
+| ... on form layouts never seen before | 13.3% | 79.8% |
+| Missing items found (recall) | **96.4%** | 91.6% |
+| Reported missing and really missing (precision) | 18.3% | 58.0% |
+
+The rule, written before building, was to switch only if accuracy rose **and** no more missing items slipped through. The
+vision model made up a few values for blank fields, so it fails the second half. The default is weak on unfamiliar
+forms: there, a person has to type most fields in.
+
 | What | Where |
 |---|---|
 | 300 invented packets (200 development, 100 held out) | `data/referrals/packets/` |
-| Reading: OCR and rules, plus a free vision model on your own computer for what the rules leave open | `src/referrals/reader.py` |
+| Reading: OCR and rules by default; a free vision model on your own computer is built but off | `src/referrals/reader.py` |
 | Checks: NPI against the public registry, codes against the CMS list, missing items | `src/referrals/checks.py` |
 | Prior authorization: "likely" from a small table, never "required" | `data/referrals/prior_auth_rules.csv` |
 | X12 270 eligibility request for complete referrals: test format only, no code sends it | `src/referrals/x12_270.py` |
@@ -119,7 +134,7 @@ export REFERRALS_KEY=$(python -m src.referrals.store newkey)     # keep it: reco
 streamlit run dashboard/referrals.py           # the review page; it has no upload, only the invented packets
 ```
 
-The vision model is optional ([setup](docs/decisions.md)). Without it, pages are read with rules only.
+The vision model is needed only to repeat the development measurement ([setup](docs/decisions.md)).
 
 ---
 
