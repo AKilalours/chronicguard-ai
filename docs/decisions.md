@@ -210,3 +210,22 @@ Two real systems would disagree far more.
 **What repeats.** With the settings above, two 20-patient runs started in different time zones gave identical patients,
 encounters, claims and coverage periods. Claim lines had the same count and amounts, but some got other IDs and payment
 methods. That is in Synthea, not in our loader.
+
+## 7. dbt models for patient, encounter, claim and referral (written 2026-12-19, before the models)
+
+**Example.** One visit has a $165 visit charge and $1,241 of tests. FHIR gives that visit's claim a total of $1,406. The
+claims CSV lists $165 for the same claim. Someone adding up claims must not get a different answer by picking the wrong one.
+
+**Choices**
+- **Charged amount is the sum of the claim's own charge lines**, not FHIR's `Claim.total`. For all 22,606 visit claims the
+  FHIR total is the whole visit's cost, and for 10,922 of them it is more than the claim's lines. Adding FHIR totals gives
+  $73.0 million; the lines give $52.7 million. The FHIR figure is kept on the encounter as `visit_total_cost`.
+- **Nothing is dropped silently.** Marts use left joins, so a claim with an unknown patient stays and fails a test. A
+  separate test compares row counts between staging and marts.
+- **"Today" is a setting** (`as_of`, default 2026-12-01, the last day of the data), so results do not change with the clock.
+- **Referral patients are matched only by the ID the feed gives**, never by a similar name. Packet referrals stay
+  "no EHR match".
+- **A value that cannot be read as a date or number stops the build.** It is not turned into an empty cell.
+
+**Pass rule.** Every dbt test passes on clean data, and every dbt test is shown to fail on a bad row planted for it. A test
+never seen to fail is not counted as a test.
