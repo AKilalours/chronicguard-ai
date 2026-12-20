@@ -76,3 +76,19 @@ def test_wording(doc):
     text = (ROOT / "docs" / f"{doc}.md").read_text()
     assert "\u2014" not in text and re.search(r"invented", text)
     assert not re.search(r"HIPAA[- ]compliant|hours saved|minutes saved|% faster", text)
+
+
+def test_the_data_platform_section_is_the_reports():
+    text = (ROOT / "README.md").read_text().split("### Data platform", 1)[1].split("\n### ", 1)[0]
+    gov, first, inc = report("snowflake_governance"), report("snowflake_governance_first_run"), report("snowflake_incremental")
+    for kind, row in (("unmasked value", "Unmasked values"), ("row of another clinic", "Rows of another clinic"), ("other role", "Switches")):
+        line = next(x for x in text.splitlines() if x.startswith(f"| {row}"))
+        for team in ("analyst", "ops"):
+            assert gov["got_through"][team][kind] == 0 and f"**0** of {gov['tries'][team][kind]}" in line
+        if kind != "other role":
+            assert f"{gov['got_through']['admin'][kind]} of {gov['tries']['admin'][kind]}" in line
+    assert all(gov["passed"].values()) and not all(first["passed"].values())
+    assert f"on {gov['attached']['sensitive_columns']} view columns" in text and gov["attached"]["complete"]
+    assert f"{inc['steps_good']} of {inc['steps']} steps" in text and f"{inc['repeated_deliveries']} repeated deliveries added 0 rows" in text
+    assert all(inc["passed"].values()) and f"{report('dbt_tests')['tests']} dbt tests" in text
+    assert "30-day" in text and "DuckDB is the default and always works" in text

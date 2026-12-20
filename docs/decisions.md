@@ -747,7 +747,8 @@ Task that fails halfway, and one run started by the schedule instead of by hand.
 - **12 repeated deliveries,** two of them old files after corrections, added 0 rows and 0 changes. In all 12 the streams were empty, so Snowflake skipped
   the Task.
 - The Task broken halfway left every mart as it was, and the next run caught up. One run was started by the schedule, without anyone asking.
-- The control failed as it should: 3,022 differences with the streams emptied, about half against the rebuild and half against DuckDB.
+- The control failed as it should: 3,022 differences with the streams emptied. They are 1,389 mart rows
+  counted twice (against the rebuild and against DuckDB) and 244 changed rows missing from the change log.
 - The resource monitor counted 0.25 credits for the test. It can lag behind.
 - The trial schemas are deleted. The real Task is installed on `RAW` and `CORE` and is **suspended**.
 
