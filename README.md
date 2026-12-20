@@ -159,6 +159,16 @@ accepts.
 passport number is stored. The first run failed on one wrong assumption; every run is in
 [`docs/decisions.md`](docs/decisions.md), entry 6.
 
+### dbt models
+
+`dbt/` turns the raw tables into four marts: `patient` (1,000 rows), `encounter` (22,606), `claim` (36,367) and `referral` (900).
+
+**70 dbt tests** (unique, not null, relationships, accepted values, and 8 written for this data). All 70 pass on clean data, and
+**all 70 were shown to fail** on a bad row planted for each one ([`results/dbt_tests.json`](results/dbt_tests.json)).
+
+**One trap found:** in FHIR, a visit claim's `total` is the cost of the whole visit, not of the claim. Adding those totals gives
+$73.0 million; the claims' own lines add up to $52.7 million. The marts use the lines ([decision 7](docs/decisions.md)).
+
 **Main limit:** FHIR and CSV come from the same generator and this project writes the simulated referrals, so results look
 better here than they would on real clinic data.
 
@@ -166,6 +176,8 @@ better here than they would on real clinic data.
 pip install -r requirements-referrals.txt -r requirements-warehouse.txt
 python -m src.warehouse.landing --sample && python -m src.warehouse.load      # 25 committed patients
 python -m src.warehouse.synthea && python -m src.warehouse.landing            # all 1,000: needs Java 17, writes 1.2 GB
+dbt build --project-dir dbt --profiles-dir dbt                                # models and their tests
+python -m src.warehouse.check_dbt                                             # plant a bad row for every test
 pytest tests/warehouse
 ```
 

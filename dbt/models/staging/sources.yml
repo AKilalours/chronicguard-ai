@@ -1,0 +1,6 @@
+version: 2
+sources:
+  - name: raw
+    description: Text as received, loaded by src/warehouse/load.py.
+    tables: [{name: fhir_patient}, {name: fhir_encounter}, {name: fhir_claim}, {name: csv_claim}, {name: csv_claim_line},
+             {name: csv_coverage}, {name: csv_payer}, {name: adt_event}, {name: referral}]
