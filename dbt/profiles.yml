@@ -6,3 +6,14 @@ chronicguard:
       type: duckdb
       path: "{{ env_var('CHRONICGUARD_DB', '../data/ehr/warehouse.duckdb') }}"
       threads: 4
+    # The 30-day trial demonstration. Never used in CI. The account name and the key stay outside the repository.
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('CHRONICGUARD_SNOWFLAKE_ACCOUNT', '') }}"
+      user: CHRONICGUARD_SVC
+      role: CHRONICGUARD_ADMIN
+      private_key_path: "{{ env_var('HOME', '') }}/.chronicguard/admin.p8"
+      warehouse: CHRONICGUARD_WH
+      database: CHRONICGUARD
+      schema: core
+      threads: 4

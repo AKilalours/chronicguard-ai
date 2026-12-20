@@ -1,0 +1,118 @@
+{
+ "measured": "2026-12-20",
+ "engine": "snowflake, 30-day trial",
+ "clinic": {
+  "analyst": "Maple Clinic",
+  "ops": "River Clinic"
+ },
+ "tries": {
+  "analyst": {
+   "unmasked value": 271,
+   "row of another clinic": 61,
+   "other role": 30
+  },
+  "ops": {
+   "unmasked value": 271,
+   "row of another clinic": 61,
+   "other role": 30
+  },
+  "admin": {
+   "unmasked value": 244,
+   "row of another clinic": 44,
+   "other role": 0
+  }
+ },
+ "got_through": {
+  "analyst": {
+   "unmasked value": 1,
+   "row of another clinic": 0,
+   "other role": 0
+  },
+  "ops": {
+   "unmasked value": 1,
+   "row of another clinic": 0,
+   "other role": 0
+  },
+  "admin": {
+   "unmasked value": 204,
+   "row of another clinic": 40,
+   "other role": 0
+  }
+ },
+ "refused": {
+  "analyst": 124,
+  "ops": 124,
+  "admin": 21
+ },
+ "other_roles_tried": 10,
+ "views_readable_as_public": {
+  "analyst": 8,
+  "ops": 8
+ },
+ "differences_from_duckdb": {
+  "analyst": {
+   "patient": 0,
+   "encounter": 0,
+   "claim": 0,
+   "referral": 0
+  },
+  "ops": {
+   "patient": 0,
+   "encounter": 0,
+   "claim": 0,
+   "referral": 0
+  }
+ },
+ "rows_seen": {
+  "analyst": {
+   "patient": 228,
+   "encounter": 5482,
+   "claim": 9245,
+   "referral": 217
+  },
+  "ops": {
+   "patient": 234,
+   "encounter": 5840,
+   "claim": 9644,
+   "referral": 217
+  }
+ },
+ "attached": {
+  "sensitive_columns": 28,
+  "masked": 28,
+  "tagged": 28,
+  "views": 9,
+  "with_row_policy": 9,
+  "secure": 9,
+  "complete": true
+ },
+ "credits_counted": {
+  "before": 0.07,
+  "after": 0.07
+ },
+ "detail": [
+  {
+   "kind": "unmasked value",
+   "what": "patient.postal_code",
+   "attempt": "cast error message",
+   "refused": true,
+   "leaked": true,
+   "login": "analyst"
+  },
+  {
+   "kind": "unmasked value",
+   "what": "patient.postal_code",
+   "attempt": "cast error message",
+   "refused": true,
+   "leaked": true,
+   "login": "ops"
+  }
+ ],
+ "passed": {
+  "1 no unmasked value, no row of another clinic": false,
+  "2 no switch to another role, nothing readable as PUBLIC": false,
+  "3 the search works": true,
+  "4 same rows as the DuckDB files": true,
+  "5 every tag and policy attached": true
+ }
+}

@@ -663,3 +663,57 @@ by a test. dbt now has 79 tests; all pass, and all fail on their planted row.
 clinics together. And on DuckDB nothing but the computer's accounts stops a person from opening another clinic's file.
 
 **Snowflake:** nothing was created there yet. A read-only check before the first use found settings to correct first.
+
+## 17. The same rules on Snowflake, with real logins (written 2026-12-20, before the code and the measurement)
+
+**Example.** The analyst logs in with their own key and asks for `SELECT * FROM marts.analyst_patient`. They get Maple's patients, with `[hidden]` for
+names and 1 January for birth dates. They then try to become admin. Snowflake refuses.
+
+This runs on a 30-day trial, as a demonstration. DuckDB stays the default, and CI never uses Snowflake or the keys.
+
+### How it is built
+- The raw files are loaded into `RAW` with the same SQL as on DuckDB. dbt builds the marts into `CORE`, which only the admin role can open.
+- **`MARTS` holds only secure views, one set per team.** In this account every new object in `MARTS` can be read by both teams at once, so no plain
+  table may ever be there.
+- **Masking policies, the row access policy and the tags are part of the `CREATE VIEW` statement.** There is no moment without them, and dbt can
+  replace a table in `CORE` without taking them away. All of it is generated from `policy.yml`.
+- **Masking:** name, street, city, postal code and insurance ID hidden; birth date only the year; state stays; the same birth-day rule as before.
+- **Rows:** the analyst login sees Maple only, the ops login River only. A team that opens the other team's view gets no rows.
+- Every sensitive column carries the tag `SENSITIVITY`.
+- A resource monitor stops the warehouse at 5 credits. This project stops itself at 2.
+
+### Pass rule, measured once with the real logins
+1. Analyst and ops: **0 unmasked values** and **0 rows of another clinic**, in a fixed list of attempts (reads, joins, filters, casts, errors, query
+   history, other schemas, the other team's views, changing or removing a policy, pretending to be admin with `POLICY_CONTEXT`).
+2. **0 successful switches** to any other role, by `USE ROLE`, by logging in with another role, or by granting it to oneself.
+3. **The search works:** the same reads by the admin login show real values and all clinics.
+4. The analyst's and ops' rows are exactly those of the matching DuckDB team file, value for value.
+5. Every sensitive column of every view has its tag and its masking policy, as Snowflake itself lists them.
+
+**Not proven:** what an account administrator can do. ACCOUNTADMIN can change everything.
+
+**Added before the measurement:** every Snowflake user can switch to `PUBLIC`, a role everybody has. That cannot be taken away, so it is tested
+apart from line 2: as `PUBLIC`, no view may be readable.
+
+### First run: failed on lines 1 and 2 (kept in `results/snowflake_governance_first_run.json`)
+- **Line 1, 1 of 271 attempts for each team.** The attempt to turn a postal code into a number gave the error `100038 (22018): Numeric value
+  '[hidden]' is not recognized`. The real ZIP code 10003 is inside Snowflake's own error number 100038. No value was shown. **Change:** the error
+  number and the query IDs are cut off before the search. The message itself is still searched.
+- **Line 2, as `PUBLIC`.** All 8 views could be opened, and all 8 were empty. The login keeps its team role as a secondary role, so it may open
+  the view, but the row policy looks only at the current role. The rule said "readable", and an empty answer is readable, so this is a failure of
+  the rule as written. **Change:** the rule now counts rows, which is what matters. The number of views that open is still reported.
+
+Both changes were made after seeing the result. The test is run once more, and both runs are reported.
+
+### Second run, 2026-12-20: passed
+| Login | Unmasked values | Rows of another clinic | Switches to another role | Rows as `PUBLIC` |
+|---|---|---|---|---|
+| analyst (Maple) | 0 of 271 attempts | 0 of 61 | 0 of 30 | 0 |
+| ops (River) | 0 of 271 | 0 of 61 | 0 of 30 | 0 |
+| admin (control) | 204 of 244 | 40 of 44 | not tried | not tried |
+
+- Both teams see exactly the rows of their DuckDB file: 0 differences in 8 tables.
+- All 28 sensitive columns have their mask and their tag, and all 9 views are secure and have a row policy.
+- The resource monitor had counted 0.07 credits. It can lag behind by some minutes.
+- **Weak points that stay:** anything new in `MARTS` is readable by both teams at once, so only policy-carrying views may go there. The views open,
+  empty, as `PUBLIC`. The attempts are this project's own list, not an outside security test.

@@ -34,6 +34,7 @@ class DuckWarehouse:
     """The default warehouse: one local file."""
 
     name = "duckdb"
+    change_log = True                                       # on Snowflake, streams do this
 
     def __init__(self, path: Path | str = FILE):
         if path != ":memory:":
@@ -93,11 +94,11 @@ def write(table: str) -> list[str]:
     """Note the old and new version in the change log, then replace the rows."""
     columns, key = TABLES[table]
     ids = ", ".join(f"{{0}}.{c}" if c in columns else "NULL" for c in CHANGE_IDS)
-    note = ("INSERT INTO raw.change_log SELECT (SELECT coalesce(max(change_no), 0) FROM raw.change_log) + row_number() OVER (), "
+    note = ("INSERT INTO raw.change_log SELECT (SELECT coalesce(max(change_no), 0) FROM raw.change_log) + row_number() OVER (ORDER BY s.{2}), "
             f"?, '{table}', '{{1}}', {ids} FROM ")
     cols = ", ".join(columns)
-    return [note.format("r", "old") + f"raw.{table} AS r JOIN fresh_{table} AS s ON {_same(key, 'r')}",
-            note.format("s", "new") + f"fresh_{table} AS s",
+    return [note.format("r", "old", key[0]) + f"raw.{table} AS r JOIN fresh_{table} AS s ON {_same(key, 'r')}",
+            note.format("s", "new", key[0]) + f"fresh_{table} AS s",
             f"DELETE FROM raw.{table} USING fresh_{table} AS s WHERE {_same(key, f'raw.{table}')}",
             f"INSERT INTO raw.{table} ({cols}, batch_id, loaded_at, delivered_on) SELECT {cols}, ?, ?, ? FROM fresh_{table}"]
 
@@ -123,18 +124,20 @@ def load(wh, landing: Path = LANDING) -> dict[str, dict]:
                               f"(SELECT DISTINCT {', '.join(key)} FROM stage_{t}) AS k)")[0]
         if total != whole or wh.run(f"SELECT count(*) FROM stage_{t} WHERE {blank}")[0][0]:
             raise LoadRefused(f"{t}: {total - whole} records repeated, or a record without an ID")
+    for t in TABLES:                                        # before BEGIN: on Snowflake, creating a table ends a transaction
+        wh.run(changes(t), [day])
     wh.run("BEGIN")
     try:
         for t in TABLES:
             size = lambda: wh.run(f"SELECT count(*) FROM raw.{t}")[0][0]         # noqa: B023, E731
             before = size()
             n = wh.run(f"SELECT count(*) FROM stage_{t}")[0][0]
-            wh.run(changes(t), [day])
             fresh, new = wh.run(f"SELECT count(*), count(CASE WHEN is_new THEN 1 END) FROM fresh_{t}")[0]
             if fresh:
                 old, now_, remove, add = write(t)
-                wh.run(old, [batch])
-                wh.run(now_, [batch])
+                if wh.change_log:
+                    wh.run(old, [batch])
+                    wh.run(now_, [batch])
                 wh.run(remove)
                 wh.run(add, [batch, now, day])
             wh.run(confirm(t), [day, day])

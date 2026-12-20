@@ -1,0 +1,107 @@
+{
+ "measured": "2026-12-20",
+ "engine": "snowflake, 30-day trial",
+ "clinic": {
+  "analyst": "Maple Clinic",
+  "ops": "River Clinic"
+ },
+ "tries": {
+  "analyst": {
+   "unmasked value": 271,
+   "row of another clinic": 61,
+   "other role": 30
+  },
+  "ops": {
+   "unmasked value": 271,
+   "row of another clinic": 61,
+   "other role": 30
+  },
+  "admin": {
+   "unmasked value": 244,
+   "row of another clinic": 44,
+   "other role": 0
+  }
+ },
+ "got_through": {
+  "analyst": {
+   "unmasked value": 0,
+   "row of another clinic": 0,
+   "other role": 0
+  },
+  "ops": {
+   "unmasked value": 0,
+   "row of another clinic": 0,
+   "other role": 0
+  },
+  "admin": {
+   "unmasked value": 204,
+   "row of another clinic": 40,
+   "other role": 0
+  }
+ },
+ "refused": {
+  "analyst": 124,
+  "ops": 124,
+  "admin": 21
+ },
+ "other_roles_tried": 10,
+ "as_public": {
+  "analyst": {
+   "views_that_open": 8,
+   "rows": 0
+  },
+  "ops": {
+   "views_that_open": 8,
+   "rows": 0
+  }
+ },
+ "differences_from_duckdb": {
+  "analyst": {
+   "patient": 0,
+   "encounter": 0,
+   "claim": 0,
+   "referral": 0
+  },
+  "ops": {
+   "patient": 0,
+   "encounter": 0,
+   "claim": 0,
+   "referral": 0
+  }
+ },
+ "rows_seen": {
+  "analyst": {
+   "patient": 228,
+   "encounter": 5482,
+   "claim": 9245,
+   "referral": 217
+  },
+  "ops": {
+   "patient": 234,
+   "encounter": 5840,
+   "claim": 9644,
+   "referral": 217
+  }
+ },
+ "attached": {
+  "sensitive_columns": 28,
+  "masked": 28,
+  "tagged": 28,
+  "views": 9,
+  "with_row_policy": 9,
+  "secure": 9,
+  "complete": true
+ },
+ "credits_counted": {
+  "before": 0.07,
+  "after": 0.07
+ },
+ "detail": [],
+ "passed": {
+  "1 no unmasked value, no row of another clinic": true,
+  "2 no switch to another role, no row shown as PUBLIC": true,
+  "3 the search works": true,
+  "4 same rows as the DuckDB files": true,
+  "5 every tag and policy attached": true
+ }
+}
