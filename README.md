@@ -178,8 +178,8 @@ are cut to the year. A real EHR also needs a sign-in, which is not built. These 
 
 `dbt/` turns the raw tables into four marts: `patient` (1,000 rows), `encounter` (22,606), `claim` (36,367) and `referral` (900).
 
-**70 dbt tests** (unique, not null, relationships, accepted values, and 8 written for this data). All 70 pass on clean data, and
-**all 70 were shown to fail** on a bad row planted for each one ([`results/dbt_tests.json`](results/dbt_tests.json)).
+**79 dbt tests** (unique, not null, relationships, accepted values, and 9 written for this data). All 79 pass on clean data, and
+**all 79 were shown to fail** on a bad row planted for each one ([`results/dbt_tests.json`](results/dbt_tests.json)).
 
 **One trap found:** in FHIR, a visit claim's `total` is the cost of the whole visit, not of the claim. Adding those totals gives
 $73.0 million; the claims' own lines add up to $52.7 million. The marts use the lines ([decision 7](docs/decisions.md)).
@@ -197,18 +197,20 @@ A delivered row is written only if it is new or different, and an old file never
 
 | | analyst | ops | admin |
 |---|---|---|---|
-| Patient, encounter, claim, referral | masked | masked | full |
+| Patient, encounter, claim, referral | masked, one clinic | masked, one clinic | full |
 | Load log | no | yes | yes |
 | Raw tables, query log | no | no | yes |
 
 **Masked:** name, street, city, postal code and insurance ID show `[hidden]`; the birth date shows only the year; the state
-stays. DuckDB has no users, so each role gets its own file that holds only masked values. Every query is logged before it runs.
+stays. DuckDB has no users, so each team gets one file per clinic that holds only masked values of that clinic. Every query is logged before it
+runs. The four clinics are invented: Synthea's patients are spread over 976 facilities.
 
-**Tested:** 252 attempts per role to get a real value out (direct reads, joins, filters, casts, copies, other files, error
-messages). Analyst and ops got **0**; the same attempts as admin got 233, so the search works
-([`results/governance.json`](results/governance.json)).
+**Tested on all eight files:** 252 attempts each to get a real value out (direct reads, joins, filters, casts, copies, other files, error
+messages) and 39 to see another clinic's rows. Both got **0**. The same attempts as admin got 233 and 37, so the search works
+([`results/governance.json`](results/governance.json), [decision 16](docs/decisions.md)). The first of these runs failed on a coincidence: the average of the
+masked birth years was one real patient's birthday.
 
-**The first run failed.** 32 children had a check-up on the day they were born, so the visit date gave away the birth date. Those
+**An earlier run found a real leak.** 32 children had a check-up on the day they were born, so the visit date gave away the birth date. Those
 dates now show only the year ([decision 8](docs/decisions.md)). **Still open:** later baby check-ups hint at a birth date. This is masking of
 chosen fields, not de-identification, and no claim of HIPAA compliance is made. Real protection of the files themselves depends
 on the computer's accounts.
@@ -270,9 +272,10 @@ pip install -r requirements-referrals.txt -r requirements-warehouse.txt
 python -m src.warehouse.landing --sample && python -m src.warehouse.load      # 25 committed patients
 python -m src.warehouse.synthea && python -m src.warehouse.landing            # all 1,000: needs Java 17, writes 1.2 GB
 dbt build --project-dir dbt --profiles-dir dbt                                # models and their tests
+#   add --full-refresh once if your warehouse file is from before the clinics were added
 python -m src.warehouse.check_dbt                                             # plant a bad row for every test
 python -m src.warehouse.check_incremental                                     # incremental marts against a full rebuild, 2 minutes
-python -m src.warehouse.governance build                                       # one masked file per role
+python -m src.warehouse.governance build                                       # one masked file per team and clinic
 python -m src.warehouse.check_governance                                      # try to get real values out
 python -m src.referrals.score_stall --half dev                                # why referrals are stuck
 python -m src.warehouse.check_monitoring                                      # plant every fault, 3 minutes on 6 cores

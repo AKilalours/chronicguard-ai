@@ -28,7 +28,10 @@ def results():
     caught = sum(int(v["all days"].split(" of ")[0]) for v in mon["caught"].values())
     assert rows == {**rows, **load["source_counts"]} and all(load["passed"].values())
     assert all(not any(p["differences"].values()) for p in load["parity"].values())
-    assert gov["leaks"]["analyst"] == gov["leaks"]["ops"] == 0
+    teams = {k: v for k, v in gov["leaks"].items() if k != "admin"}
+    assert len(teams) == gov["files_attacked"] == 8 and not any(teams.values()) and all(gov["passed"].values())
+    assert not any(v for k, v in gov["other_clinic_rows_shown"].items() if k != "admin")
+    values = gov["attempts_per_file"] - gov["attempts_for_other_clinics"]
     hard = {k: v["all days"] for k, v in mon["expected_to_be_missed_caught"].items()}
     assert hard["26 one referral lost before the sender counted"] == hard["27 times five hours early, sender's counts agree"] == "0 of 6"
     planted = 6 * len(mon["caught"])
@@ -41,7 +44,7 @@ def results():
     inc = report("incremental")
     assert inc["steps"] == inc["steps_right"] and inc["rows_added_by_repeats"] == 0 and all(inc["passed"].values())
     numbers = {0, inc["steps"], inc["repeats"], rows["fhir_patient"], rows["fhir_encounter"], rows["fhir_claim"], rows["csv_claim_line"], rows["csv_coverage"],
-               rows["csv_payer"], rows["adt_event"], rows["referral"], dbt["tests"], gov["attempts_per_role"], caught, planted, mon["clean_days"], mon["false_alarms"],
+               rows["csv_payer"], rows["adt_event"], rows["referral"], dbt["tests"], values, gov["attempts_for_other_clinics"], len(teams), caught, planted, mon["clean_days"], mon["false_alarms"],
                stall["score"]["referrals"], stall["counts"]["simulated (all 600)"]["referrals"],
                missing["correct"], missing["true"], missing["reported"], missing["reported"] - missing["correct"]}
     return {f"{n:,}" for n in numbers} | {f"{rules['field_accuracy']:.1%}", "13.3%"} | {str(n) for n in numbers}

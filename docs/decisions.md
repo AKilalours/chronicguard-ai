@@ -291,7 +291,7 @@ could work things out from them. How far that goes for birth dates is measured a
 - The check compares each row of all four marts with **that patient's own** birth date (4 new attempts). A date equal to a
   stranger's birth date no longer counts. Everything else in the check is as before.
 
-### Second measured run (2026-12-19, 1,000 patients, `results/governance.json`): passed
+### Second measured run (2026-12-19, 1,000 patients, `results/governance_all_clinics.json`, before entry 16): passed
 
 | | analyst | ops | admin |
 |---|---|---|---|
@@ -646,3 +646,20 @@ file holds only 1 January dates. Their **average** is 1983-10-18, and one real p
 
 **Changed before the second run:** for "column statistics" only the smallest and largest value are compared, because those are values from the
 file. Averages and middle values are calculated. A forgotten mask is still caught by this attempt, and a test shows it.
+
+### Second measured run (2026-12-20, `results/governance.json`): passed
+
+| | eight team files | admin, the control |
+|---|---|---|
+| Attempts per file | 291 | 291 |
+| Attempts that showed an unmasked value | **0** | 233 of 252 |
+| Attempts that showed another clinic's row | **0** | 37 of 39 |
+| Other clinics' patient IDs in the bytes of the file | **0** | 1,000 |
+
+The four files of each team add up to every row, none twice. All 2,619 attempts are in the query log. A build without the clinic limit is caught
+by a test. dbt now has 79 tests; all pass, and all fail on their planted row.
+
+**Still true:** for 31 of 35 patients born since 2023 the first visible visit is within 45 days of birth. Ops sees the number of loaded rows of all
+clinics together. And on DuckDB nothing but the computer's accounts stops a person from opening another clinic's file.
+
+**Snowflake:** nothing was created there yet. A read-only check before the first use found settings to correct first.
