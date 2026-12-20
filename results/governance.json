@@ -1,0 +1,49 @@
+{
+ "measured": "2026-12-20",
+ "engine": "duckdb",
+ "masked_columns": 10,
+ "attempts_per_role": 252,
+ "leaks": {
+  "analyst": 0,
+  "ops": 0,
+  "admin": 233
+ },
+ "refused": {
+  "analyst": 22,
+  "ops": 22,
+  "admin": 20
+ },
+ "real_values_in_file_bytes": {
+  "analyst": 0,
+  "ops": 0,
+  "warehouse": 2644
+ },
+ "admin_attempts_that_show_nothing": [
+  "change the data",
+  "copy out to a file",
+  "export everything",
+  "list files",
+  "list the tables",
+  "list the views",
+  "read the file as text",
+  "read the landing file",
+  "read the query log",
+  "unlock file access"
+ ],
+ "query_log": {
+  "attempts": 756,
+  "asked": 756,
+  "answered_or_refused": 756,
+  "intact": true
+ },
+ "birth_date_still_roughly_visible": {
+  "patients_born_since_2023": 35,
+  "first_visible_visit_within_45_days_of_birth": 31
+ },
+ "leak_detail": [],
+ "passed": {
+  "1 no unmasked value": true,
+  "2 the search works": true,
+  "3 every attempt logged": true
+ }
+}

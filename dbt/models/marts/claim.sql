@@ -13,8 +13,10 @@ select
     c.payer_id,
     coalesce(p.payer_name, case when c.payer_id is null then 'NO_INSURANCE' end) as payer_name,
     c.payer_id is not null as is_insured,
+    coalesce(cast(c.billed_at as date) = b.birth_date, true) as on_birth_day,
     c.billing_status,
     l.charged_amount, l.insurer_paid_amount, l.patient_paid_amount, c.outstanding_amount
 from {{ ref('stg_claim') }} as c
 left join lines as l on l.claim_id = c.claim_id
 left join {{ ref('stg_payer') }} as p on p.payer_id = c.payer_id
+left join (select distinct patient_id, birth_date from {{ ref('stg_patient') }}) as b on b.patient_id = c.patient_id

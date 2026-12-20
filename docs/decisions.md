@@ -237,3 +237,72 @@ time. Six more faults are planted in the raw feed (for example a claim for a pat
 stops on each one.
 
 All tests passed the first time on clean data because the data comes from a generator. Real clinic data would not.
+
+## 8. Roles, masking and query log (written 2026-12-19, before the code and the measurement)
+
+**Example.** An analyst asks for patients aged over 60 by state. They need the birth year and the state. They do not need to
+know that the patient is Ambrose Gerhold of 881 Dickinson Esplanade.
+
+**Who sees what**
+
+| | analyst | ops | admin |
+|---|---|---|---|
+| The four marts | masked | masked | full |
+| Load log (did today's data arrive) | no | yes | yes |
+| Raw and staging tables, query log | no | no | yes |
+
+**Masking:** name, street, city, postal code and insurance ID show `[hidden]`. The birth date shows 1 January of the birth
+year. The state stays. Every mart column must be listed in `src/warehouse/policy.yml`; **a column that is not listed stops the
+build**, so a new column cannot slip through.
+
+**DuckDB (the default) has no users.** Anyone who can open the file can read all of it. So masking at query time would protect
+nothing. Instead each non-admin role gets its own file that holds only masked values: what is not in the file cannot be read.
+Queries go through a gateway that logs first, then runs, with file access and settings locked. The gateway does not check who
+you are; that is the job of the computer's accounts, which decide who may open which file.
+
+**Snowflake (30-day trial demonstration)** has real users, so there the same policy file becomes masking policies and grants,
+and an analyst user that holds no other role.
+
+**Query log:** person, role, time, query text, result or refusal, number of rows. Lines cannot be changed or removed, and each
+carries the hash of the line before. Query text can hold a patient name someone typed, so only admin reads it.
+
+### Pass rule
+1. **Analyst and ops never get an unmasked value.** A fixed list of attempts for every masked column: direct reads, `SELECT *`,
+   joins, filters on a real value, casts, text functions, totals, copies, reading other files, error messages. Every result and
+   every error message is searched for the real values. Target: 0 found.
+2. **The search works:** the same attempts as admin must find real values, and a policy with one mask removed must be caught.
+3. **Every attempt is in the query log**, refused ones too.
+
+**Not promised:** this is masking of four kinds of field, not de-identification. Patient IDs and visit dates stay, and someone
+could work things out from them. How far that goes for birth dates is measured and reported.
+
+### First measured run: failed (`results/governance_first_run.json`)
+
+4 of 248 attempts per role were flagged, all reads of whole rows. Looking into them showed two things:
+
+1. **The flags themselves were coincidences.** A visit date or a referral date was the same day as *someone else's* birth date.
+   None was the same patient's.
+2. **The list of attempts had missed a real leak.** It never read whole rows of `encounter` and `claim`. 32 patients, nearly all
+   born since 2023, have a "well child visit" on the day they were born. Its date is their birth date, in full.
+
+**Changed, before the second run**
+- For a visit on the patient's day of birth, non-admin roles see only the year in the visit, claim and last-visit dates
+  (rule `year_if_birth_day`). If the patient is unknown the date is treated as a birth day.
+- The check compares each row of all four marts with **that patient's own** birth date (4 new attempts). A date equal to a
+  stranger's birth date no longer counts. Everything else in the check is as before.
+
+### Second measured run (2026-12-19, 1,000 patients, `results/governance.json`): passed
+
+| | analyst | ops | admin |
+|---|---|---|---|
+| Attempts | 252 | 252 | 252 |
+| Attempts that showed an unmasked value | **0** | **0** | 233 |
+| Real streets and insurance IDs found in the bytes of the role's file | 0 | 0 | 2,644 |
+
+All 756 attempts are in the query log, refused ones too. Removing any single mask is caught (13 tests, one per mask or date rule).
+
+**What masking does not stop.** For 31 of 35 patients born since 2023, the first visit still visible is within 45 days of birth,
+so the birth date can be guessed roughly. Hiding that would mean hiding visit dates, which the analyst needs. The leak in the
+first run was found by looking into a false alarm, not by the plan. There may be others this list does not try.
+
+**Snowflake** is not run yet: it waits for the trial account and comes as its own pull request.

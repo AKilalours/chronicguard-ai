@@ -16,7 +16,8 @@ select
     c.payer_name,
     c.coverage_id is not null as is_insured,
     coalesce(v.encounter_count, 0) as encounter_count,
-    v.last_encounter_at
+    v.last_encounter_at,
+    coalesce(cast(v.last_encounter_at as date) = p.birth_date, false) as on_birth_day
 from {{ ref('stg_patient') }} as p
 left join visits as v on v.patient_id = p.patient_id
 left join cover as c on c.patient_id = p.patient_id

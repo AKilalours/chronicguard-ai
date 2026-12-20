@@ -169,6 +169,26 @@ passport number is stored. The first run failed on one wrong assumption; every r
 **One trap found:** in FHIR, a visit claim's `total` is the cost of the whole visit, not of the claim. Adding those totals gives
 $73.0 million; the claims' own lines add up to $52.7 million. The marts use the lines ([decision 7](docs/decisions.md)).
 
+### Who sees what
+
+| | analyst | ops | admin |
+|---|---|---|---|
+| Patient, encounter, claim, referral | masked | masked | full |
+| Load log | no | yes | yes |
+| Raw tables, query log | no | no | yes |
+
+**Masked:** name, street, city, postal code and insurance ID show `[hidden]`; the birth date shows only the year; the state
+stays. DuckDB has no users, so each role gets its own file that holds only masked values. Every query is logged before it runs.
+
+**Tested:** 252 attempts per role to get a real value out (direct reads, joins, filters, casts, copies, other files, error
+messages). Analyst and ops got **0**; the same attempts as admin got 233, so the search works
+([`results/governance.json`](results/governance.json)).
+
+**The first run failed.** 32 children had a check-up on the day they were born, so the visit date gave away the birth date. Those
+dates now show only the year ([decision 8](docs/decisions.md)). **Still open:** later baby check-ups hint at a birth date. This is masking of
+chosen fields, not de-identification, and no claim of HIPAA compliance is made. Real protection of the files themselves depends
+on the computer's accounts.
+
 **Main limit:** FHIR and CSV come from the same generator and this project writes the simulated referrals, so results look
 better here than they would on real clinic data.
 
@@ -178,6 +198,8 @@ python -m src.warehouse.landing --sample && python -m src.warehouse.load      # 
 python -m src.warehouse.synthea && python -m src.warehouse.landing            # all 1,000: needs Java 17, writes 1.2 GB
 dbt build --project-dir dbt --profiles-dir dbt                                # models and their tests
 python -m src.warehouse.check_dbt                                             # plant a bad row for every test
+python -m src.warehouse.governance build                                       # one masked file per role
+python -m src.warehouse.check_governance                                      # try to get real values out
 pytest tests/warehouse
 ```
 
