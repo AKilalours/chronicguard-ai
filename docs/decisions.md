@@ -610,3 +610,31 @@ change log, 40 mart rows were wrong.
   none was measured.
 - While writing the code, before the run, one gap was closed: a row confirmed by a newer file could be overwritten by a file from in between.
 - The corrections were made by this project, one at a time. Rows deleted at the source are **not** handled: no delivery says what was deleted.
+
+## 16. Each team sees one clinic (written 2026-12-20, before the code and the measurement)
+
+**Example.** The analyst of Maple Clinic counts visits per month. They see Maple's visits, with names hidden. River Clinic's patients are not
+in what they can open, not even masked.
+
+### Clinics are invented
+Synthea spreads 1,000 patients over 976 facilities, and 969 of them went to more than one. So each patient gets one of four invented home
+clinics, worked out from the patient's ID: Maple, River, Hill, Lake. Visits, claims and referrals follow the patient. The 300 fax referrals have
+no EHR patient; their clinic is worked out from the referral ID, as if the fax had arrived there.
+
+### DuckDB
+- `home_clinic` becomes a column of all four marts.
+- **One file per team and clinic**, eight in all, with that clinic's rows only. What is not in the file cannot be read. A row without a clinic
+  goes into no file. A table without `home_clinic` stops the build unless `policy.yml` lists it as shared.
+- Only the load log is shared. It shows ops how many rows were loaded for all clinics together.
+- The analyst login of this project belongs to Maple, the ops login to River.
+- Every masked column carries a note in its file that it is sensitive, the DuckDB stand-in for a Snowflake tag.
+- As before, DuckDB has no users: the computer's accounts must decide who can open which file. Nothing here proves that a person cannot
+  open another file. Only real Snowflake logins can, and that is a separate pull request.
+
+### Pass rule, measured once on all 1,000 patients, for all eight files
+1. 0 unmasked values: the attempts of entry 8, with known real values taken from the file's own clinic.
+2. 0 rows of another clinic: new attempts for each mart (whole rows, asking for another clinic, for a known patient of another clinic, "or
+   true", joins, opening another clinic's file), and no patient ID of another clinic in the bytes of the file.
+3. The four files of a team together hold every mart row that has a clinic exactly once.
+4. **Controls:** the same attempts as admin must show real values and other clinics' rows. A build without the clinic limit must be caught.
+5. Every attempt is in the query log.
