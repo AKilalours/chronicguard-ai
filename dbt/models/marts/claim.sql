@@ -1,3 +1,5 @@
+{{ config(materialized='incremental', unique_key='claim_id', incremental_strategy='delete+insert', on_schema_change='fail',
+          post_hook=changes_read('claim')) }}
 -- one row per claim; money comes from the claim's own lines (docs/decisions.md, entry 7)
 with lines as (
     select
@@ -20,3 +22,9 @@ from {{ ref('stg_claim') }} as c
 left join lines as l on l.claim_id = c.claim_id
 left join {{ ref('stg_payer') }} as p on p.payer_id = c.payer_id
 left join (select distinct patient_id, birth_date from {{ ref('stg_patient') }}) as b on b.patient_id = c.patient_id
+{% if is_incremental() %}
+where {{ never_read('claim') }}
+    or c.claim_id in ({{ unread('claim', 'claim_id') }})
+    or c.patient_id in ({{ unread('claim', 'patient_id') }} and table_name = 'fhir_patient')
+    or c.payer_id in ({{ unread('claim', 'payer_id') }} and table_name = 'csv_payer')
+{% endif %}

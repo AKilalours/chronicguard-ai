@@ -1,4 +1,4 @@
-"""Load the landing files into the warehouse. Loading the same files twice changes nothing.
+"""Load the landing files into the warehouse. Only new and changed rows are written (docs/decisions.md, entry 15).
 
     python -m src.warehouse.load
 
@@ -9,6 +9,7 @@ Raw tables are text, as received; types are given in the dbt staging models. The
 from __future__ import annotations
 
 import csv
+import json
 import os
 import uuid
 from datetime import datetime, timezone
@@ -20,6 +21,9 @@ from .landing import LANDING, TABLES
 from .synthea import EHR
 
 FILE = Path(os.environ.get("CHRONICGUARD_DB", EHR / "warehouse.duckdb"))
+
+
+CHANGE_IDS = ["patient_id", "encounter_id", "claim_id", "payer_id"]       # what the marts need to find the rows to update
 
 
 class LoadRefused(ValueError):
@@ -55,19 +59,47 @@ def ddl() -> list[str]:
     out = ["CREATE SCHEMA IF NOT EXISTS raw"]
     for t, (columns, _) in TABLES.items():
         cols = ", ".join(f"{c} VARCHAR" for c in columns)
-        out.append(f"CREATE TABLE IF NOT EXISTS raw.{t} ({cols}, batch_id VARCHAR, loaded_at TIMESTAMP)")
+        out.append(f"CREATE TABLE IF NOT EXISTS raw.{t} ({cols}, batch_id VARCHAR, loaded_at TIMESTAMP, "
+                   "delivered_on VARCHAR)")
+        out.append(f"ALTER TABLE raw.{t} ADD COLUMN IF NOT EXISTS delivered_on VARCHAR")       # a file made before entry 15
     out.append("CREATE TABLE IF NOT EXISTS raw.load_log (batch_id VARCHAR, table_name VARCHAR, rows_in_file INTEGER, "
                "rows_new INTEGER, rows_before INTEGER, rows_after INTEGER, loaded_at TIMESTAMP)")
+    out.append("CREATE TABLE IF NOT EXISTS raw.change_log (change_no BIGINT, batch_id VARCHAR, table_name VARCHAR, version VARCHAR, "
+               + ", ".join(f"{c} VARCHAR" for c in CHANGE_IDS) + ")")
+    out.append("CREATE TABLE IF NOT EXISTS raw.change_position (reader VARCHAR, change_no BIGINT)")
     return out
 
 
-def upsert(table: str) -> list[str]:
-    """Replace records that arrived again, add the new ones."""
+def changes(table: str) -> str:
+    """The staged rows that are new or different, as a temporary table. A row from a newer delivery is left alone."""
     columns, key = TABLES[table]
-    same = " AND ".join(f"raw.{table}.{k} = s.{k}" for k in key)
+    differs = " OR ".join(f"r.{c} IS DISTINCT FROM s.{c}" for c in columns)
+    return (f"CREATE OR REPLACE TEMPORARY TABLE fresh_{table} AS SELECT s.*, r.{key[0]} IS NULL AS is_new FROM stage_{table} AS s "
+            f"LEFT JOIN raw.{table} AS r ON {_same(key, 'r')} "
+            f"WHERE r.{key[0]} IS NULL OR (({differs}) AND coalesce(r.delivered_on, '') <= ?)")
+
+
+def _same(key: list[str], other: str) -> str:
+    return " AND ".join(f"{other}.{k} = s.{k}" for k in key)
+
+
+def confirm(table: str) -> str:
+    """Rows delivered again without a change: remember the newer day, so that a file from in between cannot overwrite them."""
+    return (f"UPDATE raw.{table} SET delivered_on = ? FROM stage_{table} AS s WHERE {_same(TABLES[table][1], f'raw.{table}')} "
+            f"AND coalesce(raw.{table}.delivered_on, '') < ?")
+
+
+def write(table: str) -> list[str]:
+    """Note the old and new version in the change log, then replace the rows."""
+    columns, key = TABLES[table]
+    ids = ", ".join(f"{{0}}.{c}" if c in columns else "NULL" for c in CHANGE_IDS)
+    note = ("INSERT INTO raw.change_log SELECT (SELECT coalesce(max(change_no), 0) FROM raw.change_log) + row_number() OVER (), "
+            f"?, '{table}', '{{1}}', {ids} FROM ")
     cols = ", ".join(columns)
-    return [f"DELETE FROM raw.{table} USING stage_{table} AS s WHERE {same}",
-            f"INSERT INTO raw.{table} ({cols}, batch_id, loaded_at) SELECT {cols}, ?, ? FROM stage_{table}"]
+    return [note.format("r", "old") + f"raw.{table} AS r JOIN fresh_{table} AS s ON {_same(key, 'r')}",
+            note.format("s", "new") + f"fresh_{table} AS s",
+            f"DELETE FROM raw.{table} USING fresh_{table} AS s WHERE {_same(key, f'raw.{table}')}",
+            f"INSERT INTO raw.{table} ({cols}, batch_id, loaded_at, delivered_on) SELECT {cols}, ?, ?, ? FROM fresh_{table}"]
 
 
 def load(wh, landing: Path = LANDING) -> dict[str, dict]:
@@ -76,6 +108,8 @@ def load(wh, landing: Path = LANDING) -> dict[str, dict]:
         raise FileNotFoundError("the landing folder is not complete: run python -m src.warehouse.landing first")
     batch, out = uuid.uuid4().hex[:12], {}
     now = datetime.now(timezone.utc).replace(tzinfo=None, microsecond=0)      # UTC, like every time in the warehouse
+    sent = landing / "MANIFEST.json"
+    day = json.loads(sent.read_text())["day"] if sent.exists() else ""        # a full export has no day and counts as oldest
     for sql in ddl():
         wh.run(sql)
     for t, (columns, key) in TABLES.items():
@@ -94,13 +128,20 @@ def load(wh, landing: Path = LANDING) -> dict[str, dict]:
         for t in TABLES:
             size = lambda: wh.run(f"SELECT count(*) FROM raw.{t}")[0][0]         # noqa: B023, E731
             before = size()
-            remove, add = upsert(t)
-            wh.run(remove)
-            kept = size()
-            wh.run(add, [batch, now])
+            n = wh.run(f"SELECT count(*) FROM stage_{t}")[0][0]
+            wh.run(changes(t), [day])
+            fresh, new = wh.run(f"SELECT count(*), count(CASE WHEN is_new THEN 1 END) FROM fresh_{t}")[0]
+            if fresh:
+                old, now_, remove, add = write(t)
+                wh.run(old, [batch])
+                wh.run(now_, [batch])
+                wh.run(remove)
+                wh.run(add, [batch, now, day])
+            wh.run(confirm(t), [day, day])
             after = size()
-            n = after - kept
-            out[t] = {"in_file": n, "new": after - before, "before": before, "after": after}
+            if after - before != new:
+                raise LoadRefused(f"{t}: {new} new rows expected, {after - before} added")
+            out[t] = {"in_file": n, "new": new, "changed": fresh - new, "before": before, "after": after}
             wh.run("INSERT INTO raw.load_log VALUES (?, ?, ?, ?, ?, ?, ?)",
                    [batch, t, n, after - before, before, after, now])
         wh.run("COMMIT")
@@ -112,4 +153,4 @@ def load(wh, landing: Path = LANDING) -> dict[str, dict]:
 
 if __name__ == "__main__":
     for name, r in load(DuckWarehouse()).items():
-        print(f"{name:<16}{r['in_file']:>9,} in file {r['new']:>9,} new {r['after']:>9,} in warehouse")
+        print(f"{name:<16}{r['in_file']:>9,} in file {r['new']:>9,} new {r['changed']:>9,} changed {r['after']:>9,} in warehouse")

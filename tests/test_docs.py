@@ -38,7 +38,9 @@ def results():
     assert stall["score"]["main_reason_right"] == stall["score"]["referrals"]
     marts = dbt["mart_rows"]
     assert (marts["patient"], marts["encounter"], marts["claim"]) == (rows["fhir_patient"], rows["fhir_encounter"], rows["fhir_claim"])
-    numbers = {0, rows["fhir_patient"], rows["fhir_encounter"], rows["fhir_claim"], rows["csv_claim_line"], rows["csv_coverage"],
+    inc = report("incremental")
+    assert inc["steps"] == inc["steps_right"] and inc["rows_added_by_repeats"] == 0 and all(inc["passed"].values())
+    numbers = {0, inc["steps"], inc["repeats"], rows["fhir_patient"], rows["fhir_encounter"], rows["fhir_claim"], rows["csv_claim_line"], rows["csv_coverage"],
                rows["csv_payer"], rows["adt_event"], rows["referral"], dbt["tests"], gov["attempts_per_role"], caught, planted, mon["clean_days"], mon["false_alarms"],
                stall["score"]["referrals"], stall["counts"]["simulated (all 600)"]["referrals"],
                missing["correct"], missing["true"], missing["reported"], missing["reported"] - missing["correct"]}

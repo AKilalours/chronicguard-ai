@@ -1,3 +1,5 @@
+{{ config(materialized='incremental', unique_key='encounter_id', incremental_strategy='delete+insert', on_schema_change='fail',
+          post_hook=changes_read('encounter')) }}
 -- one row per visit
 with claims as (
     select
@@ -18,3 +20,8 @@ select
 from {{ ref('stg_encounter') }} as e
 left join claims as c on c.encounter_id = e.encounter_id
 left join (select distinct patient_id, birth_date from {{ ref('stg_patient') }}) as p on p.patient_id = e.patient_id
+{% if is_incremental() %}
+where {{ never_read('encounter') }}
+    or e.encounter_id in ({{ unread('encounter', 'encounter_id') }})
+    or e.patient_id in ({{ unread('encounter', 'patient_id') }} and table_name = 'fhir_patient')
+{% endif %}

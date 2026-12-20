@@ -45,12 +45,13 @@ PLANTS = {
 }
 
 
-def dbt(command: str, db: Path, target: Path, as_of: str | None = None, fresh: bool = True) -> subprocess.CompletedProcess:
-    """fresh=False lets dbt reuse what it parsed in an earlier run with the same target folder."""
+def dbt(command: str, db: Path, target: Path, as_of: str | None = None, fresh: bool = True,
+        extra: tuple = ()) -> subprocess.CompletedProcess:
+    """fresh=False lets dbt reuse what it parsed in an earlier run with the same target folder. extra: more dbt options."""
     exe = Path(sys.executable).with_name("dbt")
     return subprocess.run([str(exe) if exe.exists() else "dbt", command, "--project-dir", str(PROJECT), "--profiles-dir",
                            str(PROJECT), "--target-path", str(target), "--log-path", str(target),
-                           *(["--no-partial-parse"] if fresh else [])],
+                           *(["--no-partial-parse"] if fresh else []), *extra],
                           env=os.environ | {"CHRONICGUARD_DB": str(db), "NO_COLOR": "1"}
                           | ({"CHRONICGUARD_AS_OF": as_of} if as_of else {}), capture_output=True, text=True)
 

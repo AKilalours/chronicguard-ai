@@ -49,11 +49,43 @@ def test_a_changed_record_replaces_the_old_one(loaded, landed, tmp_path):
     assert loaded.run("SELECT city FROM raw.fhir_patient WHERE patient_id = ?", [rows[0]["patient_id"]]) == [("New City",)]
 
 
+def deliver(wh, folder, day, city):
+    with open(folder / "fhir_patient.csv", newline="") as f:
+        rows = list(csv.DictReader(f))
+    rows[0]["city"] = city
+    with open(folder / "fhir_patient.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, rows[0].keys())
+        w.writeheader()
+        w.writerows(rows)
+    (folder / "MANIFEST.json").write_text(json.dumps({"day": day}))
+    r = loader.load(wh, folder)["fhir_patient"]
+    return r["new"], r["changed"], wh.run("SELECT city FROM raw.fhir_patient WHERE patient_id = ?", [rows[0]["patient_id"]])[0][0]
+
+
+def test_an_older_file_never_overwrites_a_newer_row(loaded, landed, tmp_path):
+    folder = copy_of(landed, tmp_path)
+    assert deliver(loaded, folder, "2026-09-02", "A") == (0, 1, "A")
+    assert deliver(loaded, folder, "2026-09-05", "A") == (0, 0, "A")        # confirmed, nothing written
+    assert deliver(loaded, folder, "2026-09-03", "B") == (0, 0, "A")        # from in between: left out
+    assert deliver(loaded, folder, "2026-09-06", "B") == (0, 1, "B")
+
+
+def test_the_change_log_has_both_versions_and_no_names(loaded, landed, tmp_path):
+    last = loaded.run("SELECT max(change_no) FROM raw.change_log")[0][0]
+    deliver(loaded, copy_of(landed, tmp_path), "2026-09-02", "A")
+    assert loaded.run("SELECT table_name, version FROM raw.change_log WHERE change_no > ? ORDER BY change_no", [last]) == \
+        [("fhir_patient", "old"), ("fhir_patient", "new")]
+    assert {r[0] for r in loaded.run("SELECT column_name FROM duckdb_columns() WHERE table_name = 'change_log'")} == \
+        {"change_no", "batch_id", "table_name", "version", *loader.CHANGE_IDS}
+
+
 def test_a_broken_batch_leaves_everything_as_it_was(loaded, landed, tmp_path, monkeypatch):
     before = check_ingestion.content_hash(loaded)
     folder = copy_of(landed, tmp_path)
-    real = loader.upsert
-    monkeypatch.setattr(loader, "upsert", lambda t: real(t) if t != "referral" else ["DELETE FROM raw.referral", "SELECT nope"])
+    with open(folder / "referral.csv", "a", newline="") as f:
+        csv.writer(f).writerow(["new-one"] + [""] * (len(landing.TABLES["referral"][0]) - 1))
+    real = loader.write
+    monkeypatch.setattr(loader, "write", lambda t: real(t)[:3] + ["SELECT nope"])
     with pytest.raises(Exception, match="nope"):
         loader.load(loaded, folder)
     assert check_ingestion.content_hash(loaded) == before
@@ -77,7 +109,7 @@ def test_bad_batches_are_refused(loaded, landed, tmp_path):
 
 def test_the_shared_sql_is_also_snowflake_sql():
     """Parsed with Snowflake's grammar. Real proof needs Snowflake itself; that is the trial run of PR C."""
-    for sql in loader.ddl() + [q for t in landing.TABLES for q in loader.upsert(t)]:
+    for sql in loader.ddl() + [q for t in landing.TABLES for q in [loader.changes(t), loader.confirm(t), *loader.write(t)]]:
         assert sqlglot.parse_one(sql, read="snowflake")
 
 

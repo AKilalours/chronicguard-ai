@@ -43,6 +43,9 @@ SSN, driver's licence and passport numbers are dropped at loading and never stor
 
 70 dbt tests. Each was shown to fail on a bad row planted for it.
 
+**Only new and changed rows are loaded.** A file that arrives again writes nothing, and an old file never overwrites a newer row. `claim` and
+`encounter` are updated only where something changed. `patient` and `referral` are small and built in full each day.
+
 ## 5. Roles
 
 | | analyst | ops | admin |
@@ -65,6 +68,8 @@ named person can release an unusual row volume; nothing else can be waved throug
 |---|---|
 | Freshness | the delivery is incomplete or not from the expected day |
 | Row volume | outside the range seen in the year before the first delivery; referrals only when empty |
+| Sender's counts | a file holds other records than the sender stated in `MANIFEST.json` |
+| Dates | records are from another day without the sender saying so, times are not stated as UTC, or visit hours look unusual |
 | Schema drift | columns changed, or dates and amounts do not look right |
 | Content | any dbt test fails |
 
@@ -76,6 +81,7 @@ named person can release an unusual row volume; nothing else can be waved throug
 | FHIR and claims CSV agree | 0 differences | 0, after one wrong assumption in the check was fixed | `results/ingestion.json` |
 | Every dbt test can fail | 70 of 70 | 70 of 70 | `results/dbt_tests.json` |
 | Analyst and ops see no real value | 0 in 252 tries each | 0 on the second run; **the first run failed** | `results/governance.json` |
+| Incremental marts equal a full rebuild | 0 differences, and repeats add nothing | 0 in 41 steps; 12 repeats added 0 rows | `results/incremental.json` |
 | Listed faults caught | 144 of 144 | **failed**, 143: shifted times were missed on one day | `results/monitoring.json` |
 | False alarms | at most 2 in 91 days | 1 | `results/monitoring.json` |
 | Main stuck reason right | 95% | 300 of 300, on data this project wrote itself | `results/stall_reasons.json` |
