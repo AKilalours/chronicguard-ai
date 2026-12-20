@@ -57,7 +57,7 @@ SSN, driver's licence and passport numbers are dropped at loading and never stor
 The rules are in `src/warehouse/policy.yml`. A column that is not listed there stops the build. DuckDB has no users, so each team gets a file
 per clinic, with only masked values and only that clinic's rows. The four clinics are invented. **At a clinic, the computer's accounts must decide who can open which file.** Every query is logged first, then run.
 
-**Snowflake** is planned as a 30-day trial demonstration of the same rules with real users. It has not been run. DuckDB stays the default.
+**Snowflake** ran as a 30-day trial demonstration of the same rules with real logins (see the README, "Data platform"). DuckDB stays the default.
 
 ## 6. Daily run
 

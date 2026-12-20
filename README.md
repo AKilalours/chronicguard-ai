@@ -207,13 +207,46 @@ runs. The four clinics are invented: Synthea's patients are spread over 976 faci
 
 **Tested on all eight files:** 252 attempts each to get a real value out (direct reads, joins, filters, casts, copies, other files, error
 messages) and 39 to see another clinic's rows. Both got **0**. The same attempts as admin got 233 and 37, so the search works
-([`results/governance.json`](results/governance.json), [decision 16](docs/decisions.md)). The first of these runs failed on a coincidence: the average of the
-masked birth years was one real patient's birthday.
+([`results/governance.json`](results/governance.json), [decision 16](docs/decisions.md)).
 
 **An earlier run found a real leak.** 32 children had a check-up on the day they were born, so the visit date gave away the birth date. Those
 dates now show only the year ([decision 8](docs/decisions.md)). **Still open:** later baby check-ups hint at a birth date. This is masking of
 chosen fields, not de-identification, and no claim of HIPAA compliance is made. Real protection of the files themselves depends
 on the computer's accounts.
+
+### Data platform: DuckDB and Snowflake
+
+**DuckDB is the default and always works:** a free local file, and the only warehouse CI uses. **Snowflake ran as a demonstration on a 30-day
+trial.** When the trial ends, the Snowflake half stops and nothing else does.
+
+| | DuckDB (default) | Snowflake (30-day trial) |
+|---|---|---|
+| Raw tables, dbt models, 79 dbt tests | yes | yes, the same models |
+| Loading only what is new | change log written by the loader | Streams and one Task |
+| Masking | masked copies | masking policies and tags on 28 view columns |
+| One clinic per team | one file per team and clinic | row access policy on secure views |
+| Who is asking | the computer's accounts | real logins, one key and one role each |
+| Daily Dagster job, alerts, CI | yes | no |
+
+**Governance, tried with each real login** ([`results/snowflake_governance.json`](results/snowflake_governance.json), [decision 17](docs/decisions.md)):
+
+| Got through | analyst (Maple) | ops (River) | admin, to show the search works |
+|---|---|---|---|
+| Unmasked values | **0** of 271 attempts | **0** of 271 | 204 of 244 |
+| Rows of another clinic | **0** of 61 | **0** of 61 | 40 of 44 |
+| Switches to another role, admin included | **0** of 30 | **0** of 30 | not tried |
+
+**Both governance tests failed on their first run, and both first runs are kept:**
+- **DuckDB:** a coincidence. The average of the masked birth years was the same date as one real patient's birthday. The comparison was narrowed
+  to the smallest and largest value, and the test was re-run once ([first run](results/governance_clinics_first_run.json)).
+- **Snowflake:** a real ZIP code, 10003, is part of Snowflake's own error number 100038. Also, the views opened, empty, for the role `PUBLIC`, which
+  the rule did not allow. The error number is now left out, the rule now counts rows, and the test was re-run once
+  ([first run](results/snowflake_governance_first_run.json)).
+
+**Streams and Task, measured once:** 30 of 30 steps gave the same marts as a full rebuild and as DuckDB. 12 repeated deliveries added 0 rows
+([`results/snowflake_incremental.json`](results/snowflake_incremental.json), [decision 18](docs/decisions.md)). The Task is suspended.
+
+**Limits:** the attempts are this project's own list, not an outside security test. The account's administrator can change every rule.
 
 ### Daily pipeline and alerts
 
@@ -280,6 +313,12 @@ python -m src.warehouse.check_governance                                      # 
 python -m src.referrals.score_stall --half dev                                # why referrals are stuck
 python -m src.warehouse.check_monitoring                                      # plant every fault, 3 minutes on 6 cores
 pytest tests/warehouse
+
+# Snowflake, only with your own trial account and keys: pip install -r requirements-snowflake.txt first
+export CHRONICGUARD_SNOWFLAKE_ACCOUNT=...
+python -m src.warehouse.snowflake_wh load && python -m src.warehouse.snowflake_wh govern
+python -m src.warehouse.check_snowflake                                       # try to get real values out with each login
+python -m src.warehouse.check_streams                                         # Streams and Task against a full rebuild and DuckDB
 
 # the daily job: pip install -r requirements-pipeline.txt first
 export DAGSTER_HOME=$PWD/dagster_home
