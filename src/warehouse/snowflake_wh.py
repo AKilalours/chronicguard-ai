@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -51,13 +52,17 @@ class SnowWarehouse:
 
     name, change_log = "snowflake", False
 
-    def __init__(self):
-        self.con = connect("admin")
+    def __init__(self, prefix: str = ""):
+        """prefix: work in trial schemas (trial_raw instead of raw), so that a test never touches the real ones."""
+        self.con, self.prefix = connect("admin"), prefix
         self.within_budget()
         self.run("CREATE SCHEMA IF NOT EXISTS core")        # no other role gets any right on it
         self.run("USE SCHEMA core")
 
     def run(self, sql: str, params=()) -> list[tuple]:
+        if self.prefix:
+            sql = re.sub(r"(?<!\w)(raw|staging|core)\.|(?<=SCHEMA )(raw|staging|core)\b|(?<=SCHEMA IF NOT EXISTS )(raw|staging|core)\b",
+                         lambda m: self.prefix + m[0], sql)
         cur = self.con.cursor()
         try:
             cur.execute(sql, list(params) or None)
@@ -87,7 +92,7 @@ class SnowWarehouse:
             raise TooManyCredits(f"{used} credits used, this project stops at {STOP_AT}")
         return used
 
-    def suspend(self) -> str:
+    def state(self) -> str:
         """The warehouse stops by itself after 60 seconds. This role may not stop it, so wait and look."""
         cur = self.con.cursor()
         cur.execute(f"SHOW WAREHOUSES LIKE '{WAREHOUSE}'")

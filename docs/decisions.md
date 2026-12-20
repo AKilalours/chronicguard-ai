@@ -717,3 +717,39 @@ Both changes were made after seeing the result. The test is run once more, and b
 - The resource monitor had counted 0.07 credits. It can lag behind by some minutes.
 - **Weak points that stay:** anything new in `MARTS` is readable by both teams at once, so only policy-carrying views may go there. The views open,
   empty, as `PUBLIC`. The attempts are this project's own list, not an outside security test.
+
+## 18. Loading only what is new on Snowflake: Streams and a Task (written 2026-12-20, before the code and the measurement)
+
+**Example.** A day with 14 visits is loaded. A Snowflake Stream notes which rows changed. A Task sees that the stream has something, updates those
+visits and their claims, and stops. The same file again: the stream stays empty and the Task does nothing.
+
+- **Streams replace the hand-written change log.** One stream on each raw table gives the old and the new version of every changed row. A row that
+  was only confirmed (same content, newer day) is an update of the delivery day alone, and is left out.
+- **One Task, one transaction:** read the streams, update `claim` and `encounter` for touched IDs only, build `patient` and `referral` in full. If
+  anything fails, all of it is undone and the streams keep their changes for the next run.
+- **The Task runs the SQL that dbt compiles from the same models,** so there is no second version of the logic.
+- The Task uses the project's own warehouse, is created suspended, and is suspended again after the test. Nothing serverless.
+
+### Test, measured once, in separate trial schemas that are deleted afterwards
+The scenarios of entry 15, played on DuckDB and Snowflake side by side: each day twice, late records, six corrections, an old file run again. New: a
+Task that fails halfway, and one run started by the schedule instead of by hand.
+
+**Pass rule**
+1. After every step the four marts equal a full rebuild on Snowflake **and** the DuckDB marts: 0 rows different.
+2. The streams report the same changed rows as DuckDB's change log.
+3. A repeated delivery adds 0 rows and 0 changes, and leaves every table as it was.
+4. After a failed Task every mart is as before, and the next run puts it right.
+5. **Control:** with the streams emptied before the Task runs, the comparison must report a difference.
+6. At the end no task is running.
+
+**Result, run once on 2026-12-20: passed.** Only the control was tried beforehand, to see that the code ran.
+- **30 of 30 steps without a difference,** against a full rebuild on Snowflake and against DuckDB.
+- **12 repeated deliveries,** two of them old files after corrections, added 0 rows and 0 changes. In all 12 the streams were empty, so Snowflake skipped
+  the Task.
+- The Task broken halfway left every mart as it was, and the next run caught up. One run was started by the schedule, without anyone asking.
+- The control failed as it should: 3,022 differences with the streams emptied, about half against the rebuild and half against DuckDB.
+- The resource monitor counted 0.25 credits for the test. It can lag behind.
+- The trial schemas are deleted. The real Task is installed on `RAW` and `CORE` and is **suspended**.
+
+**Limits:** rows deleted at the source are not handled, as on DuckDB. `patient` and `referral` depend on today's date, and the Task only runs when
+something arrives, so on a day without any delivery they would be a day old. The crash of the loading program itself was tested on DuckDB only.
