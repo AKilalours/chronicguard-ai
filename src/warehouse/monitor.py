@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import re
 from datetime import date, timedelta
 from pathlib import Path
@@ -10,7 +11,8 @@ from statistics import median
 
 from .landing import TABLES
 
-LOW, HIGH, WINDOW, ENOUGH_DAYS, ENOUGH_ROWS = 0.25, 4.0, 28, 14, 5
+WINDOW, ENOUGH_DAYS, ENOUGH_ROWS = 28, 14, 5
+LIMITS = Path(__file__).with_name("volume_limits.json")     # made by volume_limits.py, from earlier days only
 FRESH = {"fhir_encounter": "started_at", "fhir_claim": "billed_from"}
 VOLUME = {"fhir_encounter": "started_at", "fhir_claim": "billed_from", "csv_claim_line": None, "referral": "received_on"}
 DAY, TIME, NUMBER = r"\d{4}-\d\d-\d\d", r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d", r"-?\d+(\.\d+)?([eE]-?\d+)?"
@@ -81,7 +83,7 @@ def past_volumes(wh, table: str, day: date) -> list[int]:
 
 
 def volume(folder: Path, day: date, wh) -> list[dict]:
-    out = []
+    out, limits = [], json.loads(LIMITS.read_text())["limits"]
     for t in VOLUME:
         past = past_volumes(wh, t, day)
         usual = median(past) if past else 0
@@ -89,7 +91,8 @@ def volume(folder: Path, day: date, wh) -> list[dict]:
             continue
         with open(folder / f"{t}.csv", newline="") as f:
             n = sum(1 for _ in csv.reader(f)) - 1
-        if not LOW * usual <= n <= HIGH * usual:
+        limit = limits[t]                                   # None: no earlier days to learn from, so only an empty day alarms
+        if n == 0 or limit and not limit["low"] * usual <= n <= limit["high"] * usual:
             out.append(finding("row volume", t, f"{n} rows, usually about {usual:g}"))
     return out
 

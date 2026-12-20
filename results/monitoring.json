@@ -1,8 +1,24 @@
 {
  "measured": "2026-12-20",
  "clean_days": 91,
- "false_alarms": 0,
- "false_alarm_detail": [],
+ "false_alarms": 1,
+ "false_alarm_detail": [
+  {
+   "day": "2026-11-05",
+   "alert": {
+    "at": "2026-12-20T04:50:22+00:00",
+    "day": "2026-11-05",
+    "step": "check delivery",
+    "findings": [
+     {
+      "check": "row volume",
+      "table": "csv_claim_line",
+      "what": "551 rows, usually about 191.5"
+     }
+    ]
+   }
+  }
+ ],
  "caught": {
   "1 delivery never finished": "3 of 3",
   "2 yesterday's files again": "3 of 3",
@@ -628,20 +644,15 @@
    "fault": "6 five times the visits",
    "day": "2026-10-20",
    "caught": true,
-   "step": "dbt models and tests",
+   "step": "check delivery",
    "checks": [
-    "dbt"
+    "row volume"
    ],
    "findings": [
     {
-     "check": "dbt",
-     "table": "not_null_encounter_visit_total_cost",
-     "what": "55 rows fail"
-    },
-    {
-     "check": "dbt",
-     "table": "relationships_claim_encounter_id__encounter_id__ref_encounter_",
-     "what": "18 rows fail"
+     "check": "row volume",
+     "table": "fhir_encounter",
+     "what": "55 rows, usually about 14"
     }
    ],
    "analyst_file_unchanged": true

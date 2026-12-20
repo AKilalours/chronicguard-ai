@@ -348,7 +348,9 @@ Three more are planted that I expect to be **missed**. They are reported, not co
 **Not a clean test of false alarms:** the limits (a quarter, four times) were chosen after seeing the daily volumes of these same
 days, which stay between 0.33 and 2.75 times the median. Real volumes have holidays and weekends; these do not.
 
-### Result (measured once, 2026-12-19, `results/monitoring.json`): passed
+**Replaced by entry 12:** the limits below were chosen after seeing the tested days.
+
+### Result (measured once, 2026-12-19, `results/monitoring_first_limits.json`): passed
 
 | | Result |
 |---|---|
@@ -447,3 +449,43 @@ would do.
 The row volume check could block the pipeline for good: a truly quiet day fails every time it is run. A person can now release that one
 check by name (`--release "A. Lee"`), and the release is logged. Freshness, schema and dbt failures cannot be released. The measured
 results of entry 9 do not change: no release was used there and no limit was changed.
+
+## 12. Alarm limits from earlier days only (written before any new limit was computed)
+
+**Why.** The limits of entry 9 (a quarter, four times) were chosen after looking at the same 91 days they were then tested on. That makes
+zero false alarms look better than it is.
+
+**The new rule, fixed now.** For each feed, take every day from 2025-09-01 to 2026-08-31 and divide its rows by the median of the 28 days
+before it. The smallest and the largest of these values are the limits. They are computed by a script from days before the first delivery
+and saved in a file. Nothing is adjusted afterwards, whatever the result.
+
+**Referrals have no earlier days:** the first one is dated 2026-09-01. No limit can be learned, so that feed only raises an alarm when a
+day is empty.
+
+**What I expect.** A limit set at the most extreme of 365 days should be crossed now and then in 91 new days. So some false alarms are
+likely, and that is the honest price.
+
+**Measured once:** the same 18 listed faults, the same 3 hard ones and the same 91 clean days as in entry 9, with the same target (all 18
+caught on all 3 days, at most 2 false alarms). The result replaces the old numbers everywhere, better or worse.
+
+**Still not a clean test.** I had already seen the volumes of June to November before writing this rule. The limits no longer come from the
+tested days, but the person who wrote the rule had seen them.
+
+### Result (measured once, 2026-12-19, `results/monitoring.json`): passed, with one false alarm
+
+Learned limits (`src/warehouse/volume_limits.json`), as a multiple of the 28-day median: visits 0.32 to 2.0, claims 0.27 to 2.33, claim
+lines 0.27 to 2.77. All are tighter than the old 0.25 to 4.
+
+| | Old limits (entry 9) | Learned from earlier days |
+|---|---|---|
+| The 18 listed faults, on 3 days each | 54 of 54 | 54 of 54 |
+| False alarms in 91 clean days | 0 | **1** |
+| 19. half the visits and claims missing | 1 of 3 | 1 of 3 |
+| 20. one referral lost | 0 of 3 | 0 of 3 |
+| 21. all times five hours early | 0 of 3 | 0 of 3 |
+
+The false alarm is 2026-11-05: 551 claim lines against a usual 191.5. It was a real busy day. In daily use it would have stopped the run until
+a named person released it.
+
+**So the tighter limits brought a false alarm and no extra catches here.** They are kept, because they were not chosen by looking at the
+answer. Synthea has no holidays or weekends, so a real clinic should expect more false alarms than this.
