@@ -10,3 +10,9 @@ venv/
 results/active_learning/
 data/referrals/cache/
 data/referrals/store/
+data/ehr/raw/
+data/ehr/landing/
+data/ehr/*.jar
+data/ehr/*.part
+*.duckdb
+*.duckdb.wal
