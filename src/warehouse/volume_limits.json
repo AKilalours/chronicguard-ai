@@ -20,5 +20,6 @@
    "days": 365
   },
   "referral": null
- }
+ },
+ "visit_hours_low": -3.6076
 }

@@ -60,7 +60,7 @@ def findings(p, name, folder):
 
 BEFORE_LOADING = {"1 ": "freshness", "2 ": "freshness", "3 ": "row volume", "4 ": "row volume", "5 ": "row volume", "6 ": "row volume",
                   "7 ": "schema drift", "8 ": "schema drift", "9 ": "schema drift", "10 ": "schema drift", "11 ": "schema drift",
-                  "12 ": "schema drift"}
+                  "12 ": "schema drift", "19 ": "sender's counts", "20 ": "sender's counts", "22 ": "sender's counts", "23 ": "sender's counts"}
 
 
 @pytest.mark.parametrize("number,check", BEFORE_LOADING.items())
@@ -103,7 +103,7 @@ def test_a_lost_feed_is_seen_even_when_the_others_are_fine(healthy, tmp_path):
 
 def test_a_person_can_release_an_unusual_volume_and_nothing_else(healthy, tmp_path):
     folder = healthy.arrivals.delivery(DAY, tmp_path)
-    faults.ALL["5 claim lines cut to 10%"](folder, DAY, healthy.arrivals)
+    faults.before_counting(faults.ALL["5 claim lines cut to 10%"])(folder, DAY, healthy.arrivals)     # the sender really sent few
     with pytest.raises(monitor.CheckFailed):
         healthy.inspect(folder, DAY)
     healthy.inspect(folder, DAY, "A. Lee")
@@ -137,6 +137,54 @@ def test_an_empty_referral_day_alarms_and_a_small_one_does_not(healthy, tmp_path
     assert rows and not monitor.volume(folder, DAY, None)
     faults.write(folder, "referral", [])
     assert [f["table"] for f in monitor.volume(folder, DAY, None)] == ["referral"]
+
+
+@pytest.mark.parametrize("text", [None, "{}", "not json", '{"day": "2026-10-20", "time_zone": "UTC", "tables": {}}'])
+def test_no_manifest_no_load(healthy, tmp_path, text):
+    folder = healthy.arrivals.delivery(DAY, tmp_path)
+    (folder / "MANIFEST.json").unlink()
+    if text:
+        (folder / "MANIFEST.json").write_text(text)
+    with pytest.raises(monitor.CheckFailed, match="missing or cannot be read"):
+        healthy.inspect(folder, DAY)
+
+
+def test_one_record_swapped_for_another_is_seen(healthy, tmp_path):
+    folder = healthy.arrivals.delivery(DAY, tmp_path)
+    rows = faults.read(folder, "referral")
+    faults.write(folder, "referral", [rows[0] | {"referral_id": "other"}, *rows[1:]])
+    with pytest.raises(monitor.CheckFailed, match="not the ones sent"):
+        healthy.inspect(folder, DAY)
+
+
+def test_manifest_must_be_for_this_day_and_in_utc(healthy, tmp_path):
+    folder = healthy.arrivals.delivery(DAY, tmp_path)
+    m = json.loads((folder / "MANIFEST.json").read_text())
+    (folder / "MANIFEST.json").write_text(json.dumps(m | {"day": "2026-10-19", "time_zone": "EST"}))
+    what = " ".join(f["what"] for f in monitor.sender_counts(folder, DAY))
+    assert "another day" in what and "UTC" in what
+
+
+def test_records_from_another_day_must_be_stated(healthy, tmp_path):
+    folder = healthy.arrivals.delivery(DAY, tmp_path)
+    rows = faults.read(folder, "fhir_encounter")
+    rows[0]["started_at"] = "2026-10-18 10:00:00"
+    faults.write(folder, "fhir_encounter", rows)
+    assert [f["check"] for f in monitor.sender_counts(folder, DAY)] == ["dates"]
+    arrivals.manifest(folder, DAY)                          # now the sender says so: a late record
+    assert not monitor.sender_counts(folder, DAY)
+
+
+def test_the_manifest_holds_no_patient_values(healthy, tmp_path):
+    folder = healthy.arrivals.delivery(DAY, tmp_path)
+    text = (folder / "MANIFEST.json").read_text()
+    assert not any(r[c] in text for r in faults.read(folder, "fhir_patient") for c in ("patient_id", "last_name", "birth_date"))
+
+
+def test_visit_hours_can_be_noticed_when_a_clinic_has_opening_hours():
+    from collections import Counter
+    past = Counter({h: 40 for h in range(13, 21)})
+    assert monitor.hour_fit([13, 14, 18, 19], past) > -2.5 > monitor.hour_fit([8, 9, 13, 14], past)
 
 
 def test_slices_cover_everything_once(busy, tmp_path):

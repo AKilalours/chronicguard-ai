@@ -25,7 +25,7 @@ def results():
         "referrals_heldout", "ingestion", "dbt_tests", "governance", "monitoring", "stall_reasons"))
     rules, rows = fax["totals"]["rules"], load["rows"]
     missing = rules["missing_counts"]
-    caught = sum(int(v.split(" of ")[0]) for v in mon["caught"].values())
+    caught = sum(int(v["all days"].split(" of ")[0]) for v in mon["caught"].values())
     assert rows == {**rows, **load["source_counts"]} and all(load["passed"].values())
     assert all(not any(p["differences"].values()) for p in load["parity"].values())
     assert gov["leaks"]["analyst"] == gov["leaks"]["ops"] == 0
