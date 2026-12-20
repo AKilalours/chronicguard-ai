@@ -55,3 +55,16 @@ baseline is the default, and the result is reported as it is.
   before any reader existed. They are not opened again before scoring.
 - 100 packets give intervals a few points wide.
 - The scorer refuses to run on the held-out set a second time.
+
+## 2. The two readers (written 2026-12-19, settings chosen on development packets only)
+
+- **OCR:** Tesseract, page enlarged twice with a light blur. On 80 development packets this found 86.5% of the
+  values, against 82.1% at scanned size with a median filter.
+- **Rules:** a value is settled when its label is known, its own check passes (check digit, real date, listed code) and
+  OCR confidence is 80 or more. On development packets 50 of 98 values under 80 were wrong, against 7 of 576 above.
+- **Vision model:** `qwen2.5vl:7b` through Ollama, on the same computer, page 1,008 pixels wide, temperature 0. Setup:
+  `ollama pull qwen2.5vl:7b`. It is asked only about unsettled fields.
+- **Made-up answers.** Asked for a field that was missing, the model gave the clinic's name as the service, the clinic's
+  NPI as the member number and the member number as the payer. So its answer is used only if the field's check accepts
+  it, the page's OCR text shows something close to it, and it is not already the value of another field.
+- **An unsure field is never treated as fact.** In the app it goes to a person before any other step is proposed.

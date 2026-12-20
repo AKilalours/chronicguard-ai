@@ -7,12 +7,21 @@ organizations from the public NPI registry (data/referrals/practices.json), used
 from __future__ import annotations
 
 import json
+import os
 import random
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[2] / "data" / "referrals"
+
+
+
+def caching() -> bool:
+    """Reading results are kept on disk, unencrypted, only for measurement and tests on the invented packets.
+    The review app never turns this on."""
+    return os.environ.get("REFERRALS_CACHE") == "1"
+
 
 FIELDS = ["patient_name", "patient_dob", "referring_npi", "diagnosis_codes",
           "requested_service", "insurance_id", "payer", "signature_present"]
