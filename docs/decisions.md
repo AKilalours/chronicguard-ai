@@ -368,3 +368,55 @@ fired. The log line is `results/alert_demo.jsonl` and the issue draft is `docs/a
 
 **Fixed on the way:** 63 fax packets are dated after the EHR data ends, so `days_since_received` in the referral mart was negative.
 It is now empty for those. They are in the full warehouse but not in the daily deliveries.
+
+## 10. Reading eligibility answers (X12 271) and why a referral is stuck (written 2026-12-19, before the parser and classifier)
+
+**Example.** A referral is complete, but nothing happens for two weeks. Was something missing? Did the patient's coverage end? Does
+the payer want prior authorization first? Staff should see the reason without opening the chart.
+
+### The 271 parser
+Structure comes from the public CMS companion guide. The official X12 guide is a paid document and was not used, so **full conformance is
+not claimed**. The question asked of every answer: was this patient covered on this day?
+
+- **active**: a health plan line (service type 30) says active (`EB*1`) and its dates include the day.
+- **inactive**: a health plan line says inactive (`EB*6`) for that day. A dated inactive period wins over open-ended active coverage.
+- **could not check coverage**: everything else. The payer rejected the request (any `AAA` line), the file is cut off or its counts are
+  wrong, the answer is for another patient or another request, the day is outside the period answered, coverage is "pending", or only
+  some other benefit is mentioned. **This is never called inactive.**
+
+### CMS sample: expected answers, read by hand before the parser exists
+| Question | Expected |
+|---|---|
+| Payer, member, name, birth date | CMS, 1EG4TE5MK73, FNAME LNAME, 1940-04-01 |
+| Covered on 2025-12-31? | active, plans MA and MB |
+| On 2024-01-05? (inactive period 1 to 8 January 2024) | **inactive** |
+| On 2024-01-08, and on 2024-01-09? | inactive, then active |
+| On 2024-03-10? (only service type CQ is inactive) | active |
+| On 2023-12-31 and 2026-01-01? (outside the period answered) | could not check |
+| Items marked as needing authorization | HC 15820 |
+
+The sample states 363 segments but has 364. The parser refuses wrong counts, so for this one file that check is switched off.
+
+### Why a referral is stuck
+All reasons are listed, and one is the main one, in the order staff would have to fix them:
+1. **missing or wrong information** (missing item, wrong diagnosis code, NPI not confirmed): without it nobody can ask the payer;
+2. **coverage inactive**;
+3. **could not check coverage**: an open question, not a finding about the patient;
+4. **prior authorization likely**: only "likely", from the table of public rules.
+
+No reason means ready to schedule. Packet referrals have no payer answer: nothing is sent, and they match no EHR patient. They show
+"coverage not asked".
+
+### Simulated payer answers
+For simulated referrals, coverage on the day comes from the patient's Synthea coverage periods. In addition, for a random 8% coverage is
+made to end before the referral, and 8% get an answer that cannot be used (reject codes, cut-off file, another patient's answer, pending).
+The answers are written in several styles (separators, date forms, extra benefits, one benefit inactive while the plan is active). They are
+marked as tests and name "SIMULATED PAYER", because Synthea uses names of real insurers and no document should look like theirs.
+
+### Scoring
+600 simulated referrals: odd numbers for development, even numbers held out, **scored once**. Two of the answer styles appear only in the
+held-out half. Pass: main reason right for at least 95%, and **no unusable answer called inactive**.
+
+**Main limit.** I write the referrals, the payer answers and the classifier, so the score will look better than real life. Missing
+information goes through the same checks that planted it, and prior authorization uses the same table that defines it, so those two are not
+real tests at all. **The CMS sample is the only independent check.**
