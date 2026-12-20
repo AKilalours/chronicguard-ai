@@ -5,6 +5,7 @@
     python -m src.warehouse.schedule                       # one run now: the next simulated day
     python -m src.warehouse.schedule --calendar            # the day that belongs to today's date, from an empty start
     python -m src.warehouse.schedule --day 2026-10-20 --fault 3      # break it on purpose
+    python -m src.warehouse.schedule --release "A. Lee"    # run the day again: the unusual number of rows is real
 """
 
 # no "from __future__ import annotations": Dagster reads the real types of the arguments below
@@ -28,6 +29,7 @@ STEPS = {"receive": "receive", "check_delivery": "check delivery", "load_day": "
 class RunConfig(Config):
     day: str = ""                   # empty: the next day not loaded yet
     by_calendar: bool = False
+    released_by: str = ""           # who confirmed that an unusual number of rows is real
     fault: int = 0                  # number of a planted fault, to see an alert
 
 
@@ -50,7 +52,7 @@ def receive(context: OpExecutionContext, config: RunConfig) -> None:
             context.log.info("All simulated days are loaded. Starting again from the first.")
         p.start(*([day] if config.day or config.by_calendar else []))
         day = day or p.next_day()
-    (p.home / "run.json").write_text(json.dumps({"day": day.isoformat(), "fault": config.fault}) + "\n")
+    (p.home / "run.json").write_text(json.dumps({"day": day.isoformat(), "fault": config.fault, "released_by": config.released_by}) + "\n")
     folder = p.receive(day)
     if config.fault:
         name, change = list(ALL.items())[config.fault - 1]
@@ -62,7 +64,7 @@ def receive(context: OpExecutionContext, config: RunConfig) -> None:
 @op(ins={"after": In(Nothing)})
 def check_delivery() -> None:
     p, day = current()
-    p.inspect(p.home / "delivery", day)
+    p.inspect(p.home / "delivery", day, json.loads((p.home / "run.json").read_text())["released_by"])
 
 
 @op(ins={"after": In(Nothing)})
@@ -107,11 +109,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--day", default="")
     ap.add_argument("--calendar", action="store_true")
+    ap.add_argument("--release", default="", metavar="NAME", help="you confirm that an unusual number of rows is real")
     ap.add_argument("--fault", type=int, default=0, choices=range(len(ALL) + 1))
     a = ap.parse_args()
     with DagsterInstance.get() if os.environ.get("DAGSTER_HOME") else DagsterInstance.ephemeral() as instance:
         result = daily.execute_in_process({"ops": {"receive": {"config": {
-            "day": a.day, "by_calendar": a.calendar, "fault": a.fault}}}}, instance=instance, raise_on_error=False)
+            "day": a.day, "by_calendar": a.calendar, "fault": a.fault, "released_by": a.release}}}}, instance=instance, raise_on_error=False)
     home = pipeline().home
     summary = json.loads((home / "run.json").read_text()) | {"ok": result.success}
     (home / "run.json").write_text(json.dumps(summary) + "\n")
