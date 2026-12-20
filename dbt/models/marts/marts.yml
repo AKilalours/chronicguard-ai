@@ -1,0 +1,46 @@
+version: 2
+models:
+  - name: patient
+    description: One row per EHR patient (Synthea-generated).
+    columns:
+      - {name: patient_id, data_tests: [unique, not_null]}
+      - {name: last_name, data_tests: [not_null]}
+      - {name: birth_date, data_tests: [not_null]}
+      - {name: sex, data_tests: [not_null, accepted_values: {arguments: {values: [M, F]}}]}
+      - {name: insurance_id, description: Member ID of the coverage in force on the as_of day., data_tests: [unique]}
+  - name: encounter
+    description: One row per visit.
+    columns:
+      - {name: encounter_id, data_tests: [unique, not_null]}
+      - {name: patient_id, data_tests: [not_null, relationships: {arguments: {to: ref('patient'), field: patient_id}}]}
+      - name: encounter_class
+        data_tests: [not_null, accepted_values: {arguments: {values: [ambulatory, emergency, inpatient, virtual, home]}}]
+      - {name: status, data_tests: [not_null, accepted_values: {arguments: {values: [finished]}}]}
+      - {name: started_at, data_tests: [not_null]}
+      - {name: visit_total_cost, description: FHIR's total for the visit. Do not add it to claim charges., data_tests: [not_null]}
+  - name: claim
+    description: One row per claim.
+    columns:
+      - {name: claim_id, data_tests: [unique, not_null]}
+      - {name: patient_id, data_tests: [not_null, relationships: {arguments: {to: ref('patient'), field: patient_id}}]}
+      - {name: encounter_id, data_tests: [not_null, relationships: {arguments: {to: ref('encounter'), field: encounter_id}}]}
+      - {name: payer_id, description: Empty when uninsured., data_tests: [relationships: {arguments: {to: ref('stg_payer'), field: payer_id}}]}
+      - {name: payer_name, data_tests: [not_null]}
+      - name: claim_type
+        data_tests: [not_null, accepted_values: {arguments: {values: [professional, institutional, pharmacy]}}]
+      - {name: billing_status, data_tests: [not_null, accepted_values: {arguments: {values: [closed]}}]}
+      - {name: found_in, data_tests: [accepted_values: {arguments: {values: [both]}}]}
+      - {name: billed_at, data_tests: [not_null]}
+      - {name: charged_amount, description: Sum of the claim's own charge lines., data_tests: [not_null]}
+  - name: referral
+    description: One row per referral. fax_packet rows are invented packets, simulated rows are made for Synthea patients.
+    columns:
+      - {name: referral_id, data_tests: [unique, not_null]}
+      - {name: source, data_tests: [not_null, accepted_values: {arguments: {values: [fax_packet, simulated]}}]}
+      - {name: ehr_patient_id, data_tests: [relationships: {arguments: {to: ref('patient'), field: patient_id}}]}
+      - {name: received_on, data_tests: [not_null]}
+      - name: npi_status
+        data_tests: [not_null, accepted_values: {arguments: {values: [registered, invalid, not_found, could_not_check, missing]}}]
+      - name: prior_auth_need
+        data_tests: [not_null, accepted_values: {arguments: {values: [likely, no rule matched]}}]
+      - {name: is_complete, data_tests: [not_null]}

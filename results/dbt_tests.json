@@ -1,0 +1,434 @@
+{
+ "measured": "2026-12-20",
+ "mart_rows": {
+  "patient": 1000,
+  "encounter": 22606,
+  "claim": 36367,
+  "referral": 900
+ },
+ "tests": 70,
+ "pass_on_clean_data": 70,
+ "fail_on_planted_row": 70,
+ "detail": [
+  {
+   "test": "accepted_values_claim_billing_status__closed",
+   "kind": "accepted_values",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "accepted_values_claim_claim_type__professional__institutional__pharmacy",
+   "kind": "accepted_values",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "accepted_values_claim_found_in__both",
+   "kind": "accepted_values",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "accepted_values_encounter_encounter_class__ambulatory__emergency__inpatient__virtual__home",
+   "kind": "accepted_values",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "accepted_values_encounter_status__finished",
+   "kind": "accepted_values",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "accepted_values_patient_sex__M__F",
+   "kind": "accepted_values",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "accepted_values_referral_npi_status__registered__invalid__not_found__could_not_check__missing",
+   "kind": "accepted_values",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "accepted_values_referral_prior_auth_need__likely__no_rule_matched",
+   "kind": "accepted_values",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "accepted_values_referral_source__fax_packet__simulated",
+   "kind": "accepted_values",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "accepted_values_stg_adt_event_event_name__admitted__discharged__registered__details_updated__records_merged",
+   "kind": "accepted_values",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "accepted_values_stg_claim_line_line_type__charge__payment__transferin__transferout",
+   "kind": "accepted_values",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "accepted_values_stg_payer_payer_kind__government__private__no_insurance",
+   "kind": "accepted_values",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "claim_and_visit_have_one_patient",
+   "kind": "own SQL",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "claim_money_adds_up",
+   "kind": "own SQL",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "complete_referrals_have_no_problem",
+   "kind": "own SQL",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "coverage_periods_do_not_overlap",
+   "kind": "own SQL",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "encounter_ends_after_it_starts",
+   "kind": "own SQL",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_claim_billed_at",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_claim_billing_status",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_claim_charged_amount",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_claim_claim_id",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_claim_claim_type",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_claim_encounter_id",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_claim_patient_id",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_claim_payer_name",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_encounter_encounter_class",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_encounter_encounter_id",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_encounter_patient_id",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_encounter_started_at",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_encounter_status",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_encounter_visit_total_cost",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_patient_birth_date",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_patient_last_name",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_patient_patient_id",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_patient_sex",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_referral_is_complete",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_referral_npi_status",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_referral_prior_auth_need",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_referral_received_on",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_referral_referral_id",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_referral_source",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_stg_adt_event_event_id",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_stg_adt_event_message_at",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_stg_claim_line_claim_id",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_stg_claim_line_line_id",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_stg_claim_line_line_type",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_stg_coverage_coverage_id",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_stg_coverage_patient_id",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_stg_coverage_payer_id",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "not_null_stg_payer_payer_id",
+   "kind": "not_null",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "nothing_dropped",
+   "kind": "own SQL",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "only_simulated_referrals_match_the_ehr",
+   "kind": "own SQL",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "relationships_claim_encounter_id__encounter_id__ref_encounter_",
+   "kind": "relationships",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "relationships_claim_patient_id__patient_id__ref_patient_",
+   "kind": "relationships",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "relationships_claim_payer_id__payer_id__ref_stg_payer_",
+   "kind": "relationships",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "relationships_encounter_patient_id__patient_id__ref_patient_",
+   "kind": "relationships",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "relationships_referral_ehr_patient_id__patient_id__ref_patient_",
+   "kind": "relationships",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "relationships_stg_claim_line_claim_id__claim_id__ref_stg_claim_",
+   "kind": "relationships",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "relationships_stg_coverage_patient_id__patient_id__ref_stg_patient_",
+   "kind": "relationships",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "relationships_stg_coverage_payer_id__payer_id__ref_stg_payer_",
+   "kind": "relationships",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "uninsured_claims_have_no_insurer_payment",
+   "kind": "own SQL",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "unique_claim_claim_id",
+   "kind": "unique",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "unique_encounter_encounter_id",
+   "kind": "unique",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "unique_patient_insurance_id",
+   "kind": "unique",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "unique_patient_patient_id",
+   "kind": "unique",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "unique_referral_referral_id",
+   "kind": "unique",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "unique_stg_adt_event_event_id",
+   "kind": "unique",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "unique_stg_claim_line_line_id",
+   "kind": "unique",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "unique_stg_coverage_coverage_id",
+   "kind": "unique",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  },
+  {
+   "test": "unique_stg_payer_payer_id",
+   "kind": "unique",
+   "failing_rows_clean": 0,
+   "failing_rows_planted": 1
+  }
+ ]
+}

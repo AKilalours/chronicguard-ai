@@ -229,3 +229,11 @@ claims CSV lists $165 for the same claim. Someone adding up claims must not get 
 
 **Pass rule.** Every dbt test passes on clean data, and every dbt test is shown to fail on a bad row planted for it. A test
 never seen to fail is not counted as a test.
+
+### Result (2026-12-19, 1,000 patients, `results/dbt_tests.json`)
+
+70 of 70 dbt tests pass on clean data. 70 of 70 fail on the bad row planted for them. Planting is done on a copy, one row at a
+time. Six more faults are planted in the raw feed (for example a claim for a patient who does not exist), and a real dbt run
+stops on each one.
+
+All tests passed the first time on clean data because the data comes from a generator. Real clinic data would not.

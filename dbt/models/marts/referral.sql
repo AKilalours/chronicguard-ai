@@ -1,0 +1,9 @@
+-- one row per referral; packet referrals have no EHR patient and say so
+select
+    r.referral_id, r.source, r.ehr_patient_id,
+    case when r.ehr_patient_id is null then 'no EHR match' else 'matched by ID' end as ehr_match,
+    r.patient_name, r.patient_birth_date, r.insurance_id, r.payer_name, r.referring_npi, r.referring_practice,
+    r.diagnosis_codes, r.requested_service, r.signature_present, r.received_on,
+    {{ dbt.datediff('r.received_on', "cast('" ~ var('as_of') ~ "' as date)", 'day') }} as days_since_received,
+    r.missing_items, r.npi_status, r.wrong_codes, r.prior_auth_need, r.is_complete
+from {{ ref('stg_referral') }} as r

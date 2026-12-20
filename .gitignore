@@ -16,3 +16,6 @@ data/ehr/*.jar
 data/ehr/*.part
 *.duckdb
 *.duckdb.wal
+dbt/target/
+dbt/logs/
+logs/

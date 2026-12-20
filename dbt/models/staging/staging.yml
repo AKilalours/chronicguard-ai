@@ -1,0 +1,23 @@
+version: 2
+models:
+  - name: stg_claim_line
+    columns:
+      - {name: line_id, data_tests: [unique, not_null]}
+      - {name: claim_id, data_tests: [not_null, relationships: {arguments: {to: ref('stg_claim'), field: claim_id}}]}
+      - name: line_type
+        data_tests: [not_null, accepted_values: {arguments: {values: [charge, payment, transferin, transferout]}}]
+  - name: stg_coverage
+    columns:
+      - {name: coverage_id, data_tests: [unique, not_null]}
+      - {name: patient_id, data_tests: [not_null, relationships: {arguments: {to: ref('stg_patient'), field: patient_id}}]}
+      - {name: payer_id, data_tests: [not_null, relationships: {arguments: {to: ref('stg_payer'), field: payer_id}}]}
+  - name: stg_payer
+    columns:
+      - {name: payer_id, data_tests: [unique, not_null]}
+      - {name: payer_kind, data_tests: [accepted_values: {arguments: {values: [government, private, no_insurance]}}]}
+  - name: stg_adt_event
+    columns:
+      - {name: event_id, data_tests: [unique, not_null]}
+      - name: event_name
+        data_tests: [accepted_values: {arguments: {values: [admitted, discharged, registered, details updated, records merged]}}]
+      - {name: message_at, data_tests: [not_null]}

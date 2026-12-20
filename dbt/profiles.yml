@@ -1,0 +1,8 @@
+# DuckDB is the default and needs no account.
+chronicguard:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('CHRONICGUARD_DB', '../data/ehr/warehouse.duckdb') }}"
+      threads: 4
