@@ -1,0 +1,71 @@
+{
+ "measured": "2026-12-20",
+ "half": "heldout",
+ "score": {
+  "referrals": 300,
+  "main_reason_right": 300,
+  "all_reasons_right": 300,
+  "payer_answers": 255,
+  "coverage_right": 255,
+  "coverage_table": {
+   "active, read as active": 197,
+   "could not check, read as could not check": 24,
+   "inactive, read as inactive": 34
+  },
+  "unusable_answers_called_inactive": 0,
+  "right_by_answer_style": {
+   "another member": "2 of 2",
+   "another request": "1 of 1",
+   "copays first": "25 of 25",
+   "cut off": "2 of 2",
+   "date ranges": "23 of 23",
+   "dental inactive": "30 of 30",
+   "dental only": "2 of 2",
+   "inactive weeks inside active coverage": "43 of 43",
+   "old plan next to new plan": "46 of 46",
+   "one line": "18 of 18",
+   "other separators": "26 of 26",
+   "pending": "1 of 1",
+   "plain": "20 of 20",
+   "rejected: birth date": "2 of 2",
+   "rejected: member ID": "6 of 6",
+   "rejected: name": "4 of 4",
+   "rejected: system down": "4 of 4"
+  },
+  "wrong": []
+ },
+ "counts": {
+  "simulated (all 600)": {
+   "referrals": 600,
+   "main_reason": {
+    "missing or wrong information": 220,
+    "ready to schedule": 195,
+    "prior authorization likely": 110,
+    "coverage inactive": 47,
+    "could not check coverage": 28
+   },
+   "any_reason": {
+    "missing or wrong information": 220,
+    "prior authorization likely": 204,
+    "coverage inactive": 56,
+    "could not check coverage": 43
+   }
+  },
+  "fax packets (300, coverage not asked)": {
+   "referrals": 300,
+   "main_reason": {
+    "missing or wrong information": 184,
+    "ready to schedule": 79,
+    "prior authorization likely": 37
+   },
+   "any_reason": {
+    "missing or wrong information": 184,
+    "prior authorization likely": 77
+   }
+  }
+ },
+ "passed": {
+  "main reason right for 95%": true,
+  "no unusable answer called inactive": true
+ }
+}
