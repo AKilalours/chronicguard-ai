@@ -146,3 +146,35 @@ it was set in advance, so it stands. The problems above have plausible fixes. Th
 **In use:** the review page reads with rules only, marks what it is unsure of, and a person compares it with the page.
 On unfamiliar forms that means the person types most fields. Reading took 2.5 s per packet with rules (median); the model
 added 24.8 s on the 87 packets that needed it, on one laptop.
+
+## 6. EHR and claims ingestion (written 2026-12-19, before the 1,000-patient data was read)
+
+**The job.** Load records from three kinds of source a clinic has (FHIR R4 bundles, claims CSV, HL7 v2 ADT messages) plus
+the referrals into one warehouse, so each record is there once and nothing is lost or changed on the way.
+
+**Example.** A claim is in the FHIR bundle and in the claims CSV. Both must land with the same ID, patient, encounter and
+date. Loading the same files again tomorrow must not make a second copy.
+
+### Data
+- **Synthea 4.0.0** (Apache 2.0, checksum pinned): 1,000 living patients, New York, fixed seeds, reference date 2026-12-01,
+  3 years of history. All invented by the generator. Too large to commit; a sample of 25 patients is.
+- **ADT:** seven public test messages from the MIT-licensed microsoft/FHIR-Converter repository, at a pinned commit.
+  Their patients are not Synthea's and are loaded as "no EHR match".
+- **Referrals:** the 300 invented packets, with the values a person would confirm from the page. Their patients are not
+  Synthea's either: "no EHR match". Plus 600 simulated referrals for Synthea patients, run through the same checks.
+- **Dropped at load, never stored:** SSN, driver's licence, passport, phone, maiden name, birth place, coordinates.
+
+### Warehouse
+**DuckDB is the default and the only one CI uses.** SQL is kept to what Snowflake also accepts. Snowflake's trial needs no
+card but ends after 30 days, so it is a demonstration (PR C), not something the project depends on.
+
+### Pass rule (the 1,000 patients are read once; a 20-patient trial run was used to write the code)
+1. **Nothing lost:** for patients, encounters, claims, claim lines, coverage periods and ADT events, rows in the warehouse
+   equal records in the source files, counted by separate code.
+2. **Two sources agree:** patients, encounters and claims in FHIR and in CSV have the same IDs, and the same birth date,
+   sex, start and end time, patient, encounter and payer. Target: 100%. Any difference is listed, not hidden.
+3. **Loading twice changes nothing:** same row counts and same content hash.
+4. **No dropped identifier is in the warehouse:** every SSN, licence and passport number in the source is searched for in
+   every text column.
+
+A failed line is reported as failed. If the cause is in the loader it is fixed and both results are shown.
