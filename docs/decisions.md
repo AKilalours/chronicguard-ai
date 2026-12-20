@@ -91,3 +91,16 @@ baseline is the default, and the result is reported as it is.
 - **No upload on the review page.** It is the simplest way to keep a real patient's document out.
 - **The page reads with rules only.** It marks what it is unsure of and a person compares it with the page. Which
   reader becomes the default is decided by the ship rule in entry 1.
+
+## 5. The held-out measurement (frozen 2026-12-19 at commit a2ed260, before any held-out packet was read)
+
+Both readers are frozen at commit a2ed260. No held-out packet has been read by either of them. The scores, intervals and ship
+rule are the ones in entry 1.
+
+Development results at this point: rules alone 87.3% of fields on all 200 packets. The full system was tried on the first 36
+packets that the rules could not finish: 96.2% of fields against 74.3% for rules on the same packets. Those packets were
+used to choose settings, so these numbers flatter both readers.
+
+**Expected:** rules fall sharply on layouts I to L, because their label wording was never added. The full system should
+lose less. It may lose on missing items: anything the rules cannot find they call missing, so their recall is close to
+100% by construction, and a single made-up value puts the full system below it.
