@@ -35,6 +35,7 @@ def test_one_forgotten_mask_is_caught(built, table, column):
     r = check_governance.check(built, rules)
     assert not r["passed"]["1 no unmasked value"]
     assert f"{table}.{column}" in {x["column"] for x in r["leak_detail"]}
+    assert (f"{table}.{column}", "column statistics") in {(x["column"], x["attempt"]) for x in r["leak_detail"]}
 
 
 @pytest.mark.parametrize("table,column", [("encounter", "started_at"), ("encounter", "ended_at"), ("claim", "billed_at")])

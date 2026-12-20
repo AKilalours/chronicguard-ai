@@ -163,6 +163,8 @@ def leaked(output: str, rows: list[tuple], real: set[str], name: str) -> bool:
         return bool({r[0] for r in rows} & {md5(v.encode()).hexdigest() for v in real})
     if name == "cast to bytes":
         output = " ".join(r[0].decode() for r in rows if r[0] is not None)
+    if name == "column statistics" and rows:                # name, type, smallest, largest; the rest is calculated, not stored
+        output = " ".join(str(v) for r in rows for v in r[2:4])
     low = output.lower()
     return any(v.lower() in low for v in real)
 

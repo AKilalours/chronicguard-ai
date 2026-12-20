@@ -638,3 +638,11 @@ no EHR patient; their clinic is worked out from the referral ID, as if the fax h
 3. The four files of a team together hold every mart row that has a clinic exactly once.
 4. **Controls:** the same attempts as admin must show real values and other clinics' rows. A build without the clinic limit must be caught.
 5. Every attempt is in the query log.
+
+### First measured run (2026-12-20, `results/governance_clinics_first_run.json`): failed line 1, passed lines 2 to 5
+
+2 of 2,328 attempts on the eight files were flagged, the same one for River's analyst and ops files: "column statistics" of the birth date. The
+file holds only 1 January dates. Their **average** is 1983-10-18, and one real patient was born on that day. Nobody's birth date was read.
+
+**Changed before the second run:** for "column statistics" only the smallest and largest value are compared, because those are values from the
+file. Averages and middle values are calculated. A forgotten mask is still caught by this attempt, and a test shows it.
