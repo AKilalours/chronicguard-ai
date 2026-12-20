@@ -691,3 +691,6 @@ This runs on a 30-day trial, as a demonstration. DuckDB stays the default, and C
 5. Every sensitive column of every view has its tag and its masking policy, as Snowflake itself lists them.
 
 **Not proven:** what an account administrator can do. ACCOUNTADMIN can change everything.
+
+**Added before the measurement:** every Snowflake user can switch to `PUBLIC`, a role everybody has. That cannot be taken away, so it is tested
+apart from line 2: as `PUBLIC`, no view may be readable.
