@@ -1,0 +1,45 @@
+"""Make the 1,000 Synthea patients: FHIR R4 bundles and CSV files.
+
+    python -m src.warehouse.synthea          # needs Java 17 or newer; downloads 200 MB once, writes about 1 GB
+
+The version, its checksum and the seeds are fixed here, so everybody gets the same patients.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+
+EHR = Path(__file__).resolve().parents[2] / "data" / "ehr"
+RAW, SAMPLE = EHR / "raw", EHR / "sample"
+JAR = EHR / "synthea-4.0.0.jar"
+URL = "https://github.com/synthetichealth/synthea/releases/download/v4.0.0/synthea-with-dependencies.jar"
+SHA256 = "ed43c20ad40ba5c3bc724503a5af032715fe3c491620b766148e7c2361e6ecc1"
+SEED, TODAY, YEARS, STATE = "20261219", "20261201", 3, "New York"
+
+
+def jar() -> Path:
+    if not JAR.exists():
+        EHR.mkdir(parents=True, exist_ok=True)
+        tmp = JAR.with_suffix(".part")
+        urllib.request.urlretrieve(URL, tmp)
+        tmp.replace(JAR)
+    if hashlib.sha256(JAR.read_bytes()).hexdigest() != SHA256:
+        raise SystemExit(f"{JAR.name} does not match its checksum: delete it and run again")
+    return JAR
+
+
+def generate(patients: int = 1000, out: Path = RAW) -> None:
+    subprocess.run(["java", "-Xmx6g", "-jar", str(jar()), "-p", str(patients), "-s", SEED, "-cs", SEED, "-r", TODAY,
+                    f"--exporter.baseDirectory={out}/", f"--exporter.years_of_history={YEARS}",
+                    "--exporter.fhir.export=true", "--exporter.csv.export=true",
+                    "--exporter.hospital.fhir.export=false", "--exporter.practitioner.fhir.export=false",
+                    "--generate.only_alive_patients=true", STATE], check=True, stdout=subprocess.DEVNULL)
+
+
+if __name__ == "__main__":
+    generate(int(sys.argv[1]) if len(sys.argv) > 1 else 1000)
+    print(len(list((RAW / "fhir").glob("*.json"))), "patient bundles in", RAW)

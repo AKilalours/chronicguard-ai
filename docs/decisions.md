@@ -178,3 +178,6 @@ card but ends after 30 days, so it is a demonstration (PR C), not something the 
    every text column.
 
 A failed line is reported as failed. If the cause is in the loader it is fixed and both results are shown.
+
+**Added after the 20-patient trial, before the 1,000:** for an uninsured patient the FHIR claim names the payer
+`NO_INSURANCE` and the claims CSV gives payer `0`. They mean the same and count as equal. No other mapping is made.
