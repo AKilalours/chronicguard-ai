@@ -3,6 +3,7 @@ import json
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
@@ -193,3 +194,16 @@ def test_names_addresses_and_full_birth_dates_are_not_saved(serve, tmp_path):
 
 def test_limits():
     assert (fhir_api.PATIENTS, fhir_api.PAUSE, fhir_api.TRIES, fhir_api.LONGEST_WAIT) == (200, 1.0, 4, 60)
+
+
+def test_the_documents_show_the_live_report():
+    root = Path(__file__).resolve().parents[2]
+    r = json.loads((root / "results" / "fhir_live_pull.json").read_text())
+    text = (root / "docs" / "ehr_integration_options.md").read_text()
+    s, h = r["smart"], r["hapi"]
+    for line in (f"| Ended as | {s['status']} | {h['status']} |",
+                 f"| {s['patients']} of {s['patients_on_server']:,} | {h['patients']} of {h['patients_on_server']:,} |",
+                 f"| {s['visits']:,} | {h['visits']:,} |", f"| {s['patients_without_birth_year']} | {h['patients_without_birth_year']} |",
+                 f"| {s['requests']}, {s['retries']} | {h['requests']}, {h['retries']} |", f"| {s['seconds']} seconds | {h['seconds']} seconds |"):
+        assert line in text, line
+    assert f"{s['visits']:,} visits from SMART" in (root / "README.md").read_text() and "\u2014" not in text

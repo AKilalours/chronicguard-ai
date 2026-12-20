@@ -162,6 +162,18 @@ accepts.
 passport number is stored. The first run failed on one wrong assumption; every run is in
 [`docs/decisions.md`](docs/decisions.md), entry 6.
 
+### Reading from a FHIR server
+
+`python -m src.warehouse.fhir_api` pulls test patients and their visits from two public FHIR R4 test servers, without sign-up. It follows pages,
+waits when asked to, tries again after an outage, and compares with the total the server states. It ends as `complete` or `could not fetch` with
+what is missing, and a later run continues.
+
+**Pulled once:** 200 patients and 6,386 visits from SMART Health IT, 200 patients and 90 visits from HAPI, both complete
+([`results/fhir_live_pull.json`](results/fhir_live_pull.json)). Anyone can write to the HAPI server, so names and addresses are never saved and birth dates
+are cut to the year. A real EHR also needs a sign-in, which is not built. These records stay outside the marts.
+
+**FHIR API, HL7 v2 feed or file drop?** A [one-page comparison](docs/ehr_integration_options.md).
+
 ### dbt models
 
 `dbt/` turns the raw tables into four marts: `patient` (1,000 rows), `encounter` (22,606), `claim` (36,367) and `referral` (900).

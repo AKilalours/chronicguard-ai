@@ -570,3 +570,7 @@ reported whatever happens.
 
 **Found by the fake server before any live pull:** the first version did not notice a total that changes between pages, and took a fresh
 start after an expired link for a loop. Both were corrected.
+
+**Result.** The pass rule was met: on the fake server no pull ended complete with a record missing, extra or doubled. Live, once on 2026-12-20,
+both ended `complete`: SMART 200 patients and 6,386 visits in 541 seconds, HAPI 200 patients and 90 visits in 23 seconds. The network dropped
+during the SMART pull; 2 repeated requests got it through. 120 of the 200 HAPI patients have no birth date.
