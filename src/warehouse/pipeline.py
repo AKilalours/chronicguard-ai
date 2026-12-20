@@ -47,10 +47,17 @@ class Pipeline:
     def receive(self, day: date) -> Path:
         return self.arrivals.delivery(day, self.home / "delivery")
 
-    def inspect(self, folder: Path, day: date) -> None:
+    def inspect(self, folder: Path, day: date, released_by: str = "") -> None:
+        """released_by: who confirmed that an unusual number of rows is real. It is written to the alert log."""
+        if released_by:
+            if len(released_by.strip()) < 2:
+                raise ValueError("a release needs a person's name")
+            with open(self.home / "alerts.log", "a") as f:
+                f.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "day": day.isoformat(),
+                                    "step": "row volume released", "by": released_by}) + "\n")
         wh = DuckWarehouse(self.db)
         try:
-            monitor.inspect(folder, day, wh)
+            monitor.inspect(folder, day, wh, bool(released_by))
         finally:
             wh.close()
 
@@ -120,6 +127,7 @@ Analysts and ops still see the last good day.
 {lines}{more}
 
 **Next step:** look at the delivery in `{(home / 'delivery').name}/`, ask the sender for a corrected file, and run the day again.
+If only the row volume was unusual and the sender confirms it, run it with `--release "your name"`.
 """)
     return a
 

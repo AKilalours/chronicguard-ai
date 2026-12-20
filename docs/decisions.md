@@ -441,3 +441,9 @@ changed.
 **Do not read 100% as "works in real life".** I wrote both the answers and the reader. It shows that the parts fit together and that
 unclear answers stay "could not check". The one independent file broke the parser on first contact, which says more about what real payers
 would do.
+
+## 11. Releasing a quiet day (added 2026-12-19 while writing the workflow document)
+
+The row volume check could block the pipeline for good: a truly quiet day fails every time it is run. A person can now release that one
+check by name (`--release "A. Lee"`), and the release is logged. Freshness, schema and dbt failures cannot be released. The measured
+results of entry 9 do not change: no release was used there and no limit was changed.

@@ -140,6 +140,9 @@ The vision model is needed only to repeat the development measurement ([setup](d
 
 ## Clinic data warehouse (EHR, claims, referrals)
 
+**Documents:** [one-page summary for a clinic](docs/customer_summary.md) · [work before and after](docs/workflow_before_after.md) ·
+[implementation specification](docs/implementation_spec.md) · [two-minute demo](docs/demo_script.md)
+
 > **All patients are invented or Synthea-generated.** The 1,000 EHR patients come from
 > [Synthea](https://github.com/synthetichealth/synthea), a generator of made-up patients. The ADT messages are public test
 > messages. No real patient data is used anywhere.

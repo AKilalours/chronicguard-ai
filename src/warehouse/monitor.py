@@ -94,12 +94,14 @@ def volume(folder: Path, day: date, wh) -> list[dict]:
     return out
 
 
-def inspect(folder: Path, day: date, wh) -> None:
-    """All findings together, so one alert says everything. Columns come first: the others read them."""
+def inspect(folder: Path, day: date, wh, volume_is_right: bool = False) -> None:
+    """All findings together, so one alert says everything. Columns come first: the others read them.
+
+    volume_is_right: a person has confirmed that the unusual number of rows is real. Nothing else can be waved through."""
     if not (folder / "READY").exists():
         raise CheckFailed(freshness(folder, day))
     found = schema(folder)
     if not any("columns changed" in f["what"] for f in found):
-        found += freshness(folder, day) + volume(folder, day, wh)
+        found += freshness(folder, day) + ([] if volume_is_right else volume(folder, day, wh))
     if found:
         raise CheckFailed(found)

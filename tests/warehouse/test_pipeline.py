@@ -101,6 +101,20 @@ def test_a_lost_feed_is_seen_even_when_the_others_are_fine(healthy, tmp_path):
         healthy.inspect(folder, DAY)
 
 
+def test_a_person_can_release_an_unusual_volume_and_nothing_else(healthy, tmp_path):
+    folder = healthy.arrivals.delivery(DAY, tmp_path)
+    faults.ALL["5 claim lines cut to 10%"](folder, DAY, healthy.arrivals)
+    with pytest.raises(monitor.CheckFailed):
+        healthy.inspect(folder, DAY)
+    healthy.inspect(folder, DAY, "A. Lee")
+    assert json.loads((healthy.home / "alerts.log").read_text().splitlines()[-1])["by"] == "A. Lee"
+    with pytest.raises(ValueError, match="name"):
+        healthy.inspect(folder, DAY, " ")
+    faults.ALL["7 column renamed"](folder, DAY, healthy.arrivals)
+    with pytest.raises(monitor.CheckFailed, match="schema drift"):
+        healthy.inspect(folder, DAY, "A. Lee")
+
+
 def test_slices_cover_everything_once(busy, tmp_path):
     """History plus the 91 deliveries is the full data, sent once, except 63 fax packets dated after the EHR data ends."""
     wh = DuckWarehouse(":memory:")

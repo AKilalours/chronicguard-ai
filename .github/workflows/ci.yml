@@ -20,7 +20,7 @@ jobs:
           cache-dependency-path: requirements-referrals.txt
       - run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr
       - run: pip install -r requirements-referrals.txt
-      - run: pytest tests/referrals -q
+      - run: pytest tests/referrals tests/test_docs.py -q
 
   warehouse:
     # DuckDB only. CI never connects to Snowflake.

@@ -1,0 +1,63 @@
+"""Every number in the project documents comes from a report file, or is on the short list of numbers that are not results."""
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ["customer_summary", "workflow_before_after", "implementation_spec", "demo_script"]
+# not results: settings, standards, versions and layout
+NOT_RESULTS = {"2": "limit of false alarms; HL7 v2; two roles", "3": "a fault number; days per fault", "4": "volume limit", "6": "section",
+               "95%": "target", "30": "days of the Snowflake trial", "271": "X12 form", "06:00": "schedule", "4.0.0": "Synthea version",
+               "0:00": "demo", "0:15": "demo", "0:45": "demo", "1:10": "demo", "1:35": "demo", "1:50": "demo", "5": "section",
+               "15": "seconds", "25": "seconds", "10": "seconds; payers", "1": "section", "8": "section", "9": "section", "7": "section"}
+
+
+def report(name):
+    return json.loads((ROOT / "results" / f"{name}.json").read_text())
+
+
+@pytest.fixture(scope="module")
+def results():
+    fax, load, dbt, gov, mon, stall = (report(n) for n in (
+        "referrals_heldout", "ingestion", "dbt_tests", "governance", "monitoring", "stall_reasons"))
+    rules, rows = fax["totals"]["rules"], load["rows"]
+    missing = rules["missing_counts"]
+    caught = sum(int(v.split(" of ")[0]) for v in mon["caught"].values())
+    assert rows == {**rows, **load["source_counts"]} and all(load["passed"].values())
+    assert all(not any(p["differences"].values()) for p in load["parity"].values())
+    assert gov["leaks"]["analyst"] == gov["leaks"]["ops"] == mon["false_alarms"] == 0
+    assert mon["expected_to_be_missed_caught"]["20 one referral lost"] == "0 of 3"
+    assert mon["expected_to_be_missed_caught"]["21 times five hours early"] == "0 of 3"
+    assert dbt["pass_on_clean_data"] == dbt["fail_on_planted_row"] == dbt["tests"]
+    assert caught == 3 * len(mon["caught"]) and not fax["ship_rule"]["full_system_ships"]
+    assert stall["score"]["main_reason_right"] == stall["score"]["referrals"]
+    marts = dbt["mart_rows"]
+    assert (marts["patient"], marts["encounter"], marts["claim"]) == (rows["fhir_patient"], rows["fhir_encounter"], rows["fhir_claim"])
+    numbers = {0, rows["fhir_patient"], rows["fhir_encounter"], rows["fhir_claim"], rows["csv_claim_line"], rows["csv_coverage"],
+               rows["csv_payer"], rows["adt_event"], rows["referral"], dbt["tests"], gov["attempts_per_role"], caught, mon["clean_days"],
+               stall["score"]["referrals"], stall["counts"]["simulated (all 600)"]["referrals"],
+               missing["correct"], missing["true"], missing["reported"], missing["reported"] - missing["correct"]}
+    return {f"{n:,}" for n in numbers} | {f"{rules['field_accuracy']:.1%}", "13.3%"} | {str(n) for n in numbers}
+
+
+def test_the_13_percent_is_the_report(results):
+    """0.1325 shown with one decimal, rounded half up as in the README and the decision log."""
+    assert report("referrals_heldout")["unseen_layouts"]["rules"]["field_accuracy"] == 0.1325
+
+
+@pytest.mark.parametrize("doc", DOCS)
+def test_numbers_come_from_reports(results, doc):
+    text = (ROOT / "docs" / f"{doc}.md").read_text()
+    text = re.sub(r"```.*?```|`[^`]*`|\]\([^)]*\)", " ", text, flags=re.S)
+    found = set(re.findall(r"(?<![\w.])\d+(?:[:,.]\d+)*%?(?!\w)", text))
+    assert found and not found - results - set(NOT_RESULTS), sorted(found - results - set(NOT_RESULTS))
+
+
+@pytest.mark.parametrize("doc", DOCS)
+def test_wording(doc):
+    text = (ROOT / "docs" / f"{doc}.md").read_text()
+    assert "\u2014" not in text and re.search(r"invented", text)
+    assert not re.search(r"HIPAA[- ]compliant|hours saved|minutes saved|% faster", text)
