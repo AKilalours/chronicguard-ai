@@ -64,8 +64,8 @@ def resample(scores: dict[str, list[dict]], n: int = 10_000) -> dict:
     return out
 
 
-def run(split: str) -> dict:
-    rows = json.loads((generate.PACKETS / f"{split}.answers.json").read_text())
+def run(split: str, first: int | None = None) -> dict:
+    rows = json.loads((generate.PACKETS / f"{split}.answers.json").read_text())[:first]
     with ProcessPoolExecutor(4) as pool:
         base = list(pool.map(_rules, [(split, r["file"]) for r in rows]))
     scores, values, secs = {"rules": [], "full": []}, [], []
@@ -98,10 +98,10 @@ def run(split: str) -> dict:
             "readings": values}
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("split", choices=["dev", "heldout"])
-    split = ap.parse_args().split
+    split = ap.parse_args(argv).split
     os.environ["REFERRALS_CACHE"] = "1"                 # invented packets only; workers inherit it
     out = RESULTS / f"referrals_{split}.json"
     if split == "heldout" and out.exists():
