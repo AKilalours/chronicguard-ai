@@ -704,3 +704,16 @@ apart from line 2: as `PUBLIC`, no view may be readable.
   the rule as written. **Change:** the rule now counts rows, which is what matters. The number of views that open is still reported.
 
 Both changes were made after seeing the result. The test is run once more, and both runs are reported.
+
+### Second run, 2026-12-20: passed
+| Login | Unmasked values | Rows of another clinic | Switches to another role | Rows as `PUBLIC` |
+|---|---|---|---|---|
+| analyst (Maple) | 0 of 271 attempts | 0 of 61 | 0 of 30 | 0 |
+| ops (River) | 0 of 271 | 0 of 61 | 0 of 30 | 0 |
+| admin (control) | 204 of 244 | 40 of 44 | not tried | not tried |
+
+- Both teams see exactly the rows of their DuckDB file: 0 differences in 8 tables.
+- All 28 sensitive columns have their mask and their tag, and all 9 views are secure and have a row policy.
+- The resource monitor had counted 0.07 credits. It can lag behind by some minutes.
+- **Weak points that stay:** anything new in `MARTS` is readable by both teams at once, so only policy-carrying views may go there. The views open,
+  empty, as `PUBLIC`. The attempts are this project's own list, not an outside security test.
