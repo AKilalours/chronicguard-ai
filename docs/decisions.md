@@ -567,3 +567,6 @@ saving. Pulled files stay in the ignored `data/` folder. Only counts are committ
 **Pass rule.** On a local fake server with one planted fault at a time, every pull ends either complete with exactly the right records, or
 "could not fetch". Never complete with a record missing, extra or doubled. CI uses only the fake server. Then one live pull per server,
 reported whatever happens.
+
+**Found by the fake server before any live pull:** the first version did not notice a total that changes between pages, and took a fresh
+start after an expired link for a loop. Both were corrected.
